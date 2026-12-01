@@ -73,6 +73,10 @@
   display: block; max-width: 100%; height: auto; margin: 6px 0 4px; border-radius: 12px;
   background: #ffffff; box-shadow: 0 0 0 1px var(--ring);
 }
+/* a video (the FPV drone post, Dec 1, 2026): rounded like the pictures, no wider than it was made, a caption under it */
+.bl-post figure { margin: 6px 0 4px; }
+.bl-post video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 12px; background: #000000; }
+.bl-post figcaption { max-width: 68ch; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .bl-end { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .bl-back { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
