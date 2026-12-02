@@ -102,7 +102,8 @@ test('the New pill goes to a post that exists, the latest one', async () => {
 });
 
 // The headline's two lines: "Training agents without", then "Machine Learning specialists", from 768px up; on a phone
-// the first stays whole and the second breaks between its words, so no phrase is split.
+// the first stays whole and the second breaks between its words, so no phrase is split. (Between, the second may take
+// one line or two.)
 test('the headline: “Training agents without” on one line at every width, “Machine Learning specialists” on the next', async () => {
   for (const width of [320, 360, 375, 390, 414, 600, 768, 834, 1024, 1280, 1440, 1600]) {
     const { page, close } = await open('/', { viewport: { width, height: 860 } });
@@ -117,10 +118,11 @@ test('the headline: “Training agents without” on one line at every width, �
     const where = `${width}px`;
     assert.deepEqual(lines.map(l => l.text), ['Training agents without', 'Machine Learning specialists'], where);
     assert.equal(lines[0].lines, 1, `${where}: the first line whole`);
-    assert.equal(lines[1].lines, width >= 768 ? 1 : 2, `${where}: the second`);
+    if (width >= 768 || width <= 414) assert.equal(lines[1].lines, width >= 768 ? 1 : 2, `${where}: the second`);
+    else assert.ok(lines[1].lines <= 2, `${where}: the second`);
     assert.ok(lines[1].top > lines[0].top, `${where}: under it`);
     const size = await page.locator('h1').evaluate(h => parseFloat(getComputedStyle(h).fontSize));
-    assert.ok(size <= 72 && size >= (width >= 1024 ? 56 : 21), `${where}: ${size}px`);
+    assert.ok(size <= 72 && size >= (width >= 1024 ? 50 : 20), `${where}: ${size}px`);
     await close();
   }
 });

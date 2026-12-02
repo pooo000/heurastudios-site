@@ -56,25 +56,34 @@
 }
 /* narrower, a little less room between them; then the sections need this much room beside the logo, Log in and Book
    a demo: under 870px, Asteria's alone; under 620px just "Asteria" (its name stays Asteria waitlist); a phone has no
-   room for it, and the logo, Log in and Book a demo get smaller step by step so they share the line down to 320px */
-@media (max-width: 1023px) { .ph-top-row { gap: 28px; } .ph-nav { gap: 24px; } }
-@media (max-width: 869px) { .ph-nav a:not([href="/asteria/"]) { display: none; } }
+   room for it, and the logo, Log in and Book a demo get smaller step by step so they share the line down to 320px.
+   Each step leaves the line 6% or more to spare (text can be drawn a little wider where glyphs snap to whole pixels). */
+@media (max-width: 1023px) {
+  .ph-top-row { gap: 24px; }
+  .ph-nav { gap: 20px; }
+  .ph-top .ov-logo { gap: 11px; font-size: 18px; }
+  .ph-top .ov-mark { width: 24px; height: 21.95px; }
+}
+@media (max-width: 869px) {
+  .ph-nav a:not([href="/asteria/"]) { display: none; }
+  .ph-top .ov-logo { gap: 10px; font-size: 17px; }
+}
 @media (max-width: 619px) { .ph-nav-more { display: none; } }
 @media (max-width: 549px) {
   .ph-nav { display: none; }
-  .ph-top .ov-logo { gap: 10px; font-size: 17px; }
-  .ph-top .ov-mark { width: 24px; height: 21.95px; }
+  .ph-top .ov-logo { font-size: 16px; }
+  .ph-top .ov-mark { width: 22px; height: 20.12px; }
 }
 @media (max-width: 439px) {
-  .ph-top-row { gap: 12px; }
-  .ph-top .ov-logo { gap: 8px; font-size: 15px; }
+  .ph-top-row { gap: 10px; }
+  .ph-top .ov-logo { gap: 8px; font-size: 14px; }
   .ph-top .ov-mark { width: 20px; height: 18.29px; }
-  .ph-top-acts { gap: 12px; font-size: 13px; }
-  .ph-top-demo { padding: 0 11px; font-size: 13px; }
+  .ph-top-acts { gap: 10px; font-size: 12.5px; }
+  .ph-top-demo { padding: 0 10px; font-size: 12.5px; }
 }
 @media (max-width: 359px) {   /* the narrowest phones (320px) */
   .ph-top-row { gap: 8px; }
-  .ph-top .ov-logo { gap: 6px; font-size: 12.5px; }
+  .ph-top .ov-logo { gap: 6px; font-size: 12px; }
   .ph-top .ov-mark { width: 17px; height: 15.55px; }
   .ph-top-acts { gap: 6px; font-size: 11.5px; }
   .ph-top-demo { padding: 0 9px; font-size: 11.5px; }
@@ -114,11 +123,11 @@
 .ph-pill-tag { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 12px; }
 .ph-arrow { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the headline, in two lines: "Training agents without", then "Machine Learning specialists" (as large as the second
-   fits in the column, up to 72px); on a phone the first stays whole (the size is what fits its 23 characters, at 0.55em
-   each) and the second breaks between its words */
+/* the headline, in two lines: "Training agents without", then "Machine Learning specialists" (the second fits the
+   column from 768px, up to 72px); on a phone the first stays whole (the size fits its 23 characters, at 0.55em each,
+   with 7% to spare) and the second breaks between its words */
 .ph-title {
-  margin-top: 28px; font-size: clamp(21px, min(4.8vw + 8px, (100vw - 40px) / 12.8), 72px); line-height: 1.04;
+  margin-top: 28px; font-size: clamp(20px, min(4.5vw + 8px, (100vw - 40px) / 13.6), 72px); line-height: 1.04;
   letter-spacing: -.05em; text-wrap: balance;
 }
 
@@ -134,7 +143,7 @@
   .ph-acts { flex-wrap: nowrap; gap: 10px; }
   .ph-acts > .ph-btn { flex: 1 1 auto; gap: 8px; padding: 0 12px; font-size: 14px; }
 }
-@media (max-width: 439px) { .ph-pill { gap: 8px; padding-right: 12px; font-size: 12px; } }
+@media (max-width: 439px) { .ph-pill { gap: 8px; padding-right: 12px; font-size: 11.5px; } }
 @media (max-width: 359px) {   /* the narrowest phones: the arrow goes, so both names fit */
   .ph-acts > .ph-btn { font-size: 13px; }
   .ph-acts > .ph-btn .ph-arrow { display: none; }
