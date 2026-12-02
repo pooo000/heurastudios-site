@@ -285,7 +285,7 @@ test('without JavaScript: the photograph, the hero and the footer show, and the 
   for (const scheme of ['light', 'dark']) {
     const { page, close } = await open(1280, 860, scheme, { javaScriptEnabled: false });
     assert.equal(await page.locator('.ph-photo').isVisible(), true);
-    assert.equal(await page.locator('h1').innerText(), 'Meet Heura Studios');
+    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Training agents without Machine Learning specialists');
     assert.equal(await page.locator('.ph-foot').isVisible(), true);
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
       scheme === 'dark' ? 'rgb(81, 81, 82)' : 'rgb(220, 221, 222)', scheme);

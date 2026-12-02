@@ -1,7 +1,7 @@
 // The home page (Oct 24, 2026: the post-training positioning). Since Dec 2, 2026 (Ryan: "rebuild the new heurastudios
 // landing site based on the new corantic site look", then "keep the training agents without"), the redesign canvas's
 // look, as Heura Studios: the mountains photograph behind a header of its own and the hero (a New pill for the latest
-// post, Meet Heura Studios, the line it's had since Nov 16, Book a demo and Start training), the recording of one run
+// post, the headline it's had since Nov 16, Book a demo and Start training), the recording of one run
 // in Heura Studios floating over the lake with a Pause button (on a phone, a recording of the Studio at a phone's size),
 // Specifications and the inquiry form as islands on the grey (Ryan, Nov 18: "if you want to ask a question, you don't
 // have to email the founder itself ... you just inquire"), and a footer near black over the photograph. Every word in
@@ -56,28 +56,30 @@ async function fill(page, values) {
   for (const [label, value] of Object.entries(values)) await form.getByLabel(label, { exact: true }).fill(value);
 }
 
-// The hero (Dec 2): the redesign canvas's words, centred over the photograph. A New pill for the latest post (Arche and
-// the FPV drone, Dec 1), Meet Heura Studios, and under it the line the hero has had since Nov 16 (Ryan: "can you change
-// the heading into Training agents without Machine Learning specialists"; Dec 2: "keep the training agents without"),
-// on two lines. The ways in (Ryan, Nov 26: "have book a demo and like start training for the sign up thing but have
-// them in the top text thing"): Book a demo (the booking page) and Start training (the app's sign-up); the header has
-// Log in and Book a demo. The page's title and description stay as they were.
+// The hero (Dec 2): the redesign canvas's, centred over the photograph. A New pill for the latest post (Arche and the
+// FPV drone, Dec 1), then the headline the hero has had since Nov 16 (Ryan: "can you change the heading into Training
+// agents without Machine Learning specialists"; Dec 2: "keep the training agents without", then "change the header just
+// to training agents without machine learning specialist"), on its own, in two lines. The ways in (Ryan, Nov 26: "have
+// book a demo and like start training for the sign up thing but have them in the top text thing"): Book a demo (the
+// booking page) and Start training (the app's sign-up); the header has Log in and Book a demo. The page's title and
+// description stay as they were.
 const DEMO = 'https://cal.com/ryan-tian-12q9bf/heura-studios-demo';
-test('the hero: the New pill, Meet Heura Studios, the line under it, Book a demo and Start training; the header has Log in and Book a demo', async () => {
+test('the hero: the New pill, the headline on its own, Book a demo and Start training; the header has Log in and Book a demo', async () => {
   const { page, errors, close } = await open('/');
   assert.equal(await page.title(), 'Post-training for AI-native companies – Heura Studios');
-  assert.equal(await page.locator('h1').innerText(), 'Meet Heura Studios');
+  assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Training agents without Machine Learning specialists');
   assert.equal(await page.locator('h1').count(), 1);
-  const line = page.locator('.ph-hero .ph-sub');
-  assert.equal((await line.innerText()).replace(/\s+/g, ' '), 'Training agents without Machine Learning specialists');
-  assert.equal(await line.locator('br').count(), 1, 'two lines');
+  assert.equal(await page.locator('h1 br').count(), 1, 'two lines');
+  assert.deepEqual(await page.locator('.ph-hero-in > *').evaluateAll(es => es.map(e => e.className.split(' ')[0])),
+    ['ph-pill', 'ph-title', 'ph-acts', 'hm-film'], 'nothing else: no name over it, no line under it');
+  assert.doesNotMatch(await page.locator('.ph-hero').innerText(), /Meet Heura Studios/);
   const pill = page.locator('.ph-hero a.ph-pill');
   assert.equal((await pill.innerText()).replace(/\s+/g, ' ').trim(), 'New Arche flies an FPV drone at 120 km/h');
   assert.equal(await pill.getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
   assert.deepEqual(await page.locator('.ph-acts > a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href'), a.classList.contains('ov-btn-primary')])),
     [['Book a demo', DEMO, true], ['Start training', 'https://app.heurastudios.com/signup', false]]);
-  const [pb, h1, sub, acts] = await Promise.all(['.ph-pill', 'h1', '.ph-sub', '.ph-acts'].map(s => page.locator(s).boundingBox()));
-  assert.ok(pb.y + pb.height <= h1.y && h1.y + h1.height <= sub.y && sub.y + sub.height <= acts.y, 'the pill, the name, the line, then the buttons');
+  const [pb, h1, acts] = await Promise.all(['.ph-pill', 'h1', '.ph-acts'].map(s => page.locator(s).boundingBox()));
+  assert.ok(pb.y + pb.height <= h1.y && h1.y + h1.height <= acts.y, 'the pill, the headline, then the buttons');
   assert.equal(await page.locator('header').getByRole('link', { name: 'Book a demo', exact: true }).count(), 1);
   assert.equal(await page.getByRole('link', { name: 'Sign up', exact: true }).count(), 0, 'no Sign up on the home page');
   assert.equal(await page.locator('header').getByRole('link', { name: 'Log in', exact: true }).count(), 1);
@@ -99,13 +101,37 @@ test('the New pill goes to a post that exists, the latest one', async () => {
   await close();
 });
 
-// Where they sit: centred under the line, side by side, Book a demo first, inside the page's margins, 44px to tap; on a
-// phone they share the row (as since Nov 26), down to 320px (there without the arrow).
-test('the hero’s Book a demo and Start training: side by side under the line, centred, at every width', async () => {
+// The headline's two lines: "Training agents without", then "Machine Learning specialists", from 768px up; on a phone
+// the first stays whole and the second breaks between its words, so no phrase is split.
+test('the headline: “Training agents without” on one line at every width, “Machine Learning specialists” on the next', async () => {
+  for (const width of [320, 360, 375, 390, 414, 600, 768, 834, 1024, 1280, 1440, 1600]) {
+    const { page, close } = await open('/', { viewport: { width, height: 860 } });
+    await page.evaluate(() => document.fonts.ready);
+    const lines = await page.evaluate(() => [...document.querySelector('h1').childNodes].filter(n => n.nodeType === 3 && n.textContent.trim())
+      .map(n => {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        const rects = [...r.getClientRects()].filter(q => q.width > 1);
+        return { text: n.textContent.trim(), lines: rects.length, top: rects[0].top };
+      }));
+    const where = `${width}px`;
+    assert.deepEqual(lines.map(l => l.text), ['Training agents without', 'Machine Learning specialists'], where);
+    assert.equal(lines[0].lines, 1, `${where}: the first line whole`);
+    assert.equal(lines[1].lines, width >= 768 ? 1 : 2, `${where}: the second`);
+    assert.ok(lines[1].top > lines[0].top, `${where}: under it`);
+    const size = await page.locator('h1').evaluate(h => parseFloat(getComputedStyle(h).fontSize));
+    assert.ok(size <= 72 && size >= (width >= 1024 ? 56 : 21), `${where}: ${size}px`);
+    await close();
+  }
+});
+
+// Where they sit: centred under the headline, side by side, Book a demo first, inside the page's margins, 44px to tap;
+// on a phone they share the row (as since Nov 26), down to 320px (there without the arrow).
+test('the hero’s Book a demo and Start training: side by side under the headline, centred, at every width', async () => {
   for (const width of [320, 360, 375, 390, 414, 600, 834, 900, 1024, 1280, 1600]) {
     const { page, close } = await open('/', { viewport: { width, height: 860 }, reducedMotion: 'reduce' });
     const where = `${width}px`;
-    const [sub, demo, start] = await Promise.all(['.ph-sub', '.ph-acts > .ov-btn-primary', '.ph-acts > .ph-btn-glass']
+    const [sub, demo, start] = await Promise.all(['h1', '.ph-acts > .ov-btn-primary', '.ph-acts > .ph-btn-glass']
       .map(s => page.locator(s).boundingBox()));
     const wrap = await page.locator('.ph-hero-in').evaluate(e => {
       const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
@@ -114,7 +140,7 @@ test('the hero’s Book a demo and Start training: side by side under the line, 
     for (const [name, b] of [['Book a demo', demo], ['Start training', start]]) {
       assert.ok(b.x >= wrap[0] - 0.5 && b.x + b.width <= wrap[1] + 0.5, `${where}: ${name} inside the margins`);
       assert.ok(b.height >= 44, `${where}: ${name} is a tap target`);
-      assert.ok(b.y >= sub.y + sub.height, `${where}: ${name} under the line`);
+      assert.ok(b.y >= sub.y + sub.height, `${where}: ${name} under the headline`);
     }
     assert.ok(demo.x + demo.width <= start.x + 0.5 && Math.abs(demo.y - start.y) <= 1, `${where}: Book a demo, then Start training, side by side`);
     const middle = (demo.x + start.x + start.width) / 2;
@@ -128,7 +154,7 @@ test('the hero’s Book a demo and Start training: side by side under the line, 
   }
 });
 
-// The words over the photograph: the pill, the name, the line, the header's, centred or in their row; and readable on
+// The words over the photograph: the pill, the headline, the header's, centred or in their row; and readable on
 // it, measured against the photograph itself (its pixels, with the words hidden; the pill's and Start training's frosted
 // fill stays, as the words sit on it): 4.5:1, or 3:1 for large type (24px, or 18.66px bold). Light: the ink on the light
 // veil; dark: the light ink on the dark veil.
@@ -141,7 +167,7 @@ for (const scheme of ['light', 'dark']) {
         const img = new Image(); img.src = m[1]; await img.decode();
         await document.fonts.ready;
       });
-      const words = await page.evaluate(() => [...document.querySelectorAll('.ph-top a, .ph-hero-in > .ph-pill, .ph-title, .ph-sub, .ph-acts > .ph-btn-glass')]
+      const words = await page.evaluate(() => [...document.querySelectorAll('.ph-top a, .ph-hero-in > .ph-pill, .ph-title, .ph-acts > .ph-btn-glass')]
         .filter(el => el.getBoundingClientRect().width > 0 && !el.matches('.ov-btn-primary'))
         .map(el => {
           const range = document.createRange();
@@ -580,8 +606,8 @@ for (const width of [320, 390, 1440]) {
   });
 }
 
-// The hero is centred (Dec 2): the pill, the name, the line and the buttons share the screen's middle; the sections
-// under it keep their headings on one left edge, as before.
+// The hero is centred (Dec 2): the pill, the headline and the buttons share the screen's middle; the sections under it
+// keep their headings on one left edge, as before.
 for (const width of [1280, 834, 375]) {
   test(`at ${width}px the hero is centred, and the section headings start on one left edge`, async () => {
     const { page, close } = await open('/', { viewport: { width, height: 860 } });
@@ -594,9 +620,9 @@ for (const width of [1280, 834, 375]) {
       };
       const acts = document.querySelector('.ph-acts').children;
       return {
-        middles: ['.ph-pill', '.ph-title', '.ph-sub'].map(s => mid(document.querySelector(s)))
+        middles: ['.ph-pill', '.ph-title'].map(s => mid(document.querySelector(s)))
           .concat((acts[0].getBoundingClientRect().left + acts[acts.length - 1].getBoundingClientRect().right) / 2),
-        lines: ['.ph-title', '.ph-sub'].map(s => getComputedStyle(document.querySelector(s)).textAlign),
+        lines: ['.ph-pill', '.ph-title'].map(s => getComputedStyle(document.querySelector(s).parentElement).textAlign),
         heads: [...document.querySelectorAll('main section h2:not(.ov-sr)')].map(left),
       };
     });

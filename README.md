@@ -25,7 +25,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/header.html`, `footer.html`, `logo.html` | The shared header (the sections, then Log in, the app's, and Book a demo, the booking page), footer (with the QOL suggestions box at its bottom) and logo |
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (Dec 2, 2026, the home page's): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and hero, its sections as islands on the grey, and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post |
-| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, Meet Heura Studios, Book a demo and Start training), the screen recording, specs, the inquiry form |
+| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: every Studio tool, what it takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -128,16 +128,16 @@ error and the site keeps its last good version. Fix the file and commit again.
 ## The photo look (the home page)
 
 Since Dec 2, 2026 the home page has the look of the "Corantic redesign" canvas (claude.ai, Main.dc.html), as Heura
-Studios (Ryan: "rebuild the new heurastudios landing site based on the new corantic site look", then "keep the
-training agents without"). `look: photo` in a page's front matter turns it on: `_layouts/default.html` marks the root
+Studios (Ryan: "rebuild the new heurastudios landing site based on the new corantic site look", then "change the
+header just to training agents without machine learning specialist"). `look: photo` in a page's front matter turns it on: `_layouts/default.html` marks the root
 (`html.ov-photo`) and puts `_includes/photo-header.html` and `photo-footer.html` in place of the shared header and
 footer, and `_includes/head.html` adds `photo.css` and preloads a phone-sized copy of the photograph.
 
 - **The hero:** the mountains photograph (`img/backdrops/mountains.webp`; under 1024px `mountains-1280.webp`, 1280 x
   720) from the top of the page to 260px above the hero's foot, fading out, under a veil (light, thicker on phones; dark
   in dark). The header sits on it (not sticky), then the New pill (the latest post: update its words and link in
-  `index.html` for a new one), Meet Heura Studios, the line under it, Book a demo and Start training, and the recording,
-  floating over the lake.
+  `index.html` for a new one), the headline in two lines ("Training agents without", "Machine Learning specialists"),
+  Book a demo and Start training, and the recording, floating over the lake.
 - **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
 - **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
   phone or a tablet they're as on every page.

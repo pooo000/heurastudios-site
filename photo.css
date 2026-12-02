@@ -114,10 +114,13 @@
 .ph-pill-tag { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 12px; }
 .ph-arrow { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* the headline, in two lines: "Training agents without", then "Machine Learning specialists" (as large as the second
+   fits in the column, up to 72px); on a phone the first stays whole (the size is what fits its 23 characters, at 0.55em
+   each) and the second breaks between its words */
 .ph-title {
-  margin-top: 28px; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -.05em; text-wrap: balance;
+  margin-top: 28px; font-size: clamp(21px, min(4.8vw + 8px, (100vw - 40px) / 12.8), 72px); line-height: 1.04;
+  letter-spacing: -.05em; text-wrap: balance;
 }
-.ph-sub { margin-top: 22px; font-size: clamp(18px, 2vw, 26px); line-height: 1.35; letter-spacing: -.03em; text-wrap: balance; }
 
 /* Book a demo, in the ink; Start training, frosted */
 .ph-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
