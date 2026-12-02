@@ -88,6 +88,13 @@
 .bl-studio dt { color: var(--ink-2); }
 .bl-studio dd { text-align: right; }
 @media (max-width: 720px) { .bl-studio-groups { grid-template-columns: 1fr; } }
+.bl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 22px; }
+.bl-stats > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.bl-stats b { display: block; font-size: 1.6em; line-height: 1.2; }
+.bl-stats span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 0.92em; }
+@media (max-width: 720px) { .bl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bl-post table.bl-compact th:first-child, .bl-post table.bl-compact td:first-child { min-width: 0; }
+.bl-post table.bl-compact th, .bl-post table.bl-compact td { padding-right: 12px; }
 .bl-post figcaption { max-width: 68ch; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .bl-end { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .bl-back { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
