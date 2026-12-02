@@ -1,41 +1,18 @@
-/* The Tools page (/tools/): the Studio's tools in its three groups, each as a card: its schematic icon on a plain
-   hairline tile (the owner's on a dark one; a group's very light color is only its dot), what it takes and gives, and
-   its recording under that. Two cards to a row on a wide screen, one on a phone. */
-:root {
-  --owner: #1d1d1f; --owner-ink: #f5f5f7;
-  --dot-signal: #9cc2ea; --dot-train: #c4b4e5; --dot-release: #d6b98a;
-}
-:root[data-theme="dark"] {
-  --owner: #f5f5f7; --owner-ink: #1d1d1f;
-  --dot-signal: #5f86b3; --dot-train: #8574b0; --dot-release: #a8895a;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --owner: #f5f5f7; --owner-ink: #1d1d1f;
-    --dot-signal: #5f86b3; --dot-train: #8574b0; --dot-release: #a8895a;
-  }
-}
+/* The Tools page (/tools/): today's notebook in four groups, each tool a card: its schematic icon on a plain hairline
+   tile, its name, what it takes and gives, and its recording under that. Two cards to a row on a wide screen, one on a
+   phone. Black and white: a group's dot is the ink. */
 
 .tl-main { padding: clamp(32px, 4vw, 64px) 0 clamp(88px, 10vw, 144px); }   /* the title as close under the header as the home page's (Nov 14) */
 .tl-intro .ov-lead { margin-top: 20px; }
-/* the owner's tools: the dark tile says it, and the key names it once ("Owner only" is read out on each, for screen
-   readers) */
-.hm-key { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
-.hm-key-tile { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--owner); }
-.hm-owner {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
-  white-space: nowrap; border: 0;
-}
+/* the recordings' small print: what they show and that the runs are simulated */
+.tl-note { max-width: 62ch; margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 
 .tl-group { margin-top: clamp(56px, 7vw, 96px); }
 .tl-group-name {
   display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
   font-family: var(--serif); font-size: clamp(26px, .8vw + 21px, 32px); font-weight: 400; line-height: 1.15; letter-spacing: -.01em;
 }
-.hm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
-.cat-signal .hm-dot { background: var(--dot-signal); }
-.cat-train .hm-dot { background: var(--dot-train); }
-.cat-release .hm-dot { background: var(--dot-release); }
+.hm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
 
 .tl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 @media (max-width: 899px) { .tl-list { grid-template-columns: minmax(0, 1fr); } }
@@ -50,7 +27,11 @@
   border: 1px solid var(--rule); background: var(--page); color: var(--ink);
 }
 .hm-tile svg { display: block; }
-.tl-tool.is-owner .hm-tile { border-color: var(--owner); background: var(--owner); color: var(--owner-ink); }
+/* a tool that's just come: a small ink tag after its name */
+.tl-new {
+  padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 12px; font-weight: 400;
+  line-height: 1.6; letter-spacing: 0;
+}
 .tl-io { display: grid; gap: 6px; margin-top: 16px; }
 .tl-io > div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); column-gap: 8px; }
 .tl-io dt { padding-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
