@@ -1,17 +1,17 @@
 ---
-title: "Arche in hardware: FPV drones"
-description: "Heura Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA on a free Kaggle GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read."
+title: "Arche in Hardware: FPV drones"
+description: "Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA on a free Kaggle GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read."
 author: Ryan
 ---
 
-Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Heura Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
+Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
 
 <figure>
-<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" autoplay muted loop playsinline preload="auto" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Heura Arche’s latest call. On the right, the circuit from above and the path flown."></video>
-<figcaption>Heura Arche piloting exam circuit 13000, a circuit it had never flown: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
+<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" autoplay muted loop playsinline preload="auto" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown."></video>
+<figcaption>Arche piloting exam circuit 13000, a circuit it had never flown: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
 </figure>
 
-Arche in hardware is where we put Arche in charge of a machine, and this drone is the first. Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. You don’t need a bigger model to fly a drone through arches at 120 km/h. You need your model trained on that one job. That fine-tune ran on one of Kaggle’s free GPUs.
+Arche in Hardware is where we put Arche in charge of a machine, and this drone is the first. Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. You don’t need a bigger model to fly a drone through arches at 120 km/h. You need your model trained on that one job. That fine-tune ran on one of Kaggle’s free GPUs.
 
 Three parts fly the drone: a Boxes model sees, Arche calls the line and the speed, and the flight computer moves the motors, with a safety planner checking Arche’s calls in between.
 
@@ -50,7 +50,7 @@ The split-S uses the same chain. At the top it rolls upside down at 12 radians a
 ### By the numbers
 
 <div class="bl-stats">
-<div><b>2B</b><span>parameters in Heura Arche</span></div>
+<div><b>2B</b><span>parameters in Arche</span></div>
 <div><b>17.4M</b><span>of them trained by the pilot LoRA, under 1%</span></div>
 <div><b>14.5 min</b><span>of training on one free Kaggle T4</span></div>
 <div><b>98%</b><span>speed calls matching the expert’s, on 300 situations held out from training</span></div>
@@ -79,12 +79,12 @@ Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybulle
 
 ### Training Arche
 
-Arche learned the job the way any Heura model learns one: a LoRA trained on lessons, scored on an eval set it never trains on. Each lesson is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment. The eyes and planner flew 16 practice circuits to record 3,657 of them; Arche trained on 3,142, and 300 others are the eval set. The base is Heura Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked. The LoRA is rank 16 on every attention and MLP layer of the language model.
+Arche learned the job the way any Heura model learns one: a LoRA trained on lessons, scored on an eval set it never trains on. Each lesson is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment. The eyes and planner flew 16 practice circuits to record 3,657 of them; Arche trained on 3,142, and 300 others are the eval set. The base is Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked. The LoRA is rank 16 on every attention and MLP layer of the language model.
 
 The run went on one of Kaggle’s T4s rather than inside the Studio, so here it is laid out the way the Studio’s Fine-tune tab lays out a run:
 
 <div class="bl-studio" role="group" aria-label="The pilot’s run, laid out like the Fine-tune tab in Heura Studios">
-<p class="bl-studio-head"><strong>Fine-tune</strong> <span>Heura Arche 0.43.0 → arche-pilot</span></p>
+<p class="bl-studio-head"><strong>Fine-tune</strong> <span>Arche 0.43.0 → arche-pilot</span></p>
 <p class="bl-studio-set">1 round on 3,142 lessons. Eval set: 300 situations held out from training.</p>
 <div class="bl-studio-groups">
 <section><h3>Evals</h3><dl>
@@ -104,7 +104,7 @@ The run went on one of Kaggle’s T4s rather than inside the Studio, so here it 
 </dl></section>
 <section><h3>Serving</h3><dl>
 <dt>Answer time</dt><dd>1.0 s on a T4</dd>
-<dt>Base model</dt><dd>Heura Arche 0.43.0</dd>
+<dt>Base model</dt><dd>Arche 0.43.0</dd>
 <dt>Adapter</dt><dd>LoRA, rank 16</dd>
 <dt>Loaded</dt><dd>4.0 GiB</dd>
 <dt>Training peak</dt><dd>5.2 GiB</dd>
@@ -124,14 +124,14 @@ On a 20 m wide track, the median miss on the line was 1.0 m, and none of its 300
 The exam: 10 circuits the drone had never flown, 1.5 to 1.7 km each, one lap each at a 120 km/h set speed. A lap counts only if the drone gets through every arch, the split-S included, without touching anything.
 
 <figure>
-<img src="/img/blog/arche-pilot-exam.png" width="1620" height="574" alt="A bar chart of laps finished out of 10. The planner that sees every obstacle: 7. Heura Arche with the eyes: 6, in black. The eyes and planner without Arche: 5.">
-<figcaption>Laps finished on the 10 exam circuits. Heura Arche finished one more than the same eyes and planner flying without it.</figcaption>
+<img src="/img/blog/arche-pilot-exam.png" width="1620" height="574" alt="A bar chart of laps finished out of 10. The planner that sees every obstacle: 7. Arche with the eyes: 6, in black. The eyes and planner without Arche: 5.">
+<figcaption>Laps finished on the 10 exam circuits. Arche finished one more than the same eyes and planner flying without it.</figcaption>
 </figure>
 
 | Brain | Laps | Crash / miss | Arches | Lap time | Average | At 120 | Closest |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Planner that sees every obstacle | 7 | 3 / 0 | 57 | 51.0 s | 119.4 km/h | 96.8% | 0.18 m |
-| **Heura Arche + eyes + safety planner** | **6** | **2** / 2 | 55 | 54.4 s | 111.6 km/h | 73.1% | **0.53 m** |
+| **Arche + eyes + safety planner** | **6** | **2** / 2 | 55 | 54.4 s | 111.6 km/h | 73.1% | **0.53 m** |
 | Eyes + planner, no Arche | 5 | 3 / 2 | 54 | 52.8 s | 116.2 km/h | 83.8% | 0.44 m |
 {: .bl-compact}
 
@@ -141,7 +141,7 @@ In the air, Arche made 2,016 calls over 414 seconds and 11.9 km of flying, and t
 
 ### Circuit by circuit
 
-| Circuit | Lap | Sees every obstacle | Eyes + planner | Heura Arche |
+| Circuit | Lap | Sees every obstacle | Eyes + planner | Arche |
 | --- | --- | --- | --- | --- |
 | 13000 | 1,552 m | 119.7 km/h | 117.6 km/h | 119.3 km/h |
 | 13001 | 1,542 m | 119.7 km/h | 116.4 km/h | 113.3 km/h |
