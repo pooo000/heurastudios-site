@@ -4,11 +4,50 @@ description: "Heura Arche, our 2B base model, piloting a simulated FPV racing dr
 author: Ryan
 ---
 
-Heura Arche is our base model, and it’s small: 2 billion parameters, 4 GiB of GPU memory once loaded. Heura Studios is built on one bet: you don’t need a bigger model, you need your model trained on your one job.
+<figure>
+<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" controls muted loop playsinline preload="metadata" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Heura Arche’s latest call. On the right, the circuit from above and the path flown."></video>
+<figcaption>Heura Arche piloting exam circuit 13000, a circuit it had never flown: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
+</figure>
 
-Arche in hardware is where we put Arche in charge of a machine. First up: a simulated FPV racing drone. In our [last post](/blog/fpv-drone/), a Boxes model learned to be its eyes. This time Arche sits in the pilot’s seat. Five times a second it reads what the eyes see, written out as text, and calls the line to fly and the speed to hold: on a looping circuit, at 120 km/h, through arches, with a split-S between two layers of track. A planner rides along as a safety net and only steps in to stop a crash or a missed arch.
+That’s Heura Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h: through arches, around sharp turns, and down a split-S between two layers of track. Arche in hardware is where we put Arche in charge of a machine, and this drone is the first.
 
-## By the numbers
+Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. Heura Studios is built on one bet: you don’t need a bigger model, you need your model trained on your one job. One LoRA, trained for 14 and a half minutes on a free Kaggle GPU, taught Arche this one.
+
+Three parts fly the drone: a Boxes model sees, Arche calls the line and the speed, and the flight computer moves the motors, with a safety planner checking Arche’s calls in between.
+
+## The Boxes feature: how the drone sees
+
+The Boxes tab in Heura Studios trains a model to draw a labelled box around everything you care about in a picture or a video. It takes clips straight in: your browser splits them into frames, you box a few, and once a version is trained it boxes the rest and shows you only the frames it’s unsure about.
+
+Here a Boxes model is the drone’s only eyes. Nothing tells the drone where the obstacles are.
+
+- **What it looks for:** three labels, pillar, block and arch. Each box in the video is coloured by its label and shows its score: pink for pillars, blue for blocks, purple for arches.
+- **How often:** every camera frame, 30 a second, at 480 × 360 pixels, in 33 ms a frame on a T4.
+- **How well:** on 1,084 frames from laps it never trained on, it caught 97.5% of the nearby obstacles.
+- **What happens to the boxes:** each frame’s boxes go into a map of what’s ahead, which keeps track of obstacles after they leave the frame. Arches only count once most of their width is in view, since a hidden leg would put the opening in the wrong place.
+
+The eyes are the same Boxes model as in our [last post](/blog/fpv-drone/), trained on with the new arch label.
+
+## Arche: the pilot’s calls
+
+Five times a second, the map and the drone’s state go to Arche as plain text: its speed, where it sits across the track, how the track turns, and for each stretch ahead, the gap that’s free and any arch. Arche answers in one short line, like `line +2.5, speed 100`: where to be across the track, in metres, and what share of the 120 km/h set speed to hold.
+
+A safety planner rides along. Thirty times a second it flies Arche’s call through 363 short futures and keeps it, unless it would hit something or miss an arch. Then it overrides the call, and the override is logged.
+
+## Motor movement: from a call to four motors
+
+A quadcopter has no wings and no rudder. Every move it makes comes from the speeds of its four motors. The flight computer does that part, 240 times a second, while the physics runs at 480 steps a second.
+
+1. **Speed and line to a push.** From the line and speed asked for, it works out the push the drone needs: forward, sideways and up, plus the extra sideways push a turn takes at that speed. The sideways push comes first, so the drone holds its line before it chases speed.
+2. **Push to tilt.** A quad’s thrust only points out of its top, so to push sideways it tilts. The flight computer tips the drone until its thrust points the right way, never more than 72°, and budgets the sideways push from 80% of full thrust.
+3. **Tilt to spin rates.** It turns the gap between the tilt it has and the tilt it wants into spin rates: up to 14 radians a second to roll and pitch, and up to 3 to turn the nose, which it keeps pointed 8 m down the track.
+4. **Spin rates to motors.** A mixer splits the thrust and those spin rates across the four motors, in an X. If the mix asks a motor for less than nothing, it raises all four together, so the drone keeps control even with the throttle low.
+
+The split-S uses the same chain. At the top it rolls upside down at 12 radians a second on 35% of its weight in thrust. Then it pulls through a half loop that was planned from the physics: it tried 1,520 ways to pull, kept the one that comes out level 6 m up through the bottom arch, and tracks it with its thrust.
+
+## The specs
+
+### By the numbers
 
 <div class="bl-stats">
 <div><b>2B</b><span>parameters in Heura Arche</span></div>
@@ -22,29 +61,23 @@ Arche in hardware is where we put Arche in charge of a machine. First up: a simu
 <div><b>0.53 m</b><span>its closest pass to anything on a finished lap</span></div>
 </div>
 
-<figure>
-<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" controls muted loop playsinline preload="metadata" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Heura Arche’s latest call. On the right, the circuit from above and the path flown."></video>
-<figcaption>Heura Arche piloting exam circuit 13000: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. The safety planner overrode Arche on 12.9% of its decisions on this lap. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
-</figure>
+### The drone and the circuit
 
-## The job
+Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones), an open-source quadcopter simulator built on PyBullet.
 
-Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones), an open-source quadcopter simulator built on PyBullet, with the same racing quad as last time: 0.83 kg, 4.17 times as much thrust as weight.
-
+- **Drone:** the simulator’s racing quad, 0.83 kg, with 4.17 times as much thrust as weight.
 - **Circuit:** a loop of sharp turns, down to a 60 m radius, 20 m wide and 1.5 to 1.7 km a lap. About 60 pillars and blocks, always leaving a 4 m lane open, and 5 or 6 arches with 8 m openings set a few metres off the centre of the track.
-- **Two layers:** the drone flies out and around the loop 6 m up, then climbs to 22 m on the straight back. At its end it threads the top of a stacked arch, then drops back through the bottom with a split-S: a half roll and a half loop.
+- **Two layers:** the drone flies out and around the loop 6 m up, then climbs to 22 m on the straight back. At its end it threads the top of a stacked arch, then drops back through the bottom with the split-S.
 - **Set speed:** 120 km/h, slowing only for the split-S.
 - **Fresh every time:** each circuit is generated from a seed. The exam used 10 that never appeared in training.
 
-## What Arche does in the cockpit
+### The eyes
 
-1. **Eyes, 30 times a second.** A Boxes model (D-FINE nano, trained on from the last post’s eyes with a third label, arch) finds every pillar, block and arch in the camera frame. It trained for 20 minutes on 6,006 frames from 12 laps flown by the planner that sees every obstacle, 4,936 of its boxes arches. On 1,084 frames from 3 other laps it caught 97.5% of the nearby objects and 69.9% of all of them, with a precision of 0.67, in 32.7 ms a frame.
-2. **Map.** The boxes become a map of what’s ahead.
-3. **Arche, 5 times a second.** The map and the drone’s state go to Arche as plain text: its speed, where it sits across the track, how the track turns, and for each stretch ahead, the gap that’s free and any arch. Arche answers in one short line, like `line +2.5, speed 100`: where to be across the track, in metres, and what share of the set speed to hold.
-4. **Safety planner, 30 times a second.** It flies Arche’s call through 363 short futures and keeps it, unless it would hit something or miss an arch. Then it overrides the call, and the override is logged.
-5. **Flight computer, 240 times a second.** It turns the plan into motor commands, points the nose down the track, and flies the split-S.
+- **Model:** D-FINE nano, from the Studio’s Boxes engine, trained on from the last post’s eyes with a third label, arch.
+- **Training:** 20 minutes, 5 epochs, on 6,006 frames from 12 laps flown by a planner that sees every obstacle. 4,936 of the boxes are arches.
+- **Test:** 1,084 frames from 3 other laps. 97.5% of nearby obstacles caught and 69.9% of all of them, with a precision of 0.67, in 32.7 ms a frame.
 
-## Training Arche
+### Training Arche
 
 Arche learned the job the way any Heura model learns one: a LoRA trained on lessons, scored on an eval set it never trains on. Each lesson is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment. The eyes and planner flew 16 practice circuits to record 3,657 of them; Arche trained on 3,142, and 300 others are the eval set. The base is Heura Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked. The LoRA is rank 16 on every attention and MLP layer of the language model.
 
@@ -86,7 +119,7 @@ The run went on one of Kaggle’s T4s rather than inside the Studio, so here it 
 
 On a 20 m wide track, the median miss on the line was 1.0 m, and none of its 300 answers on the eval set came out in a form the drone couldn’t read.
 
-## Results
+### Results
 
 The exam: 10 circuits the drone had never flown, 1.5 to 1.7 km each, one lap each at a 120 km/h set speed. A lap counts only if the drone gets through every arch, the split-S included, without touching anything.
 
@@ -106,7 +139,7 @@ Crash / miss counts crashes and missed arches. Lap time, average speed on the lo
 
 In the air, Arche made 2,016 calls over 414 seconds and 11.9 km of flying, and the drone could read every one. The planner overrode it on 2,847 of its 12,066 decisions: 23.6% across the exam, from 12.9% on circuit 13000 to 36.3% on 13006.
 
-## Circuit by circuit
+### Circuit by circuit
 
 | Circuit | Lap | Sees every obstacle | Eyes + planner | Heura Arche |
 | --- | --- | --- | --- | --- |
@@ -136,7 +169,7 @@ That’s Heura Studios in one flight. Pick the job, write the lessons, train a L
 - **10 circuits is a small exam.** Six laps against five is a lead, not proof.
 - **It isn’t real time yet.** Arche takes about a second per call on a T4, and the simulator waits for it. Five calls a second in real time needs it about 5 times faster.
 - **The split-S is slow.** The two layers are only 16 m apart, so the drone brakes to about 40 km/h to fit the half loop.
-- **The drone is simulated.** Rendered frames, simulated physics, and a drone that knows exactly where it is, as in the [last post](/blog/fpv-drone/).
+- **The drone is simulated.** Rendered frames, simulated physics, and a drone that knows exactly where it is. The eyes trained on boxes the simulator drew, not ones boxed by a person in the Studio; a real drone needs real footage, boxed in the Boxes tab.
 
 ## Train your own
 
