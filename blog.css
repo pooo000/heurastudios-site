@@ -1,10 +1,13 @@
 /* The blog (/blog/ and each post, built by Jekyll from _layouts/): one reading column, like the legal pages.
    Builds on site.css: the tokens (light and dark), the header and the footer. */
 
-.bl-main { padding: clamp(32px, 4vw, 64px) 0 clamp(64px, 8vw, 112px); }   /* the title as close under the header as the home page's (Nov 14) */
+.bl-main { padding: clamp(32px, 4vw, 64px) 0 clamp(64px, 8vw, 112px); }
+/* the reading font (Ryan, Dec 1, 2026: "something more readable ... round and nice but also formal enough"): DM Sans
+   in the column, with the mono spacing tweaks undone; the header, the footer and code stay as they are */
+.bl-main { font-family: var(--read); font-size: 16px; line-height: 1.65; letter-spacing: 0; word-spacing: normal; }   /* the title as close under the header as the home page's (Nov 14) */
 .bl-wrap { max-width: 880px; }
 .bl-main h1 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 3vw + 22px, 64px);
+  font-family: var(--read); font-weight: 400; font-size: clamp(40px, 3vw + 22px, 64px);
   line-height: 1.03; letter-spacing: -.02em; text-wrap: balance;
 }
 .bl-main a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
@@ -16,7 +19,7 @@
 .bl-list > li { display: grid; gap: 6px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .bl-list time { color: var(--ink-2); font-size: 15px; }
 .bl-list h2 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(24px, .8vw + 20px, 30px);
+  font-family: var(--read); font-weight: 400; font-size: clamp(24px, .8vw + 20px, 30px);
   line-height: 1.15; letter-spacing: -.01em; text-wrap: balance;
 }
 .bl-list h2 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
@@ -40,7 +43,7 @@
 .bl-post > * + * { margin-top: 14px; }
 .bl-post p, .bl-post ul, .bl-post ol { max-width: 68ch; }
 .bl-post h2 {
-  margin-top: 48px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, .8vw + 21px, 32px);
+  margin-top: 48px; font-family: var(--read); font-weight: 400; font-size: clamp(26px, .8vw + 21px, 32px);
   line-height: 1.15; letter-spacing: -.01em;
 }
 .bl-post h3 { margin-top: 28px; font-size: 18px; font-weight: 700; }

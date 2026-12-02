@@ -9,6 +9,9 @@ const path = require('node:path');
 const { startServer, launch, buildSite, ROOT } = require('./helpers');
 
 const FAMILY = 'Roboto Mono:ital,wght@0,400;0,700;1,400;1,700';
+// the blog's reading column is DM Sans (Ryan, Dec 1, 2026: "something more readable ... round and nice but also formal
+// enough"); the header and footer around it, and code in a post, stay as they were
+const READ = 'DM Sans:ital,wght@0,400;0,700;1,400;1,700';
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 // the repo's files that make the site: pages, layouts, posts, styles, scripts and the config (not these tests)
@@ -27,7 +30,7 @@ let server, browser;
 test.before(async () => { server = await startServer(); browser = await launch(); });
 test.after(async () => { await browser.close(); await server.close(); });
 
-test('every page and layout asks Google Fonts for Roboto Mono, 400 and 700, upright and italic, and for nothing else', () => {
+test('every page and layout asks Google Fonts for Roboto Mono and DM Sans (the blog column), 400 and 700, upright and italic, and for nothing else', () => {
   // every page as Jekyll builds it (the <head> is _includes/head.html)
   const site = buildSite();
   const built = (rel = '') => fs.readdirSync(path.join(site, rel)).flatMap(name => {
@@ -43,7 +46,7 @@ test('every page and layout asks Google Fonts for Roboto Mono, 400 and 700, upri
     const links = [...html.matchAll(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/[^"]*)">/g)]
       .map(m => new URL(m[1]));
     assert.equal(links.length, 1, `${f}: one Google Fonts stylesheet`);
-    assert.deepEqual(links[0].searchParams.getAll('family'), [FAMILY], f);
+    assert.deepEqual(links[0].searchParams.getAll('family'), [FAMILY, READ], f);
     assert.equal(links[0].searchParams.get('display'), 'swap', `${f}: the words show while the font loads`);
     assert.match(html, /<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, f);
     assert.match(html, /<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/, f);
@@ -68,6 +71,7 @@ test('--sans and --serif in site.css are both Roboto Mono, with the same fallbac
   assert.match(token('serif'), /^"Roboto Mono", /, '--serif');
   assert.equal(token('serif'), token('sans'), 'a headline that can’t get Roboto Mono falls back to what the text does');
   assert.match(token('sans'), /, monospace$/);
+  assert.match(token('read'), /^"DM Sans", .*, sans-serif$/, '--read, the blog column\'s font');
 });
 
 test('every weight the styles ask for is one the page loads, 400 or 700, so what the CSS says is what shows', () => {
@@ -91,12 +95,13 @@ async function checkWords(url, p) {
       .map(el => {
         const s = getComputedStyle(el);
         return { what: `${el.tagName.toLowerCase()} “${(el.value || el.textContent).trim().slice(0, 30)}”`,
-          family: s.fontFamily.replace(/"/g, ''), weight: s.fontWeight, style: s.fontStyle, code: Boolean(el.closest('code, pre')) };
+          family: s.fontFamily.replace(/"/g, ''), weight: s.fontWeight, style: s.fontStyle, code: Boolean(el.closest('code, pre')),
+          blog: Boolean(el.closest('.bl-main')) };
       }));
     assert.ok(words.length > 20, `${p}: words found`);
     for (const w of words) {
       if (w.code) { assert.match(w.family, /monospace$/, `${p}: ${w.what}`); continue; }
-      assert.match(w.family, /^Roboto Mono, /, `${p}: ${w.what}`);
+      assert.match(w.family, w.blog ? /^DM Sans, / : /^Roboto Mono, /, `${p}: ${w.what}`);
       assert.ok(['400', '700'].includes(w.weight), `${p}: ${w.what} at ${w.weight}`);
     }
     return words;
@@ -112,7 +117,8 @@ test('every word on every page is set in Roboto Mono, at 400 or 700', async () =
 test('and on the blog as Jekyll builds it, a post’s italics included', async () => {
   const built = await startServer(buildSite());
   try {
-    for (const p of ['/blog/', '/blog/heura-eval-004/', '/blog/sleep-training/', '/blog/what-teams-train/']) {
+    for (const p of ['/blog/', '/blog/heura-eval-004/', '/blog/sleep-training/', '/blog/what-teams-train/',
+      '/blog/arche-in-hardware-fpv-drones/']) {
       await checkWords(built.url, p);
     }
     const words = await checkWords(built.url, '/blog/why-heura-studios-fits-small-business/');

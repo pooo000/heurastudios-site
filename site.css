@@ -32,6 +32,7 @@
   --canvas-dot: #cfcfcf; /* the Studio canvas's dots (#cfcfd4); the margins no longer draw them */
   --sans: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --serif: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --read: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;   /* the blog's reading font (Dec 1) */
   --gutter: clamp(20px, 4vw, 48px);
   --header: 68px;   /* the header: 12px over its capsule, which is 56px tall */
   color-scheme: light;
