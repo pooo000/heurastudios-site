@@ -4,14 +4,14 @@ description: "Heura Arche, our 2B base model, piloting a simulated FPV racing dr
 author: Ryan
 ---
 
+Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Heura Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
+
 <figure>
-<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" controls muted loop playsinline preload="metadata" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Heura Arche’s latest call. On the right, the circuit from above and the path flown."></video>
+<video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" autoplay muted loop playsinline preload="auto" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Heura Arche’s latest call. On the right, the circuit from above and the path flown."></video>
 <figcaption>Heura Arche piloting exam circuit 13000, a circuit it had never flown: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
 </figure>
 
-That’s Heura Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h: through arches, around sharp turns, and down a split-S between two layers of track. Arche in hardware is where we put Arche in charge of a machine, and this drone is the first.
-
-Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. Heura Studios is built on one bet: you don’t need a bigger model, you need your model trained on your one job. One LoRA, trained for 14 and a half minutes on a free Kaggle GPU, taught Arche this one.
+Arche in hardware is where we put Arche in charge of a machine, and this drone is the first. Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. You don’t need a bigger model to fly a drone through arches at 120 km/h. You need your model trained on that one job. That fine-tune ran on one of Kaggle’s free GPUs.
 
 Three parts fly the drone: a Boxes model sees, Arche calls the line and the speed, and the flight computer moves the motors, with a safety planner checking Arche’s calls in between.
 
