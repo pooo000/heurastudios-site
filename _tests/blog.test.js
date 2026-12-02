@@ -34,6 +34,14 @@ const TEAMS_TITLE = 'What teams train in Heura Studios';
 const TEAMS_SUMMARY = 'Eight jobs a team can train on Heura Arche without a machine learning specialist, from SQL and ' +
   'code review to contracts and runbooks: the script, the data and tests each one starts with, and where the model runs.';
 
+// the FPV drone posts (Dec 1, 2026): the Boxes eyes (rounds 1-5), then Arche as the pilot (round 6)
+const FPV = '/blog/fpv-drone/';
+const FPV_TITLE = 'Teaching a racing drone to see with Heura Studios';
+const FPV_SUMMARY = 'We trained a Heura Studios Boxes model on GPUs to be the only eyes of a simulated FPV racing drone. Cruising at 162 km/h through courses it never trained on, it finished 46 of 48.';
+const ARCHE = '/blog/arche-in-hardware-fpv-drones/';
+const ARCHE_TITLE = 'Arche in Hardware: FPV drones';
+const ARCHE_SUMMARY = 'Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read.';
+
 async function open(p, options = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, ...options });
   const page = await ctx.newPage();
@@ -50,26 +58,34 @@ test('the blog lists the posts, newest first, each with its date, summary and re
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Blog');
   assert.equal(await page.locator('.bl-lead').textContent(), 'Model reports and notes from the Heura Studios team.');
   const hrefs = await page.locator('.bl-list > li h2 a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  assert.deepEqual(hrefs, [TEAMS, SLEEP, SMB, POST]);
-  const newest = page.locator('.bl-list > li').first();
+  assert.deepEqual(hrefs, [ARCHE, FPV, TEAMS, SLEEP, SMB, POST]);
+  for (const [n, href, title, summary] of [[0, ARCHE, ARCHE_TITLE, ARCHE_SUMMARY], [1, FPV, FPV_TITLE, FPV_SUMMARY]]) {
+    const item = page.locator('.bl-list > li').nth(n);
+    assert.equal(await item.locator('time').textContent(), 'December 1, 2026');
+    assert.equal(await item.locator('time').getAttribute('datetime'), '2026-12-01');
+    assert.equal(await item.getByRole('link', { name: title }).getAttribute('href'), href);
+    assert.equal(await item.locator('.bl-summary').textContent(), summary);
+    assert.equal(await item.locator('.bl-report').count(), 0, 'no report to download');
+  }
+  const newest = page.locator('.bl-list > li').nth(2);
   assert.equal(await newest.locator('time').textContent(), 'November 18, 2026');
   assert.equal(await newest.locator('time').getAttribute('datetime'), '2026-11-18');
   assert.equal(await newest.getByRole('link', { name: TEAMS_TITLE }).getAttribute('href'), TEAMS);
   assert.equal(await newest.locator('.bl-summary').textContent(), TEAMS_SUMMARY);
   assert.equal(await newest.locator('.bl-report').count(), 0, 'no report to download');
-  const sleep = page.locator('.bl-list > li').nth(1);
+  const sleep = page.locator('.bl-list > li').nth(3);
   assert.equal(await sleep.locator('time').textContent(), 'November 8, 2026');
   assert.equal(await sleep.locator('time').getAttribute('datetime'), '2026-11-08');
   assert.equal(await sleep.getByRole('link', { name: SLEEP_TITLE }).getAttribute('href'), SLEEP);
   assert.equal(await sleep.locator('.bl-summary').textContent(), SLEEP_SUMMARY);
   assert.equal(await sleep.locator('.bl-report').count(), 0, 'no report to download');
-  const first = page.locator('.bl-list > li').nth(2);
+  const first = page.locator('.bl-list > li').nth(4);
   assert.equal(await first.locator('time').textContent(), 'October 15, 2026');
   assert.equal(await first.locator('time').getAttribute('datetime'), '2026-10-15');
   assert.equal(await first.getByRole('link', { name: SMB_TITLE }).getAttribute('href'), SMB);
   assert.equal(await first.locator('.bl-summary').textContent(), SMB_SUMMARY);
   assert.equal(await first.locator('.bl-report').count(), 0, 'a post without a report has no report link');
-  const second = page.locator('.bl-list > li').nth(3);
+  const second = page.locator('.bl-list > li').nth(5);
   assert.equal(await second.locator('time').textContent(), 'October 14, 2026');
   assert.equal(await second.locator('time').getAttribute('datetime'), '2026-10-14');
   const link = second.getByRole('link', { name: TITLE });

@@ -2,6 +2,7 @@
 title: "Arche in Hardware: FPV drones"
 description: "Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read."
 author: Ryan
+date: 2026-12-01 17:00:00 -0800
 ---
 
 Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
