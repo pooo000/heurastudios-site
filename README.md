@@ -1,4 +1,4 @@
-# corantic.com (the `corantic` branch)
+# corantic.com
 
 The Corantic marketing site: home page, Tools page, Datasets page, blog, legal pages and the old `/waitlist/` page. It's a
 static site that GitHub Pages builds with Jekyll 3.10, plus a small Google Apps Script that saves form sign-ups to a
@@ -6,8 +6,14 @@ Google Sheet.
 
 ## The Corantic copy (Dec 2, 2026)
 
-This branch is a copy of the heurastudios.com site (`main`) with the company renamed from Heura Studios to Corantic.
-`main` and the live heurastudios.com are unchanged.
+The heurastudios.com site with the company renamed from Heura Studios to Corantic (made on the `corantic` branch,
+merged into `main` and live at corantic.com since Dec 2, 2026).
+
+- **corantic.com:** registered at Squarespace Domains, DNS there: four A records to GitHub Pages
+  (185.199.108-111.153) and `www` CNAME pooo000.github.io.
+- **heurastudios.com** and www redirect here with a 301, path and query kept: a Cloudflare Redirect Rule in the
+  heurastudios.com zone ("heurastudios.com to corantic.com"), which only works because those two hosts' records are
+  proxied (orange cloud). app., docs. and the mail records are untouched.
 
 - **Renamed:** every page, post, tab title, meta tag, the header and footer, the current Terms and Privacy Policy, the
   link-preview card (`og-image.png`), and the site's own address (`CNAME`, `url` in `_config.yml`, the sitemap, robots,
