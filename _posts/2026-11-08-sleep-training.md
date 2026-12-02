@@ -4,7 +4,7 @@ description: "We adapted Google Research’s SLEEP framework to Heura Arche and 
 author: Ryan
 ---
 
-Corantic rests on one idea: a base model your team keeps teaching. That only works if the model can learn a new job without getting worse at the ones it already does, and usually it can't. Train a model on something new and it loses some of what it knew. Researchers call this catastrophic forgetting.
+Heura Studios rests on one idea: a base model your team keeps teaching. That only works if the model can learn a new job without getting worse at the ones it already does, and usually it can't. Train a model on something new and it loses some of what it knew. Researchers call this catastrophic forgetting.
 
 This fall we tried a training method modeled on sleep. We taught Heura Arche two new jobs with it, a case-competition coach and a data analyst, and compared it with a plain fine-tune on the same examples. Sleep training learned both jobs better: in its two runs, 94 and 88 more benchmark items right than the live model, against 73 for the plain fine-tune. The second run also forgot less than the first. Not enough yet, though: neither sleep version has shipped, and Arche 0.26 is still the live model.
 
@@ -16,7 +16,7 @@ Google Research’s [SLEEP framework](https://research.google/blog/the-sleep-fra
 
 Heura Arche is our 2B model, built on Qwen3-VL-2B-Instruct and trained with LoRA adapters: small sets of weights trained on top of the base model. Our version keeps three ideas from the paper and fits them to one dense model and two GPUs.
 
-![Diagram of sleep training drawn as a Corantic pipeline. Three inputs feed a new expert: job examples for case coaching and data analysis, trained as written (awake); Arche 0.26’s old skills in its own words, where its own answer that keeps every fact replaces the original (sleep: consolidation); and checked dreams, new practice questions answered by the best jobs model with its tools, kept only when right (sleep: dreaming). The new expert is a fresh LoRA adapter on top of Arche 0.26, which is merged into the base and frozen. The expert and Arche 0.26 are joined into one adapter: the next Arche.](/img/blog/sleep-training-how-it-works.png)
+![Diagram of sleep training drawn as a Heura Studios pipeline. Three inputs feed a new expert: job examples for case coaching and data analysis, trained as written (awake); Arche 0.26’s old skills in its own words, where its own answer that keeps every fact replaces the original (sleep: consolidation); and checked dreams, new practice questions answered by the best jobs model with its tools, kept only when right (sleep: dreaming). The new expert is a fresh LoRA adapter on top of Arche 0.26, which is merged into the base and frozen. The expert and Arche 0.26 are joined into one adapter: the next Arche.](/img/blog/sleep-training-how-it-works.png)
 
 - **Expansion.** The live model, Arche 0.26, is merged into the base and frozen. The new jobs go into a new expert, a fresh LoRA adapter trained on top of it. Afterwards the two are joined into one adapter, and we check in full precision that the joined adapter computes what the two did together.
 - **Consolidation.** Before training, Arche 0.26 answers the questions from its own training data. Wherever its answer keeps the facts (every number, the same final answer, the same JSON), the new expert trains on the model’s own words instead of the original example. Rehearsing what it already says pulls the model around less than rehearsing someone else’s wording.

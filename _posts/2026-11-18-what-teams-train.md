@@ -1,10 +1,10 @@
 ---
-title: "What teams train in Corantic"
+title: "What teams train in Heura Studios"
 description: "Eight jobs a team can train on Heura Arche without a machine learning specialist, from SQL and code review to contracts and runbooks: the script, the data and tests each one starts with, and where the model runs."
 author: William
 ---
 
-Corantic trains your own version of a base model, Heura Arche, on your team’s examples, without a machine learning specialist. This post is about what to train it for.
+Heura Studios trains your own version of a base model, Heura Arche, on your team’s examples, without a machine learning specialist. This post is about what to train it for.
 
 Arche has 2 billion parameters, so it does best at narrow work a team repeats every day, where a right answer can be written down and checked. Most teams have a few jobs like that. Here are eight, each with a few lines of its script, the data and tests it starts with, and where it runs.
 
@@ -134,7 +134,7 @@ At 3 a.m., the on-call engineer needs the first step, not the whole runbook. A m
 
 - **Data:** the runbooks and incident write-ups as files, and alerts with the step that fixed them. *Servers & system administration* and *Linux & Unix command line* add general practice.
 - **Tests:** alerts with a known first step, and answers that must not mention restarting the primary.
-- **In use:** download the runtime and run it on your own servers. The alerting tool calls its OpenAI-compatible endpoint, and nothing reaches Corantic.
+- **In use:** download the runtime and run it on your own servers. The alerting tool calls its OpenAI-compatible endpoint, and nothing reaches Heura Studios.
 
 ## 8. Product: one skill in your product
 
@@ -158,4 +158,4 @@ The tests tell you which side of that line a job is on. Write them first, from t
 
 ## Sign up
 
-Corantic is open to anyone. [Sign up](https://app.heurastudios.com/signup) and start with the job you’d train first.
+Heura Studios is open to anyone. [Sign up](https://app.heurastudios.com/signup) and start with the job you’d train first.

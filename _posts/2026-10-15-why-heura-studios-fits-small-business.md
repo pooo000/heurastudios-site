@@ -1,14 +1,14 @@
 ---
-title: "Your business, your computer, your assistant: why Corantic fits small business"
-description: "Most AI assistants ask you to hand your documents and customer conversations to someone else’s servers. Corantic can run on your own computer, learns your business, and lets you check it before customers see it."
-author: the Corantic team
+title: "Your business, your computer, your assistant: why Heura Studios fits small business"
+description: "Most AI assistants ask you to hand your documents and customer conversations to someone else’s servers. Heura Studios can run on your own computer, learns your business, and lets you check it before customers see it."
+author: the Heura Studios team
 ---
 
 If you run a small business, you already know the problem. The same questions arrive every day: *What's your return policy? Do you ship to my area? How do I reset my password?* The answers are written down somewhere. They just take a person's time to find and send.
 
 An AI assistant can take a lot of that off your plate. But most of the options ask you to hand your documents, your customer conversations and your pricing to someone else's servers, pay a monthly fee that grows with your usage, and hope it keeps working the way you set it up.
 
-We built Corantic for a different kind of business owner: one who wants the help without giving up control.
+We built Heura Studios for a different kind of business owner: one who wants the help without giving up control.
 
 And it isn't only for customer questions. The behind-the-scenes work that usually waits for an engineer, or for whoever is best with spreadsheets, is often just rules applied to data, and an assistant that knows your rules can handle much of it.
 
@@ -38,7 +38,7 @@ A lot of small-business work is really back-office logic: rules applied to data.
 
 ## 4. You can check it before customers see it
 
-The question we hear most is *"how do I know it won't say something wrong?"* Fair. Corantic includes an exam: you test the assistant on realistic questions, see how it does, and fix what it gets wrong before it goes live on your website. We think you should be able to measure an assistant, not just hope.
+The question we hear most is *"how do I know it won't say something wrong?"* Fair. Heura Studios includes an exam: you test the assistant on realistic questions, see how it does, and fix what it gets wrong before it goes live on your website. We think you should be able to measure an assistant, not just hope.
 
 ## 5. You're not locked in
 
@@ -67,4 +67,4 @@ A small model on a laptop is best at focused, repeatable work where the answer l
 
 ## Launch an agent
 
-Corantic is open. [Launch an agent](https://app.heurastudios.com/signup) with one job. And tell us what you'd want your assistant to do: [email the founders](mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com). We read every email.
+Heura Studios is open. [Launch an agent](https://app.heurastudios.com/signup) with one job. And tell us what you'd want your assistant to do: [email the founders](mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com). We read every email.

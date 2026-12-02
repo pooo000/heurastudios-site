@@ -1,5 +1,5 @@
 // The home page (Oct 24, 2026: the post-training positioning). The hero (the headline, the lead, and since Nov 26 Book a
-// demo and Start training, after Arga Labs' hero), a looping recording of one run in Corantic
+// demo and Start training, after Arga Labs' hero), a looping recording of one run in Heura Studios
 // with a Pause button (on a phone, a recording of the Studio at a phone's size), Specifications, and the inquiry form
 // (Ryan, Nov 18: "if you want to ask a question, you don't have to email the founder itself ... you just inquire"; until
 // then the form was Request access). Quiet on purpose: the recording is the one thing that moves, and it stops with
@@ -54,7 +54,7 @@ async function fill(page, values) {
 const DEMO = 'https://cal.com/ryan-tian-12q9bf/heura-studios-demo';
 test('the hero: the headline, the lead, Book a demo and Start training; the header has Log in and Book a demo', async () => {
   const { page, errors, close } = await open('/');
-  assert.equal(await page.title(), 'Post-training for AI-native companies – Corantic');
+  assert.equal(await page.title(), 'Post-training for AI-native companies – Heura Studios');
   // (Ryan, Nov 16: "can you change the heading into Training agents without Machine Learning specialists")
   assert.equal(await page.locator('h1').innerText(), 'Training agents without Machine Learning specialists');
   // (Ryan, Nov 14: "make it straight to the point"): three short lines
@@ -110,7 +110,7 @@ test('the header and the footer go to sections that exist', async () => {
   const { page, close } = await open('/');
   const header = await page.locator('header a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   // (Oct 29: Tools is a page of its own, /tools/, each tool with its recording; Nov 18: Log in and Sign up, the app's)
-  assert.deepEqual(header, [['Corantic', '/'], ['Tools', '/tools/'], ['Datasets', '/datasets/'], ['Blog', '/blog/'],
+  assert.deepEqual(header, [['Heura Studios', '/'], ['Tools', '/tools/'], ['Datasets', '/datasets/'], ['Blog', '/blog/'],
     ['Asteria waitlist', '/asteria/'], ['Log in', 'https://app.heurastudios.com/login'], ['Book a demo', DEMO]]);
   assert.deepEqual(await page.locator('footer nav').first().locator('a').allTextContents(),
     ['Tools', 'Datasets', 'Start training', 'Blog']);
@@ -153,7 +153,7 @@ test('the recording plays muted and looping, without controls, and Pause stops i
   assert.deepEqual(await video.evaluate(v => [v.muted, v.loop, v.controls, v.playsInline]), [true, true, false, true]);
   assert.match(await video.evaluate(v => v.currentSrc), /\/img\/notebook-run\.(webm|mp4)$/);
   assert.equal(await page.locator('#' + await video.getAttribute('aria-describedby')).innerText(),
-    'A sample model in Corantic: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.');
+    'A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.');
   const toggle = page.getByRole('button', { name: 'Pause the recording' });
   await toggle.click();
   assert.equal(await video.evaluate(v => v.paused), true);

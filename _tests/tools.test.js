@@ -1,8 +1,8 @@
 // The Tools page (Ryan, Oct 29, 2026: "make tools a seperate page", "have every single feature have a video demo
-// thingy", then "dont put how to use. like just have the tool thingy and like have the video below"; Dec 2: today's
-// notebook instead of the old pipeline's tools, "feature fine tuning, pruning etc"). The notebook's tools in four
-// groups, each with what it takes and what it gives and, below that, its recording, made from the real Studio
-// (_tools/record-tools-notebook.py): light and dark, playing while it's on screen.
+// thingy", then "dont put how to use. like just have the tool thingy and like have the video below"; Interviews drops
+// its Soon and gets a video too, and the Playground, the Studio's twelfth tool, joins them). The Studio's tools in its
+// three groups and its order, each with what it takes and what it gives (the Oct 24 words) and, below that, its
+// recording, made from the real Studio (_tools/record-tools.py): light and dark, playing while it's on screen.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -10,29 +10,20 @@ const path = require('node:path');
 const { startServer, launch, ROOT } = require('./helpers');
 
 const TOOLS = [
-  ['Write', [['script.md', 'script', 'who the model is, in plain sentences',
-    'its brief and its first tests, each sentence read as identity, voice, a rule or a fact'],
-    ['Examples and fixes', 'examples', 'questions with the exact answers you want, and the fixes you make in chat', 'the training data'],
-    ['Files and rules', 'rules', 'documents, facts and instructions', 'reference it reads on every answer'],
-    ['Datasets', 'datasets', 'any of 100 ready-made sets across ten subjects', 'training examples in one step, or a CSV']]],
-  ['Check', [['Tests', 'tests', 'questions, each with what a passing answer must say',
-    'a score before and after every run; the held-out ones decide what ships'],
-    ['Chat, keep and fix', 'chat', 'your questions', 'the live version’s answers; keep one, or fix it into a lesson with one key']]],
-  ['Train', [['Fine-tuning', 'fine-tuning', 'the lessons, plus a replay mix of Arche’s own data',
-    'a new version: rounds of LoRA training until every lesson is right'],
-    ['Release gate', 'release-gate', 'every run’s version', 'the live version, unless the held-out tests say the new one is worse'],
-    ['Base models', 'base-models', 'Arche, an open model from Hugging Face, or an adapter trained elsewhere', 'the model a run starts from'],
-    ['Pruning', 'pruning', 'a trained model and a size, from 100M to 400M parameters',
-      'a small copy that runs on its own, packed in 8 bits and scored on the same tests'],
-    ['Outside engines', 'outside-engines', 'Claude, GPT, Gemini or your own model server',
-      'their answers scored on your tests, and GPT fine-tuned on OpenAI']]],
-  ['Ship', [['Downloads', 'downloads', 'any trained version',
-    'a LoRA adapter for transformers and peft, or a runtime package that runs offline'],
-    ['Website agent', 'website-agent', 'one script tag on your site', 'the live version, answering from the corner of the page'],
-    ['Pipeline', 'pipeline', 'the notebook’s parts, as nodes',
-      'every tool the model is built from, the wires between them, and what changes when you unplug one']]],
+  ['Signal', [['Grounding', 'grounding', 'documents', 'context, retrieved at answer time'],
+    ['Policies', 'policies', 'rules, in plain words', 'a constraint on every answer'],
+    ['Demonstrations', 'demonstrations', 'input and output pairs', 'training rows, three per new pair'],
+    ['Corrections', 'corrections', 'an answer from the Playground, fixed or marked good', 'a demonstration'],
+    ['Interviews', 'interviews', 'an operator’s answers to the model’s questions', 'facts and rules it answers from']]],
+  ['Training', [['Eval set', 'eval-set', 'prompts, each with what a passing answer must contain', 'a pass rate, before and after every run'],
+    ['Base model', 'base-model', 'Heura Arche (2B), or a model you bring', 'the model that answers'],
+    ['Fine-tune', 'fine-tune', 'new demonstrations and corrections, plus a replay mix', 'a LoRA checkpoint on Heura Arche'],
+    ['OpenAI fine-tune', 'openai-fine-tune', 'the same rows', 'a fine-tuned OpenAI model']]],
+  ['Release', [['Promotion gate', 'promotion-gate', 'a run’s checkpoint', 'the live checkpoint, unless it scores lower'],
+    ['Serving', 'serving', 'the live checkpoint', 'an OpenAI-compatible endpoint, an embed, an export'],
+    ['Playground', 'playground', 'your questions', 'Serving’s answers, and corrections from the ones you mark']]],
 ];
-const NEW = ['Pruning'];
+const OWNERS = ['Eval set', 'Base model', 'OpenAI fine-tune', 'Promotion gate'];
 const ALL = TOOLS.flatMap(([, rows]) => rows);
 
 let server, browser;
@@ -57,15 +48,13 @@ function luminance(css) {
 }
 const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
 
-test('Tools is a page of its own: the heading, the lead, the small print, and every tool in its group with what it takes and gives', async () => {
+test('Tools is a page of its own: the heading, the lead, the key, and every tool in its group with what it takes and gives', async () => {
   const { page, errors, close } = await open();
-  assert.equal(await page.title(), 'Tools – Corantic');
+  assert.equal(await page.title(), 'Tools – Heura Studios');
   assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Tools');
   assert.equal(await page.locator('.tl-intro .ov-lead').innerText(),
-    'Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.');
-  assert.equal(await page.locator('.tl-intro .tl-note').innerText(),
-    'Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.');
-  assert.equal(await page.locator('.hm-key, .is-owner').count(), 0, 'no owner key: the old pipeline’s split is gone');
+    'Operators bring the signal. The owner keeps the eval set, the base model and the gate.');
+  assert.equal(await page.locator('.hm-key').innerText(), 'Owner only');
   assert.deepEqual(await page.locator('main h2').allInnerTexts(), TOOLS.map(([group]) => group));
   for (const [group, rows] of TOOLS) {
     const items = page.getByRole('list', { name: group, exact: true }).getByRole('listitem');
@@ -75,24 +64,22 @@ test('Tools is a page of its own: the heading, the lead, the small print, and ev
       // read in order, with its labels: "Grounding Takes documents Gives context, retrieved at answer time"
       const said = (await item.evaluate(li => [li.querySelector('h3'), ...li.querySelectorAll('dt, dd')]
         .map(e => e.textContent).join(' '))).replace(/\s+/g, ' ').trim();
-      assert.equal(said, `${name}${NEW.includes(name) ? ' New' : ''} Takes ${takes} Gives ${gives}`, name);
+      assert.equal(said, `${name}${OWNERS.includes(name) ? ' Owner only' : ''} Takes ${takes} Gives ${gives}`, name);
       assert.deepEqual(await item.evaluate(li => [...li.children].map(c => c.tagName)), ['H3', 'DL', 'FIGURE'],
         `${name}: the tool, then its recording, and nothing else`);
       assert.equal(await item.getAttribute('id'), clip, `${name}: a link to it, /tools/#${clip}`);
       assert.equal(await item.locator('.hm-tile svg[viewBox="0 0 20 20"]').count(), 1, `${name}: its schematic icon`);
-      assert.equal(await item.locator('.tl-new').count(), NEW.includes(name) ? 1 : 0, `${name}: new`);
+      assert.equal(await item.evaluate(li => li.classList.contains('is-owner')), OWNERS.includes(name), `${name}: owner`);
     }
   }
-  // every tile is the same plain tile with a hairline edge, and every group's dot is the ink
+  // the owner's tiles are dark, the rest one plain tile with a hairline edge
   const tiles = await page.locator('.tl-tool .hm-tile').evaluateAll(ts => ts.map(t => {
     const cs = getComputedStyle(t);
-    return { bg: cs.backgroundColor, edge: cs.borderTopWidth };
+    return { owner: t.closest('.tl-tool').classList.contains('is-owner'), bg: cs.backgroundColor, edge: cs.borderTopWidth };
   }));
-  assert.equal(new Set(tiles.map(t => t.bg)).size, 1, 'one plain tile for every tool');
-  assert.ok(tiles.every(t => t.edge === '1px'), 'a hairline edge');
-  const dots = await page.locator('.tl-group .hm-dot').evaluateAll(ds => ds.map(d => getComputedStyle(d).backgroundColor));
-  const ink = await page.locator('main h2').first().evaluate(h => getComputedStyle(h).color);
-  assert.ok(dots.length === TOOLS.length && dots.every(d => d === ink), `ink dots: ${dots}`);
+  assert.equal(new Set(tiles.filter(t => !t.owner).map(t => t.bg)).size, 1, 'one plain tile for every group');
+  assert.ok(tiles.filter(t => !t.owner).every(t => t.edge === '1px'), 'a hairline edge');
+  assert.ok(tiles.filter(t => t.owner).every(t => t.bg === 'rgb(29, 29, 31)'), 'the owner’s are dark');
   // no Soon (Interviews works now), and no how-to: the tool, then its recording
   const words = await page.locator('main').innerText();
   assert.doesNotMatch(words, /\bSoon\b|How to|How it works|Step \d/i);
@@ -117,14 +104,12 @@ test('each tool has its recording under it: light and dark, named for screen rea
     assert.equal(f.light, `/img/tools/${clip}`, name);
     assert.equal(f.dark, `/img/tools/${clip}-dark`, name);
     assert.deepEqual(f.sources, [[`/img/tools/${clip}.mp4`, 'video/mp4'], [`/img/tools/${clip}.webm`, 'video/webm']], name);
-    assert.match(f.label, new RegExp(`^${name} in Corantic: \\w`), name);
+    assert.match(f.label, new RegExp(`^${name} in Heura Studios: \\w`), name);
     assert.ok(f.muted && f.loop && f.inline && f.preload !== 'auto', `${name}: muted, looping, inline, not preloaded`);
     assert.ok(f.below, `${name}: under what it takes and gives`);
     for (const file of [`${clip}.mp4`, `${clip}.webm`, `${clip}.webp`, `${clip}-dark.mp4`, `${clip}-dark.webm`, `${clip}-dark.webp`]) {
       const p = path.join(ROOT, 'img', 'tools', file);
-      // (a first frame can be mostly plain: Chat's opens on an empty conversation, under 8 KB)
-      const least = file.endsWith('.webp') ? 5000 : 10000;
-      assert.ok(fs.existsSync(p) && fs.statSync(p).size > least, `${name}: img/tools/${file}`);
+      assert.ok(fs.existsSync(p) && fs.statSync(p).size > 10000, `${name}: img/tools/${file}`);
     }
   }
   await close();
@@ -132,23 +117,23 @@ test('each tool has its recording under it: light and dark, named for screen rea
 
 test('a recording plays while it is on screen, stops when it scrolls away, and Pause and Play are the visitor’s', async () => {
   const { page, close } = await open();
-  const film = page.locator('#fine-tuning .tl-film');
+  const film = page.locator('#fine-tune .tl-film');
   await film.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
-    const v = document.querySelector('#fine-tuning video');
+    const v = document.querySelector('#fine-tune video');
     return !v.paused && v.currentTime > 0.3;
   }, null, { timeout: 15000 });
-  assert.match(await page.locator('#fine-tuning video').evaluate(v => v.currentSrc), /\/img\/tools\/fine-tuning\.(mp4|webm)$/);
-  assert.equal(await page.locator('#script video').evaluate(v => v.paused), true, 'one off the screen waits');
-  const toggle = page.locator('#fine-tuning .tl-toggle');
-  assert.equal(await toggle.getAttribute('aria-label'), 'Pause the Fine-tuning recording');
+  assert.match(await page.locator('#fine-tune video').evaluate(v => v.currentSrc), /\/img\/tools\/fine-tune\.(mp4|webm)$/);
+  assert.equal(await page.locator('#grounding video').evaluate(v => v.paused), true, 'one off the screen waits');
+  const toggle = page.locator('#fine-tune .tl-toggle');
+  assert.equal(await toggle.getAttribute('aria-label'), 'Pause the Fine-tune recording');
   await toggle.click();
-  assert.equal(await page.locator('#fine-tuning video').evaluate(v => v.paused), true);
+  assert.equal(await page.locator('#fine-tune video').evaluate(v => v.paused), true);
   assert.equal(await toggle.innerText(), 'Play');
   await toggle.click();
-  await page.waitForFunction(() => !document.querySelector('#fine-tuning video').paused);
-  await page.locator('#script').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('#fine-tuning video').paused, null, { timeout: 5000 });
+  await page.waitForFunction(() => !document.querySelector('#fine-tune video').paused);
+  await page.locator('#grounding').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('#fine-tune video').paused, null, { timeout: 5000 });
   await close();
 });
 
@@ -156,22 +141,22 @@ test('in the dark appearance each shows its dark first frame and plays its dark 
   const { page, close } = await open({ colorScheme: 'dark' });
   const posters = await page.locator('.tl-video').evaluateAll(vs => vs.map(v => v.poster));
   for (const [i, [name, clip]] of ALL.entries()) assert.match(posters[i], new RegExp(`/img/tools/${clip}-dark\\.webp$`), name);
-  const frame = await page.locator('#website-agent .tl-frame').evaluate(f => getComputedStyle(f).backgroundImage);
-  assert.match(frame, /website-agent-dark\.webp/);
-  await page.locator('#website-agent .tl-film').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => !document.querySelector('#website-agent video').paused, null, { timeout: 15000 });
-  assert.match(await page.locator('#website-agent video').evaluate(v => v.currentSrc), /\/img\/tools\/website-agent-dark\.(mp4|webm)$/);
+  const frame = await page.locator('#serving .tl-frame').evaluate(f => getComputedStyle(f).backgroundImage);
+  assert.match(frame, /serving-dark\.webp/);
+  await page.locator('#serving .tl-film').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => !document.querySelector('#serving video').paused, null, { timeout: 15000 });
+  assert.match(await page.locator('#serving video').evaluate(v => v.currentSrc), /\/img\/tools\/serving-dark\.(mp4|webm)$/);
   await close();
 });
 
 test('with Reduce Motion nothing plays until Play; without JavaScript the browser’s own controls show', async () => {
   const still = await open({ reducedMotion: 'reduce' });
-  await still.page.locator('#rules .tl-film').scrollIntoViewIfNeeded();
+  await still.page.locator('#policies .tl-film').scrollIntoViewIfNeeded();
   await still.page.waitForTimeout(800);
-  assert.equal(await still.page.locator('#rules video').evaluate(v => v.paused), true);
-  assert.equal(await still.page.locator('#rules .tl-toggle').innerText(), 'Play');
-  await still.page.locator('#rules .tl-toggle').click();
-  await still.page.waitForFunction(() => !document.querySelector('#rules video').paused, null, { timeout: 15000 });
+  assert.equal(await still.page.locator('#policies video').evaluate(v => v.paused), true);
+  assert.equal(await still.page.locator('#policies .tl-toggle').innerText(), 'Play');
+  await still.page.locator('#policies .tl-toggle').click();
+  await still.page.waitForFunction(() => !document.querySelector('#policies video').paused, null, { timeout: 15000 });
   await still.close();
 
   const plain = await open({ javaScriptEnabled: false });
@@ -200,7 +185,7 @@ test('on a phone the cards stack and nothing scrolls sideways; the quiet words r
   await close();
   for (const scheme of ['light', 'dark']) {
     const { page, close } = await open({ colorScheme: scheme });
-    const pairs = await page.evaluate(() => ['.tl-io dt', '.tl-io dd', '.tl-note', '.tl-intro .ov-lead', '.tl-new'].map(sel => {
+    const pairs = await page.evaluate(() => ['.tl-io dt', '.tl-io dd', '.hm-key', '.tl-intro .ov-lead'].map(sel => {
       const el = document.querySelector(sel);
       let bg = 'rgba(0, 0, 0, 0)';
       for (let e = el; e && /rgba\(.*, 0\)$/.test(bg); e = e.parentElement) bg = getComputedStyle(e).backgroundColor;

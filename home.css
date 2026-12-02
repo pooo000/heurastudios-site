@@ -22,7 +22,7 @@
    padding the hero's top (site.css, the islands) */
 @media (min-width: 1024px) { .hm-top > .hm-hero { padding-top: 0; } }
 
-/* the recording: a run in Corantic, in a thin frame */
+/* the recording: a run in Heura Studios, in a thin frame */
 .hm-run { margin-top: clamp(32px, 3.6vw, 56px); }
 .hm-frame {
   position: relative; overflow: hidden; aspect-ratio: 1440 / 900;

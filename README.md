@@ -1,36 +1,8 @@
-# corantic.com
+# heurastudios.com
 
-The Corantic marketing site: home page, Tools page, Datasets page, blog, legal pages and the old `/waitlist/` page. It's a
+The Heura Studios marketing site: home page, Tools page, Datasets page, blog, legal pages and the old `/waitlist/` page. It's a
 static site that GitHub Pages builds with Jekyll 3.10, plus a small Google Apps Script that saves form sign-ups to a
 Google Sheet.
-
-## The Corantic copy (Dec 2, 2026)
-
-The heurastudios.com site with the company renamed from Heura Studios to Corantic (made on the `corantic` branch,
-merged into `main` and live at corantic.com since Dec 2, 2026).
-
-- **corantic.com:** registered at Squarespace Domains, DNS there: four A records to GitHub Pages
-  (185.199.108-111.153) and `www` CNAME pooo000.github.io.
-- **heurastudios.com** and www redirect here with a 301, path and query kept: a Cloudflare Redirect Rule in the
-  heurastudios.com zone ("heurastudios.com to corantic.com"), which only works because those two hosts' records are
-  proxied (orange cloud). app., docs. and the mail records are untouched.
-
-- **Renamed:** every page, post, tab title, meta tag, the header and footer, the current Terms and Privacy Policy, the
-  link-preview card (`og-image.png`), and the site's own address (`CNAME`, `url` in `_config.yml`, the sitemap, robots,
-  JSON-LD): corantic.com.
-- **Kept on purpose:** the models' name (Heura Arche, Heura Asteria, Heura Aniketos); the app's address (`app_url`,
-  app.heurastudios.com) and the docs, until they move; every email address (@heurastudios.com), until mail runs on
-  corantic.com; the dated legal versions (`/terms/2026-*/`, `/privacy/2026-*/`), records of what people agreed to, whose
-  note now says Ostravanne and Heura Studios are now Corantic; the Apps Script (`_backend/`, deployed separately); the
-  scripts in `_tools/`; the blog's URLs (one post's address still says heura-studios, so old links keep working).
-- **Pictures:** where the app's own name showed in a picture the site uses (the home page's recording and its posters,
-  the Base model tool's clip, the old waitlist page's chat card, a blog screenshot), the words were redrawn as
-  Corantic in the same font, size and color, frame by frame for the recordings (the Base model clip only where its
-  dialog doesn't cover them). The real app still says Heura Studios: re-record these once it says Corantic (see
-  Media and icons). The `img/studio-*` screens no page uses still show the old name.
-- **Before it goes live:** have the Terms and Privacy Policy checked. They name Corantic as the company and still use
-  "Heura" as its short name; both must match the registered company.
-- `_tests/brand.test.js` checks that no built page but the dated legal versions says Heura Studios.
 
 ## Quick start
 
@@ -165,16 +137,12 @@ error and the site keeps its last good version. Fix the file and commit again.
   Heura Arche (it answers as its brief says) and its trainer (seconds a run, and a LoRA a real one's size); the
   caption says they're simulated. Last recorded Nov 18, 2026, from the app's `live` (48e2b71): Rosé Pine Dawn in
   light, Rosé Pine in dark.
-- **Tool recordings** (`img/tools/<clip>*`): one short clip per tool on the Tools page (since Dec 2, 2026 the
-  notebook's tools, from script.md to Pruning), light and dark (`<clip>-dark.*`): `.mp4` (H.264), `.webm` (VP9) and
-  the first frame (`.webp`). Each is a 4:3 piece of the real Studio (the page at 1280 x 800, drawn at 2x) at full size.
-  Made with `_tools/record-tools-notebook.py`, which runs the app with the docs site's harness
-  (heurastudios-docs `scripts/screens`: stand-ins for the trainer and the model, Fernbrook's demo notebooks) and plays
-  one scene a tool, slowed down and sped back up like the home page's recording; its docstring says how. The clips of
-  Dec 2 were recorded from the app's `pruning-dec1` (live c17bf63 plus Pruning) in a scratch copy with the new name on
-  screen (the Shear mark, "Arche" for "Heura Arche"); Pruning's small model is the stand-in's, as the page's small
-  print says the runs are simulated. The old pipeline Studio's tools (Grounding to Playground, Oct 29) were made with
-  `_tools/record-tools.py`; their clips are in the history.
+- **Tool recordings** (`img/tools/<clip>*`): one short clip per tool on the Tools page, a close-up of its panel in the
+  real Studio at 640 x 480, light and dark (`<clip>-dark.*`), in the same three files. To re-record:
+  `python3 _tools/record-tools.py <app checkout> img/tools`, then again with `--dark`; `--only fine-tune,serving`
+  re-records some. It runs the Studio with stand-in engines (no GPU, no real OpenAI), with sample data for a
+  made-up store, Fernbrook. Each tool's steps are a function in the script, named for its `clip:`. Last recorded
+  Oct 29, 2026, from the app at f6764a9.
 - **Side margins and the sheet:** on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
   margins and stays still while the page scrolls (`body::before` in `site.css`, fixed), and the column is a sheet
   on it, the page's color with an edge (`main::before`). The header covers only the column, as the sheet's top

@@ -3,7 +3,7 @@
 // Nov 26: "remove sign up and like have book a demo", the button now the demo booking page, sign-up the hero's Start
 // training).
 // And no prices on the public pages (Ryan, Oct 19, 20:47: "remove the pricing thing on the main page, only have it on
-// the actual product page after the login"): the plans are on the Plan page in Corantic.
+// the actual product page after the login"): the plans are on the Plan page in Heura Studios.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch } = require('./helpers');
@@ -21,7 +21,7 @@ async function open(path, options = {}) {
   return { page, errors, close: () => ctx.close() };
 }
 
-test('no prices on the public pages: the plans are in Corantic, after logging in', async () => {
+test('no prices on the public pages: the plans are in Heura Studios, after logging in', async () => {
   for (const path of ['/', '/tools/', '/datasets/', '/privacy/', '/terms/', '/waitlist/']) {
     const { page, errors, close } = await open(path);
     assert.equal(await page.locator('#pricing, .ov-plans').count(), 0, path);

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Moving off OpenAI fine-tuning"
-description: "OpenAI stops new fine-tuning jobs on January 6, 2027. Convert your OpenAI training file to a Corantic CSV in your browser and train your own agent, without a machine learning specialist."
+description: "OpenAI stops new fine-tuning jobs on January 6, 2027. Convert your OpenAI training file to a Heura Studios CSV in your browser and train your own agent, without a machine learning specialist."
 og_title: "Moving off OpenAI fine-tuning"
-og_description: "Convert your OpenAI fine-tuning file in your browser and train your own agent in Corantic."
+og_description: "Convert your OpenAI fine-tuning file in your browser and train your own agent in Heura Studios."
 css: [/openai-fine-tuning/migrate.css]
 js: [/openai-fine-tuning/migrate.js]
 ---
@@ -12,7 +12,7 @@ js: [/openai-fine-tuning/migrate.js]
   2027 (developers.openai.com/api/docs/deprecations); this page is for the people who trained models there: what
   happens and when, a converter that turns their OpenAI training file (JSONL: chat, preference or the old
   prompt/completion format) into the Studio's question,answer CSV, in the browser (migrate.js: the file is never
-  uploaded), and the three steps to train it in Corantic. The Studio's limits are the app's (studio/projects.py):
+  uploaded), and the three steps to train it in Heura Studios. The Studio's limits are the app's (studio/projects.py):
   1,000 rows an import, 5,000 an AI, questions up to 2,000 characters, answers up to 4,000.
 {%- endcomment -%}
 <main id="main" class="mg-main">
@@ -20,7 +20,7 @@ js: [/openai-fine-tuning/migrate.js]
     <div class="ov-wrap">
       <p class="mg-kicker">For teams who fine-tuned on OpenAI</p>
       <h1 id="mg-title" class="ov-display">Moving off OpenAI fine-tuning</h1>
-      <p class="ov-lead mg-lead">OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Corantic and keep training your own agent, without a machine learning specialist.</p>
+      <p class="ov-lead mg-lead">OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Heura Studios and keep training your own agent, without a machine learning specialist.</p>
       <div class="mg-acts">
         <a class="ov-btn ov-btn-primary" href="#convert">Convert your file</a>
         <a class="ov-btn ov-btn-quiet" href="{{ site.app_url }}/signup">Start training</a>
@@ -92,7 +92,7 @@ js: [/openai-fine-tuning/migrate.js]
 
   <section class="mg-steps" aria-labelledby="mg-steps-title">
     <div class="ov-wrap">
-      <h2 id="mg-steps-title" class="ov-h2">Then train it in Corantic</h2>
+      <h2 id="mg-steps-title" class="ov-h2">Then train it in Heura Studios</h2>
       <ol class="mg-step-list">
         <li>
           <span class="mg-step-n" aria-hidden="true">1</span>
@@ -114,7 +114,7 @@ js: [/openai-fine-tuning/migrate.js]
       <h3 class="mg-map-title">How the formats map</h3>
       <div class="mg-table-wrap">
         <table class="mg-table mg-map">
-          <thead><tr><th scope="col">In your OpenAI file</th><th scope="col">In Corantic</th></tr></thead>
+          <thead><tr><th scope="col">In your OpenAI file</th><th scope="col">In Heura Studios</th></tr></thead>
           <tbody>
             <tr><td>The <code>system</code> message</td><td>The agent’s script (script.md)</td></tr>
             <tr><td>A <code>user</code> message</td><td>The question</td></tr>

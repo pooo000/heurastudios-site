@@ -1,6 +1,6 @@
 // Ryan, Oct 14, 2026: "change the website name into heura studios with an S and add the logo to the thing where you
 // see the link". A browser tab, a bookmark and a search result show the site's icon; a shared link's preview shows
-// the site's name and a picture. All of them are the Corantic logo and name. The logo since Oct 26, 2026 ("make
+// the site's name and a picture. All of them are the Heura Studios logo and name. The logo since Oct 26, 2026 ("make
 // that our company logo now"): five pipeline wires (no plugs since Nov 17), three running as one bundle through the
 // middle, black and white only. favicon.svg is the bare mark (white in dark mode); the other icons are the mark in
 // white on a black tile, so they show on light and dark tab bars alike.
@@ -11,7 +11,7 @@ const path = require('node:path');
 const { startServer, launch, ROOT } = require('./helpers');
 
 const PAGES = ['/', '/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/'];
-const CARD = 'https://corantic.com/og-image.png';
+const CARD = 'https://heurastudios.com/og-image.png';
 
 function pngSize(file) {
   const b = fs.readFileSync(path.join(ROOT, file));
@@ -96,7 +96,7 @@ test('each icon is the logo: the wires in white on a black tile, and favicon.svg
   await dark.close();
 });
 
-test('every page shares as Corantic: the site name, the card with its size and words, a large card on X', async () => {
+test('every page shares as Heura Studios: the site name, the card with its size and words, a large card on X', async () => {
   for (const p of PAGES) {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -104,11 +104,11 @@ test('every page shares as Corantic: the site name, the card with its size and w
     const tags = await page.evaluate(() => Object.fromEntries(
       [...document.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')]
         .map(m => [m.getAttribute('property') || m.getAttribute('name'), m.getAttribute('content')])));
-    assert.equal(tags['og:site_name'], 'Corantic', p);
+    assert.equal(tags['og:site_name'], 'Heura Studios', p);
     assert.equal(tags['og:image'], CARD, p);
     assert.equal(tags['og:image:width'], '1200', p);
     assert.equal(tags['og:image:height'], '630', p);
-    assert.match(tags['og:image:alt'] || '', /^Corantic/, p);
+    assert.match(tags['og:image:alt'] || '', /^Heura Studios/, p);
     assert.equal(tags['twitter:card'], 'summary_large_image', p);
     assert.equal(tags['twitter:title'], tags['og:title'], p);
     assert.equal(tags['twitter:description'], tags['og:description'], p);
@@ -117,7 +117,7 @@ test('every page shares as Corantic: the site name, the card with its size and w
   }
 });
 
-test('the home page names the site for search results: WebSite data called Corantic', async () => {
+test('the home page names the site for search results: WebSite data called Heura Studios', async () => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto(server.url + '/');
@@ -126,7 +126,7 @@ test('the home page names the site for search results: WebSite data called Coran
   const site = data.find(d => d['@type'] === 'WebSite');
   assert.ok(site, 'a WebSite entry');
   assert.equal(site['@context'], 'https://schema.org');
-  assert.equal(site.name, 'Corantic');
-  assert.equal(site.url, 'https://corantic.com/');
+  assert.equal(site.name, 'Heura Studios');
+  assert.equal(site.url, 'https://heurastudios.com/');
   await ctx.close();
 });

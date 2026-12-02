@@ -55,7 +55,7 @@ test('every page has the QOL suggestions box at the bottom of its footer, postin
     const at = path;
     assert.equal(await box(page).count(), 1, at);
     assert.equal(await box(page).getByRole('heading', { level: 2 }).innerText(), 'QOL suggestions', at);
-    assert.equal(await box(page).locator('.ov-qol-lead').innerText(), 'Small quality-of-life fixes for Corantic. Each one goes to the team.', at);
+    assert.equal(await box(page).locator('.ov-qol-lead').innerText(), 'Small quality-of-life fixes for Heura Studios. Each one goes to the team.', at);
     const form = page.getByRole('form', { name: 'QOL suggestions' });
     assert.equal(await form.getAttribute('action'), SCRIPT, at);
     assert.equal(await form.getAttribute('method'), 'post', at);

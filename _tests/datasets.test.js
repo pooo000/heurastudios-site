@@ -101,14 +101,14 @@ test('the data: the app’s 100 sets in its 10 topics, each set’s samples its 
 
 test('Datasets is a page of its own: the title, the lead, its numbers, and the header says it’s the page you’re on', async () => {
   const { page, errors, close } = await open();
-  assert.equal(await page.title(), 'Datasets – Corantic');
+  assert.equal(await page.title(), 'Datasets – Heura Studios');
   assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Datasets');
   assert.equal((await page.locator('.ds-lead').innerText()).replace(/\s+/g, ' '),
-    'Ready-made examples for training a model in Corantic. One question,answer CSV each, up to 1,000 rows. Written by people and openly licensed.');
+    'Ready-made examples for training a model in Heura Studios. One question,answer CSV each, up to 1,000 rows. Written by people and openly licensed.');
   const stats = await page.locator('.ds-stats > div').evaluateAll(ds => ds.map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]));
   assert.deepEqual(stats, [['Datasets', '100'], ['Examples', LIB.rows_label], ['Topics', '10']]);
   const description = await page.locator('meta[name="description"]').getAttribute('content');
-  assert.match(description, /^100 ready-made datasets for training a model in Corantic/);
+  assert.match(description, /^100 ready-made datasets for training a model in Heura Studios/);
   assert.ok(description.length <= 170, `a search result's length (${description.length})`);
   for (const where of ['header', 'footer']) {
     const link = page.locator(where).getByRole('link', { name: 'Datasets', exact: true });
