@@ -28,6 +28,20 @@ Here a Boxes model is the drone’s only eyes. Nothing tells the drone where the
 
 The eyes are the same Boxes model as in our [last post](/blog/fpv-drone/), trained on with the new arch label.
 
+
+Here’s that kind of data in the Studio. We took one of the 12 laps the eyes trained on, saved every tenth frame of its first 40 seconds with the boxes the simulator drew, and brought the zip into a Boxes model with Import a dataset:
+
+<figure>
+<img src="/img/blog/hs-boxes-tab.jpg" width="1800" height="1125" alt="The Boxes tab of a model called FPV drone eyes in Heura Studios, in dark mode: buttons to upload pictures, upload a clip or import a dataset, a note that 120 pictures came in from a YOLO dataset, and the first examples, drone camera frames of a red ground and a white sky.">
+<figcaption>The Boxes tab after the import: 120 frames and 1,120 boxes from a YOLO zip, 96 kept as examples and 24 set aside as tests. 12 boxes that covered nothing were skipped, and the Studio says so.</figcaption>
+</figure>
+
+<figure class="bl-stack">
+<img src="/img/blog/hs-boxes-grid.jpg" width="1375" height="1020" alt="The examples in the Boxes tab: rows of drone camera frames with white boxes around the pillars and blocks, each frame labelled with its count, from 2 to 21 boxes.">
+<img src="/img/blog/hs-boxes-editor.jpg" width="1375" height="1020" alt="One drone camera frame open in the Boxes tab: pillars and blocks in labelled boxes, the nearest a large block on the right, and under the frame a numbered list of its boxes, each a pillar or a block with a Delete button.">
+<figcaption>Top: the examples, each with its box count. Bottom: one frame open, every obstacle in its own labelled box, each there to fix or delete by hand. From here, Train makes the model’s first version; the eyes that flew trained on 6,006 frames like these.</figcaption>
+</figure>
+
 ## Arche: the pilot’s calls
 
 Five times a second, the map and the drone’s state go to Arche as plain text: its speed, where it sits across the track, how the track turns, and for each stretch ahead, the gap that’s free and any arch. Arche answers in one short line, like `line +2.5, speed 100`: where to be across the track, in metres, and what share of the 120 km/h set speed to hold.
@@ -70,6 +84,11 @@ Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybulle
 - **Two layers:** the drone flies out and around the loop 6 m up, then climbs to 22 m on the straight back. At its end it threads the top of a stacked arch, then drops back through the bottom with the split-S.
 - **Set speed:** 120 km/h, slowing only for the split-S.
 - **Fresh every time:** each circuit is generated from a seed. The exam used 10 that never appeared in training.
+
+<figure>
+<img class="bl-map" src="/img/blog/arche-circuit-map.jpg" width="720" height="720" alt="Circuit 13000 from above on a black background: a long straight at the top joining a rounded loop below, obstacles as light dots along the dark track, arches as short purple bars, and the path flown as a white line.">
+<figcaption>Circuit 13000 from above: the straight at the top, the loop below, obstacles as dots, arches as purple bars, and the path Arche flew in white.</figcaption>
+</figure>
 
 ### The eyes
 
