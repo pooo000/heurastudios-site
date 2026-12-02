@@ -26,8 +26,8 @@
       },
       doneMessage: function (email, already) {
         return already
-          ? 'You were already on it. An email will go to ' + email + ' when the Heura Studios beta opens.'
-          : 'An email will go to ' + email + ' when the Heura Studios beta opens.';
+          ? 'You were already on it. An email will go to ' + email + ' when the Corantic beta opens.'
+          : 'An email will go to ' + email + ' when the Corantic beta opens.';
       },
     });
   }

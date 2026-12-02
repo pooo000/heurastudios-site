@@ -1,4 +1,4 @@
-// heurastudios.com: the home page sends everyone to the waitlist, and the waitlist page saves a work email and a
+// corantic.com: the home page sends everyone to the waitlist, and the waitlist page saves a work email and a
 // company to the Apps Script behind the form (stood in for here, so no Google setup is needed).
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -74,15 +74,15 @@ test('Book a demo in the header, Start training in the footer, Log in beside Boo
 test('every page describes the share card it shows: the headline and a model’s pipeline', async () => {
   for (const path of ['/', '/tools/', '/datasets/', '/openai-fine-tuning/', '/asteria/', '/privacy/', '/terms/', '/waitlist/']) {
     const { page, errors, close } = await open(path);
-    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://heurastudios.com/og-image.png', path);
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://corantic.com/og-image.png', path);
     assert.equal(await page.locator('meta[property="og:image:alt"]').getAttribute('content'),
-      'Heura Studios. Training agents without Machine Learning specialists. Beside it, a model’s pipeline in Heura Studios.', path);
+      'Corantic. Training agents without Machine Learning specialists. Beside it, a model’s pipeline in Corantic.', path);
     assert.deepEqual(errors, [], path);
     await close();
   }
 });
 
-test('"Email the founders" writes to Ryan, William, Tsun and Ethan at heurastudios.com, on both pages', async () => {
+test('"Email the founders" writes to Ryan, William, Tsun and Ethan at corantic.com, on both pages', async () => {
   for (const path of ['/', '/waitlist/']) {
     const { page, errors, close } = await open(path);
     const link = page.getByRole('link', { name: 'Email the founders' });
@@ -94,9 +94,9 @@ test('"Email the founders" writes to Ryan, William, Tsun and Ethan at heurastudi
   }
 });
 
-// Nov 8, 2026 (Ryan: "were throwing away parent company emails"): every address on the site is at heurastudios.com.
+// Nov 8, 2026 (Ryan: "were throwing away parent company emails"): every address on the site is at corantic.com.
 // Leo stays the privacy officer, and the Terms' contact is Ryan or Leo.
-test('every email on the site is at heurastudios.com, and the legal pages name Ryan and Leo', async () => {
+test('every email on the site is at corantic.com, and the legal pages name Ryan and Leo', async () => {
   const pages = ['/', '/tools/', '/datasets/', '/openai-fine-tuning/', '/asteria/', '/privacy/', '/terms/', '/waitlist/', '/blog/',
     '/blog/why-heura-studios-fits-small-business/', '/blog/heura-eval-004/', '/blog/sleep-training/',
     '/blog/what-teams-train/'];

@@ -50,7 +50,7 @@ const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.mi
 
 test('Tools is a page of its own: the heading, the lead, the key, and every tool in its group with what it takes and gives', async () => {
   const { page, errors, close } = await open();
-  assert.equal(await page.title(), 'Tools – Heura Studios');
+  assert.equal(await page.title(), 'Tools – Corantic');
   assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Tools');
   assert.equal(await page.locator('.tl-intro .ov-lead').innerText(),
     'Operators bring the signal. The owner keeps the eval set, the base model and the gate.');
@@ -104,7 +104,7 @@ test('each tool has its recording under it: light and dark, named for screen rea
     assert.equal(f.light, `/img/tools/${clip}`, name);
     assert.equal(f.dark, `/img/tools/${clip}-dark`, name);
     assert.deepEqual(f.sources, [[`/img/tools/${clip}.mp4`, 'video/mp4'], [`/img/tools/${clip}.webm`, 'video/webm']], name);
-    assert.match(f.label, new RegExp(`^${name} in Heura Studios: \\w`), name);
+    assert.match(f.label, new RegExp(`^${name} in Corantic: \\w`), name);
     assert.ok(f.muted && f.loop && f.inline && f.preload !== 'auto', `${name}: muted, looping, inline, not preloaded`);
     assert.ok(f.below, `${name}: under what it takes and gives`);
     for (const file of [`${clip}.mp4`, `${clip}.webm`, `${clip}.webp`, `${clip}-dark.mp4`, `${clip}-dark.webm`, `${clip}-dark.webp`]) {

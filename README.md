@@ -1,8 +1,27 @@
-# heurastudios.com
+# corantic.com (the `corantic` branch)
 
-The Heura Studios marketing site: home page, Tools page, Datasets page, blog, legal pages and the old `/waitlist/` page. It's a
+The Corantic marketing site: home page, Tools page, Datasets page, blog, legal pages and the old `/waitlist/` page. It's a
 static site that GitHub Pages builds with Jekyll 3.10, plus a small Google Apps Script that saves form sign-ups to a
 Google Sheet.
+
+## The Corantic copy (Dec 2, 2026)
+
+This branch is a copy of the heurastudios.com site (`main`) with the company renamed from Heura Studios to Corantic.
+`main` and the live heurastudios.com are unchanged.
+
+- **Renamed:** every page, post, tab title, meta tag, the header and footer, the current Terms and Privacy Policy, the
+  link-preview card (`og-image.png`), and the site's own address (`CNAME`, `url` in `_config.yml`, the sitemap, robots,
+  JSON-LD): corantic.com.
+- **Kept on purpose:** the models' name (Heura Arche, Heura Asteria, Heura Aniketos); the app's address (`app_url`,
+  app.heurastudios.com) and the docs, until they move; every email address (@heurastudios.com), until mail runs on
+  corantic.com; the dated legal versions (`/terms/2026-*/`, `/privacy/2026-*/`), records of what people agreed to, whose
+  note now says Ostravanne and Heura Studios are now Corantic; the Apps Script (`_backend/`, deployed separately); the
+  scripts in `_tools/`; the blog's URLs (one post's address still says heura-studios, so old links keep working).
+- **Still showing the old name:** the app's screenshots and screen recordings in `img/` show the app as it is today.
+  Re-record them once the app itself says Corantic (see Media and icons).
+- **Before it goes live:** have the Terms and Privacy Policy checked. They name Corantic as the company and still use
+  "Heura" as its short name; both must match the registered company.
+- `_tests/brand.test.js` checks that no built page but the dated legal versions says Heura Studios.
 
 ## Quick start
 

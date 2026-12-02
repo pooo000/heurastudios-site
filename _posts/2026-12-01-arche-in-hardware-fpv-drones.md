@@ -5,7 +5,7 @@ author: Ryan
 date: 2026-12-01 17:00:00 -0800
 ---
 
-Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
+Corantic trains a model for the one context you need it in, from reading a data set to steering a robot. Here, Arche, our 2B base model, pilots a simulated FPV racing drone at 120 km/h after a 14.5-minute fine-tune.
 
 <figure>
 <video class="bl-wide" src="/img/blog/arche-pilot-flight.mp4" poster="/img/blog/arche-pilot-flight-poster.jpg" width="1680" height="720" autoplay muted loop playsinline preload="auto" aria-label="A first-person lap of a racing circuit at about 120 km/h on a black background. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score: pink for pillars, blue for blocks, purple for arches. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown."></video>
@@ -18,7 +18,7 @@ Three parts fly the drone: a Boxes model sees, Arche calls the line and the spee
 
 ## The Boxes feature: how the drone sees
 
-The Boxes tab in Heura Studios trains a model to draw a labelled box around everything you care about in a picture or a video. It takes clips straight in: your browser splits them into frames, you box a few, and once a version is trained it boxes the rest and shows you only the frames it’s unsure about.
+The Boxes tab in Corantic trains a model to draw a labelled box around everything you care about in a picture or a video. It takes clips straight in: your browser splits them into frames, you box a few, and once a version is trained it boxes the rest and shows you only the frames it’s unsure about.
 
 Here a Boxes model is the drone’s only eyes. Nothing tells the drone where the obstacles are.
 
@@ -33,7 +33,7 @@ We didn’t box the frames by hand. In a simulator, every frame’s boxes come e
 Here’s that kind of data in the Studio. We took one of the 12 laps the eyes trained on, saved every tenth frame of its first 40 seconds with the boxes the simulator drew, and brought the zip into a Boxes model with Import a dataset:
 
 <figure>
-<img src="/img/blog/hs-boxes-tab.jpg" width="1800" height="1125" alt="The Boxes tab of a model called FPV drone eyes in Heura Studios, in dark mode: buttons to upload pictures, upload a clip or import a dataset, a note that 120 pictures came in from a YOLO dataset, and the first examples, drone camera frames of a red ground and a white sky.">
+<img src="/img/blog/hs-boxes-tab.jpg" width="1800" height="1125" alt="The Boxes tab of a model called FPV drone eyes in Corantic, in dark mode: buttons to upload pictures, upload a clip or import a dataset, a note that 120 pictures came in from a YOLO dataset, and the first examples, drone camera frames of a red ground and a white sky.">
 <figcaption>The Boxes tab after the import: 120 frames and 1,120 boxes from a YOLO zip, 96 kept as examples and 24 set aside as tests. 12 boxes that covered nothing were skipped, and the Studio says so.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ Arche learned the job the way any Heura model learns one: a LoRA trained on less
 
 We accelerated the run on a GPU rather than running it inside the Studio, so here it is laid out the way the Studio’s Fine-tune tab lays out a run:
 
-<div class="bl-studio" role="group" aria-label="The pilot’s run, laid out like the Fine-tune tab in Heura Studios">
+<div class="bl-studio" role="group" aria-label="The pilot’s run, laid out like the Fine-tune tab in Corantic">
 <p class="bl-studio-head"><strong>Fine-tune</strong> <span>Arche 0.43.0 → arche-pilot</span></p>
 <p class="bl-studio-set">1 round on 3,142 lessons. Eval set: 300 situations held out from training.</p>
 <div class="bl-studio-groups">
@@ -218,7 +218,7 @@ A speed is a finished lap’s average on the loop; a distance is how far into th
 
 Arche didn’t get there by being big. It got there by being taught. The whole pilot is a 2B model and one rank-16 LoRA, trained in a quarter of an hour on one GPU, and it learned something no chat model is trained for: reading a racing line out of a list of gaps at 120 km/h.
 
-That’s Heura Studios in one flight. Pick the job, write the lessons, train a LoRA on Arche, and take the file home. The eyes in this post are an ordinary Boxes model, and the pilot is an ordinary LoRA, the same kind of file you download when you train in the Studio.
+That’s Corantic in one flight. Pick the job, write the lessons, train a LoRA on Arche, and take the file home. The eyes in this post are an ordinary Boxes model, and the pilot is an ordinary LoRA, the same kind of file you download when you train in the Studio.
 
 ## Limits
 
@@ -231,4 +231,4 @@ That’s Heura Studios in one flight. Pick the job, write the lessons, train a L
 
 ## Train your own
 
-Arche is the base model you fine-tune in Heura Studios. If there’s one job you need done, a drone to fly, a robot to steer, a call to make, write the lessons and train. [Start training](https://app.heurastudios.com/signup).
+Arche is the base model you fine-tune in Corantic. If there’s one job you need done, a drone to fly, a robot to steer, a call to make, write the lessons and train. [Start training](https://app.heurastudios.com/signup).

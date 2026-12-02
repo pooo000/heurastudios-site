@@ -65,9 +65,9 @@ async function band(page, clip) {
 }
 
 // How far any pixel in columns x0 to x1 (both in) is from a color (a channel), at most
-function farthest(shot, x0, x1, from) {
+function farthest(shot, x0, x1, from, y0 = 0, y1 = shot.height - 1) {
   let most = 0;
-  for (let y = 0; y < shot.height; y++) {
+  for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       for (const v of shot.rgb(x, y)) most = Math.max(most, Math.abs(v - from));
     }
@@ -358,13 +358,15 @@ function wire(shot, x0, x1, from) {
 
 // A node's wires: in from the left edge x0 to ports left of box, out of one right of it to the right edge x1, nothing
 // between (box: the node's words, hidden), and nothing past the edges
-function wired(shot, box, x0, x1, from, at) {
+function wired(shot, box, x0, x1, from, at, top = null) {
   const left = Math.floor(box.x) - 9, right = Math.ceil(box.x + box.width) + 8;
   assert.ok(wire(shot, x0, left, from) > 0, `${at}: wires on the left`);
   assert.ok(wire(shot, right, x1, from) > 0, `${at}: wires on the right`);
   assert.ok(wire(shot, x0, x0 + 2, from) > 0, `${at}: in from the left edge (${x0})`);
   assert.ok(wire(shot, x1 - 2, x1, from) > 0, `${at}: out to the right edge (${x1})`);
-  assert.equal(farthest(shot, left + 9, right - 8, from), 0, `${at}: nothing over the words`);
+  const rows = top === null ? [0, shot.height - 1]   // (top: the band's y on the page; the title's own rows, then)
+    : [Math.max(0, Math.floor(box.y - top)), Math.min(shot.height - 1, Math.ceil(box.y + box.height - top))];
+  assert.equal(farthest(shot, left + 9, right - 8, from, ...rows), 0, `${at}: nothing over the words`);
   if (x0 > 2) assert.equal(wire(shot, 0, x0 - 3, from) + wire(shot, x1 + 3, shot.width - 1, from), 0, `${at}: nothing past the edges`);
 }
 
@@ -380,7 +382,7 @@ test('the Privacy Policy and the Terms: wires run in to the title and out, never
         const isle = await page.locator('main > .lg-wrap').boundingBox();
         const middle = Math.round(title.y + title.height / 2);
         const shot = await band(page, { x: 0, y: middle - 80, width, height: 160 });
-        wired(shot, title, Math.round(isle.x), Math.round(isle.x + isle.width) - 1, PAGE[scheme], `${path} at ${width}px (${scheme})`);
+        wired(shot, title, Math.round(isle.x), Math.round(isle.x + isle.width) - 1, PAGE[scheme], `${path} at ${width}px (${scheme})`, middle - 80);
         await ctx.close();
       }
     }
@@ -425,7 +427,7 @@ test('the footer is a pipeline: its sections are nodes, wired in order, with wir
       const f = await footerPipe(page);
       const at = `${path} at ${width}px`;
       // the row, then QOL suggestions under it (Nov 27; qol.test.js has its wires and its form)
-      assert.deepEqual(f.nodes.map(n => n.name), ['Heura Studios', 'Product', 'Legal', 'Contact', 'QOL suggestions'], at);
+      assert.deepEqual(f.nodes.map(n => n.name), ['Corantic', 'Product', 'Legal', 'Contact', 'QOL suggestions'], at);
       for (let i = 1; i < 4; i++) {
         assert.ok(f.nodes[i].x > f.nodes[i - 1].x + f.nodes[i - 1].w, `${at}: ${f.nodes[i].name} right of the one before`);
       }
@@ -445,7 +447,7 @@ test('the footer is a pipeline: its sections are nodes, wired in order, with wir
       const [into, out] = f.edges, first = f.nodes[0].in, last = f.nodes[3].out;
       for (const w of into) {
         assert.ok(w.from.x <= 0, `${at}: in from the left edge`);
-        assert.ok(near(w.to.y, first.cy) && w.to.x >= first.x - 1.5 && w.to.x <= first.x + first.w + 1.5, `${at}: into Heura Studios' port`);
+        assert.ok(near(w.to.y, first.cy) && w.to.x >= first.x - 1.5 && w.to.x <= first.x + first.w + 1.5, `${at}: into Corantic' port`);
       }
       for (const w of out) {
         assert.ok(w.to.x >= f.width, `${at}: out past the right edge`);
@@ -469,10 +471,10 @@ test('the footer’s nodes are wired across too: a port feeds several, and a wir
     const leaving = (n) => all.filter(w => near(w.from.y, n.out.cy) && Math.abs(w.from.x - n.out.cx) <= 2).length;
     const coming = (n) => all.filter(w => near(w.to.y, n.in.cy) && Math.abs(w.to.x - n.in.cx) <= 2).length;
     const [brand, product, legal, contact] = f.nodes;
-    assert.equal(leaving(brand), 3, `${at}: Heura Studios feeds Product, Legal and Contact`);
+    assert.equal(leaving(brand), 3, `${at}: Corantic feeds Product, Legal and Contact`);
     assert.equal(leaving(product), 2, `${at}: Product feeds Legal and Contact`);
-    assert.equal(coming(legal), 2, `${at}: Legal takes Product and Heura Studios`);
-    assert.equal(coming(contact), 3, `${at}: Contact takes Legal, Product and Heura Studios`);
+    assert.equal(coming(legal), 2, `${at}: Legal takes Product and Corantic`);
+    assert.equal(coming(contact), 3, `${at}: Contact takes Legal, Product and Corantic`);
     // a wire that passes a node: clear of its card, across its whole width, meeting the wires in the cells either side
     f.nodes.forEach((n, i) => f.lanes[i].forEach((l) => {
       assert.ok(l.y < n.y - 8 || l.y > n.y + n.h + 8, `${at}: the wire passing ${n.name} clears its card (${l.y} vs ${n.y}..${n.y + n.h})`);

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Tools"
-description: "Every tool in Heura Studios, from Grounding to the Playground: what each one takes, what it gives, and a short recording of it in use."
-og_title: "Heura Studios Tools"
+description: "Every tool in Corantic, from Grounding to the Playground: what each one takes, what it gives, and a short recording of it in use."
+og_title: "Corantic Tools"
 current: tools
 css: [/tools.css]
 js: [/recording.js, /tools.js]
@@ -35,7 +35,7 @@ js: [/recording.js, /tools.js]
             <div class="tl-frame" style="--poster: url(/img/tools/{{ tool.clip }}.webp); --poster-dark: url(/img/tools/{{ tool.clip }}-dark.webp)">
               <video class="tl-video" width="640" height="480" muted loop playsinline controls preload="none"
                 data-light="/img/tools/{{ tool.clip }}" data-dark="/img/tools/{{ tool.clip }}-dark"
-                aria-label="{{ tool.name }} in Heura Studios: {{ tool.shows }}">
+                aria-label="{{ tool.name }} in Corantic: {{ tool.shows }}">
                 <source src="/img/tools/{{ tool.clip }}.mp4" type="video/mp4">
                 <source src="/img/tools/{{ tool.clip }}.webm" type="video/webm">
               </video>

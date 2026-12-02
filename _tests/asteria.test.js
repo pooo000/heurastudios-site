@@ -35,7 +35,7 @@ async function standIn(page, reply = { ok: true }) {
 
 test('the report: the summary shows, the rest fades out under it until Read more, and Show less folds it again', async () => {
   const { page, errors, close } = await open();
-  assert.equal(await page.title(), 'Heura Asteria waitlist – Heura Studios');
+  assert.equal(await page.title(), 'Heura Asteria waitlist – Corantic');
   assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Heura Asteria');
   assert.match(await page.locator('.as-lead').innerText(), /^Heura’s GPU models, in three sizes: 2B, 10B and 50B\./);
   assert.deepEqual(await page.locator('.as-summary strong').allInnerTexts(), ['Why:', 'The sizes:', 'Same Studio:']);
@@ -74,7 +74,7 @@ test('with an account is first in line: sign up or log in, and come back to the 
   const { page, errors, close } = await open();
   const way = page.locator('.as-way-account');
   assert.equal(await way.locator('.as-badge').innerText(), 'First in line');
-  assert.match(await page.locator('.as-join .ov-section-lead').innerText(), /People with a Heura Studios account get Asteria first/);
+  assert.match(await page.locator('.as-join .ov-section-lead').innerText(), /People with a Corantic account get Asteria first/);
   assert.equal(await way.getByRole('link', { name: 'Sign up and join' }).getAttribute('href'), `${APP}/signup?next=/studio#/asteria`);
   assert.equal(await way.getByRole('link', { name: 'Log in and join' }).getAttribute('href'), `${APP}/login?next=/studio#/asteria`);
   assert.match(await page.locator('.as-way-email > p').first().innerText(), /You get in after account holders/);
@@ -195,5 +195,5 @@ test('on a phone and in dark it fits the screen, and the search engines can find
     assert.deepEqual(errors, []);
     await close();
   }
-  assert.match(await (await fetch(server.url + '/sitemap.xml')).text(), /<loc>https:\/\/heurastudios\.com\/asteria\/<\/loc>/);
+  assert.match(await (await fetch(server.url + '/sitemap.xml')).text(), /<loc>https:\/\/corantic\.com\/asteria\/<\/loc>/);
 });

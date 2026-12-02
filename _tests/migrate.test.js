@@ -205,8 +205,8 @@ test('on a phone and in dark it fits the screen, and the search engines can find
     await close();
   }
   const sitemap = await (await fetch(server.url + '/sitemap.xml')).text();
-  assert.match(sitemap, /<loc>https:\/\/heurastudios\.com\/openai-fine-tuning\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/heurastudios\.com\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/corantic\.com\/openai-fine-tuning\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/corantic\.com\/<\/loc>/);
   assert.doesNotMatch(sitemap, /waitlist|\/20\d\d-/);
-  assert.match(await (await fetch(server.url + '/robots.txt')).text(), /^Sitemap: https:\/\/heurastudios\.com\/sitemap\.xml$/m);
+  assert.match(await (await fetch(server.url + '/robots.txt')).text(), /^Sitemap: https:\/\/corantic\.com\/sitemap\.xml$/m);
 });

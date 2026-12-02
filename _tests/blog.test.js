@@ -1,4 +1,4 @@
-// heurastudios.com/blog/: model reports and notes. A post is Markdown in _posts/ (its report PDF in reports/), and
+// corantic.com/blog/: model reports and notes. A post is Markdown in _posts/ (its report PDF in reports/), and
 // GitHub Pages builds it with Jekyll. These tests build the site the same way (Jekyll 3.10) and read the result.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -17,9 +17,9 @@ const SUMMARY = 'Arche 0.21 more than doubles both business benchmarks and keeps
   'taught answers. What changed, what we saw in the Studio, and what isn’t scored yet.';
 // the second post (Ryan, Oct 15, 2026): a note for small business owners, without a report
 const SMB = '/blog/why-heura-studios-fits-small-business/';
-const SMB_TITLE = 'Your business, your computer, your assistant: why Heura Studios fits small business';
+const SMB_TITLE = 'Your business, your computer, your assistant: why Corantic fits small business';
 const SMB_SUMMARY = 'Most AI assistants ask you to hand your documents and customer conversations to someone else’s ' +
-  'servers. Heura Studios can run on your own computer, learns your business, and lets you check it before customers see it.';
+  'servers. Corantic can run on your own computer, learns your business, and lets you check it before customers see it.';
 // the third post (Ryan, Nov 8, 2026: "write a blog about the new training tech"; his title): sleep training, Arche 0.30 to 0.32
 const SLEEP = '/blog/sleep-training/';
 const SLEEP_TITLE = 'Sleep training Arche';
@@ -30,7 +30,7 @@ const SLEEP_IMAGES = ['/img/blog/sleep-training-how-it-works.png', '/img/blog/sl
 // use heura studios ... list out real world examples"): eight jobs, team by team, each with its script, data, tests
 // and where it runs
 const TEAMS = '/blog/what-teams-train/';
-const TEAMS_TITLE = 'What teams train in Heura Studios';
+const TEAMS_TITLE = 'What teams train in Corantic';
 const TEAMS_SUMMARY = 'Eight jobs a team can train on Heura Arche without a machine learning specialist, from SQL and ' +
   'code review to contracts and runbooks: the script, the data and tests each one starts with, and where the model runs.';
 
@@ -51,9 +51,9 @@ async function open(p, options = {}) {
 test('the blog lists the posts, newest first, each with its date, summary and report', async () => {
   const { page, errors, status, close } = await open('/blog/');
   assert.equal(status, 200);
-  assert.equal(await page.title(), 'Blog – Heura Studios');
+  assert.equal(await page.title(), 'Blog – Corantic');
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Blog');
-  assert.equal(await page.locator('.bl-lead').textContent(), 'Model reports and notes from the Heura Studios team.');
+  assert.equal(await page.locator('.bl-lead').textContent(), 'Model reports and notes from the Corantic team.');
   const hrefs = await page.locator('.bl-list > li h2 a').evaluateAll(as => as.map(a => a.getAttribute('href')));
   assert.deepEqual(hrefs, [ARCHE, TEAMS, SLEEP, SMB, POST]);
   for (const [n, href, title, summary] of [[0, ARCHE, ARCHE_TITLE, ARCHE_SUMMARY]]) {
@@ -98,7 +98,7 @@ test('the blog lists the posts, newest first, each with its date, summary and re
 test('a post: its title, byline, the report to download, the scorecard and the way back', async () => {
   const { page, errors, status, close } = await open(POST);
   assert.equal(status, 200);
-  assert.equal(await page.title(), `${TITLE} – Heura Studios`);
+  assert.equal(await page.title(), `${TITLE} – Corantic`);
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), TITLE);
   assert.equal(await page.locator('.bl-byline').innerText(), 'October 14, 2026, by Ryan');
   const downloads = page.getByRole('link', { name: 'Download the full report (PDF)' });
@@ -116,7 +116,7 @@ test('a post: its title, byline, the report to download, the scorecard and the w
   const meta = async sel => page.locator(sel).getAttribute('content');
   assert.equal(await meta('meta[name="description"]'), SUMMARY);
   assert.equal(await meta('meta[property="og:type"]'), 'article');
-  assert.equal(await meta('meta[property="og:url"]'), 'https://heurastudios.com' + POST);
+  assert.equal(await meta('meta[property="og:url"]'), 'https://corantic.com' + POST);
   assert.equal(await meta('meta[property="og:title"]'), TITLE);
   assert.equal(await meta('meta[name="twitter:card"]'), 'summary_large_image');
   assert.deepEqual(errors, []);
@@ -126,10 +126,10 @@ test('a post: its title, byline, the report to download, the scorecard and the w
 test('the small-business post: its title, byline, sections, the jobs, the footnote and how to get started', async () => {
   const { page, errors, status, close } = await open(SMB);
   assert.equal(status, 200);
-  assert.equal(await page.title(), `${SMB_TITLE} – Heura Studios`);
+  assert.equal(await page.title(), `${SMB_TITLE} – Corantic`);
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), SMB_TITLE);
-  // Nov 27, 2026: Heura Studios, not Ostravanne (Ryan, Nov 26: "we are completely ditching ostravanne")
-  assert.equal(await page.locator('.bl-byline').innerText(), 'October 15, 2026, by the Heura Studios team');
+  // Nov 27, 2026: Corantic, not Ostravanne (Ryan, Nov 26: "we are completely ditching ostravanne")
+  assert.equal(await page.locator('.bl-byline').innerText(), 'October 15, 2026, by the Corantic team');
   assert.doesNotMatch(await page.content(), /ostr[ae]vanne|ostervanne/i, 'the post names Ostravanne nowhere, meta tags included');
   assert.equal(await page.locator('.bl-download').count(), 0, 'no report to download');
   assert.deepEqual(await page.locator('.bl-post h2').allTextContents(), [
@@ -156,13 +156,13 @@ test('the small-business post: its title, byline, sections, the jobs, the footno
   assert.equal(await post.getByRole('link', { name: 'Launch an agent' }).getAttribute('href'), 'https://app.heurastudios.com/signup');
   assert.equal(await post.getByRole('link', { name: 'email the founders' }).getAttribute('href'),
     'mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com');
-  assert.match(text, /Heura Studios is open\. Launch an agent with one job\. And tell us what you.d want your assistant to do: email the founders\. We read every email\./);
+  assert.match(text, /Corantic is open\. Launch an agent with one job\. And tell us what you.d want your assistant to do: email the founders\. We read every email\./);
   assert.doesNotMatch(text, /not open yet|waitlist/i, 'no waitlist now that it’s open');
   assert.equal(await page.getByRole('link', { name: 'All posts' }).getAttribute('href'), '/blog/');
   const meta = async sel => page.locator(sel).getAttribute('content');
   assert.equal(await meta('meta[name="description"]'), SMB_SUMMARY);
   assert.equal(await meta('meta[property="og:type"]'), 'article');
-  assert.equal(await meta('meta[property="og:url"]'), 'https://heurastudios.com' + SMB);
+  assert.equal(await meta('meta[property="og:url"]'), 'https://corantic.com' + SMB);
   assert.equal(await meta('meta[property="og:title"]'), SMB_TITLE);
   assert.deepEqual(errors, []);
   await close();
@@ -171,7 +171,7 @@ test('the small-business post: its title, byline, sections, the jobs, the footno
 test('the sleep training post: its title, byline, sections, pictures, scorecard, sources and what’s next', async () => {
   const { page, errors, status, close } = await open(SLEEP);
   assert.equal(status, 200);
-  assert.equal(await page.title(), `${SLEEP_TITLE} – Heura Studios`);
+  assert.equal(await page.title(), `${SLEEP_TITLE} – Corantic`);
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), SLEEP_TITLE);
   assert.equal(await page.locator('.bl-byline').innerText(), 'November 8, 2026, by Ryan');
   assert.equal(await page.locator('.bl-download').count(), 0, 'no report to download');
@@ -215,7 +215,7 @@ test('the sleep training post: its title, byline, sections, pictures, scorecard,
   const meta = async sel => page.locator(sel).getAttribute('content');
   assert.equal(await meta('meta[name="description"]'), SLEEP_SUMMARY);
   assert.equal(await meta('meta[property="og:type"]'), 'article');
-  assert.equal(await meta('meta[property="og:url"]'), 'https://heurastudios.com' + SLEEP);
+  assert.equal(await meta('meta[property="og:url"]'), 'https://corantic.com' + SLEEP);
   assert.equal(await meta('meta[property="og:title"]'), SLEEP_TITLE);
   assert.deepEqual(errors, []);
   await close();
@@ -224,7 +224,7 @@ test('the sleep training post: its title, byline, sections, pictures, scorecard,
 test('the teams post: eight jobs, each with its script, data, tests and where it runs, then the limits and the way in', async () => {
   const { page, errors, status, close } = await open(TEAMS);
   assert.equal(status, 200);
-  assert.equal(await page.title(), `${TEAMS_TITLE} – Heura Studios`);
+  assert.equal(await page.title(), `${TEAMS_TITLE} – Corantic`);
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), TEAMS_TITLE);
   assert.equal(await page.locator('.bl-byline').innerText(), 'November 18, 2026, by William', 'William’s byline (Ryan, Nov 18)');
   assert.equal(await page.locator('.bl-download').count(), 0, 'no report to download');
@@ -270,11 +270,11 @@ test('the teams post: eight jobs, each with its script, data, tests and where it
   assert.match(text, /The zip holds the adapter, the system prompt it was trained with, a model card with its test results/);
   assert.match(text, /It isn’t the right model for open-ended reasoning, long calculations/, 'the limits, said plainly');
   // its one outside source, and the way in: the app's sign-up, as the header's and footer's Sign up have it (Nov 18:
-  // open to anyone; it said "Access to Heura Studios is by request" before)
+  // open to anyone; it said "Access to Corantic is by request" before)
   assert.equal(await post.getByRole('link', { name: 'January 6, 2027' }).getAttribute('href'),
     'https://developers.openai.com/api/docs/deprecations');
   assert.equal(await post.getByRole('link', { name: 'Sign up' }).getAttribute('href'), 'https://app.heurastudios.com/signup');
-  assert.match(text, /Heura Studios is open to anyone\. Sign up and start with the job you’d train first\./);
+  assert.match(text, /Corantic is open to anyone\. Sign up and start with the job you’d train first\./);
   assert.doesNotMatch(text, /by request|Request access/);
   // the site's voice (claude/heura-studios-positioning.md) and Ryan's standing rules: none of these, anywhere in it
   for (const never of [/no[- ]code/i, /\bsimple\b/i, /seamless/i, /\bunlock/i, /supercharge/i, /AI-powered/i,
@@ -285,7 +285,7 @@ test('the teams post: eight jobs, each with its script, data, tests and where it
   const meta = async sel => page.locator(sel).getAttribute('content');
   assert.equal(await meta('meta[name="description"]'), TEAMS_SUMMARY);
   assert.equal(await meta('meta[property="og:type"]'), 'article');
-  assert.equal(await meta('meta[property="og:url"]'), 'https://heurastudios.com' + TEAMS);
+  assert.equal(await meta('meta[property="og:url"]'), 'https://corantic.com' + TEAMS);
   assert.equal(await meta('meta[property="og:title"]'), TEAMS_TITLE);
   assert.deepEqual(errors, []);
   await close();

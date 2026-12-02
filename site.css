@@ -1,4 +1,4 @@
-/* heurastudios.com — shared by every page: color tokens (light/dark/high contrast), base, type, buttons,
+/* corantic.com — shared by every page: color tokens (light/dark/high contrast), base, type, buttons,
    header, sections and footer. Page-specific styles: home.css, legal.css, blog.css, waitlist/waitlist.css.
    Font: Roboto Mono everywhere (400, and 700 for bold; Ryan, Nov 14: "change the font for EVERYTHING into roboto mono"). Colors are black and white only; every color is a token.
    Dark mode: html[data-theme="dark"] (set by the inline script in _includes/head.html), or the system setting
@@ -319,7 +319,7 @@ button, input { font: inherit; color: inherit; }
 .ov-node.is-legal { --at: 56px; }
 .ov-node.is-contact { --at: 20px; }
 .ov-node { margin-top: var(--at, 0px); }
-/* Heura Studios: an owner's card, dark on light, as the Studio draws the owner's tools */
+/* Corantic: an owner's card, dark on light, as the Studio draws the owner's tools */
 .ov-node.is-brand { border-color: #f5f5f7; background: #f5f5f7; color: #1d1d1f; }
 .ov-node .ov-logo { min-height: 24px; gap: 10px; font-size: 14px; }
 .ov-node-head { display: flex; align-items: center; gap: 10px; height: 24px; font-size: 14px; font-weight: 700; line-height: 1; }

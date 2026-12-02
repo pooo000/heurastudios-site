@@ -1,4 +1,4 @@
-// heurastudios.com: the Privacy Policy (/privacy/) and the Terms of Service (/terms/), the same words as the Heura
+// corantic.com: the Privacy Policy (/privacy/) and the Terms of Service (/terms/), the same words as the Heura
 // Studio app's, linked from every page's footer and from the waitlist form's fine print.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -17,8 +17,8 @@ async function open(path, options = {}) {
   return { page, errors, status: res.status(), close: () => ctx.close() };
 }
 
-const PAGES = [['/privacy/', 'Heura Studios Privacy Policy', 'Privacy Policy – Heura Studios'],
-  ['/terms/', 'Heura Studios Terms of Service', 'Terms of Service – Heura Studios']];
+const PAGES = [['/privacy/', 'Corantic Privacy Policy', 'Privacy Policy – Corantic'],
+  ['/terms/', 'Corantic Terms of Service', 'Terms of Service – Corantic']];
 
 test('the Privacy Policy and the Terms of Service are pages of their own', async () => {
   for (const [path, heading, title] of PAGES) {
@@ -80,10 +80,10 @@ test('the legal pages fit a phone, in light and dark', async () => {
 // packs of credits that never expire, Ryan's call): section 6 says how credits work, the Privacy Policy what the
 // credits record holds. No price, plan card or number of credits is on either page (prices are only in the app).
 // Accounts made under an earlier version keep it until December 11, 2026 (the Terms promise 14 days' notice of
-// material changes), and each earlier version keeps its own page. Nov 26, 2026 (night): the company is Heura Studios,
+// material changes), and each earlier version keeps its own page. Nov 26, 2026 (night): the company is Corantic,
 // not Ostravanne (Ryan: "we are completely ditching ostravanne ... change the pp and the terms on the behalf of heura
-// studios"). The current pages name only Heura Studios; the earlier versions keep their words, and their notes say
-// Ostravanne is now Heura Studios.
+// studios"). The current pages name only Corantic; the earlier versions keep their words, and their notes say
+// Ostravanne is now Corantic.
 const VERSIONS = [
   ['/terms/', '/terms/2026-10-15/', 'The current Terms of Service', '/privacy/2026-10-15/', 'October 15, 2026'],
   ['/privacy/', '/privacy/2026-10-15/', 'The current Privacy Policy', '/terms/2026-10-15/', 'October 15, 2026'],
@@ -95,7 +95,7 @@ test('the Terms say how the plans, credits and packs work, and no price is on th
   const fees = page.locator('section[aria-labelledby="fees"]');
   assert.equal(await fees.getByRole('heading', { level: 2 }).textContent(), '6. Plans and payment');
   const words = (await fees.innerText()).replace(/\s+/g, ' ');
-  for (const said of ['Heura Studios has three plans. Free costs nothing and has limits.',
+  for (const said of ['Corantic has three plans. Free costs nothing and has limits.',
     'Pro, for one builder, and Studio, for a team, are paid monthly subscriptions',
     'Every plan comes with credits each month', 'every price are on the Plan page in the app',
     'A credit pays for one answer a model writes for you', 'They don’t carry over to the next month.',
@@ -156,7 +156,7 @@ test('the earlier versions keep their own pages, each pointing to the current on
     const heading = (await page.getByRole('heading', { level: 1 }).textContent());
     assert.match(heading, current === '/terms/' ? /^Heura Studios Terms of Service$/ : /^Heura Studios Privacy Policy$/);
     const note = page.locator('.lg-note');
-    assert.equal(await note.innerText(), `This is the ${date} version. It applies to accounts made under it until December 11, 2026. Ostravanne, named in it, is now Heura Studios. ${back} took effect on November 26, 2026.`, old);
+    assert.equal(await note.innerText(), `This is the ${date} version. It applies to accounts made under it until December 11, 2026. Ostravanne and Heura Studios, named in it, are now Corantic. ${back} took effect on November 26, 2026.`, old);
     assert.equal(await note.getByRole('link', { name: back }).getAttribute('href'), current);
     assert.match(await page.locator('main').innerText(), new RegExp(`Effective date: ${date}\\.`));
     const inside = await page.locator('main section a[href^="/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
@@ -171,30 +171,30 @@ test('the earlier versions keep their own pages, each pointing to the current on
   }
 });
 
-test('the Terms and the Privacy Policy are Heura Studios’, and name Ostravanne nowhere', async () => {
+test('the Terms and the Privacy Policy are Corantic’s, and name Ostravanne nowhere', async () => {
   for (const [path] of PAGES) {
     const res = await fetch(server.url + path);
     assert.doesNotMatch(await res.text(), /ostr[ae]vanne|ostervanne/i, `${path}: the page's source, its meta tags included`);
   }
   let { page, close } = await open('/terms/');
   let all = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-  for (const said of ['These Terms are between you and Heura Studios (“Heura”, “we”, “us”), based in Vancouver, British Columbia, Canada.',
-    'and our fine-tuning of its models (including Arche, Asteria and Aniketos) belong to Heura Studios.',
-    'and fine-tuned by Heura Studios;', 'Heura Studios, Vancouver, British Columbia, Canada. Email:']) {
+  for (const said of ['These Terms are between you and Corantic (“Heura”, “we”, “us”), based in Vancouver, British Columbia, Canada.',
+    'and our fine-tuning of its models (including Arche, Asteria and Aniketos) belong to Corantic.',
+    'and fine-tuned by Corantic;', 'Corantic, Vancouver, British Columbia, Canada. Email:']) {
     assert.ok(all.includes(said), said);
   }
   assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),
-    'The terms between you and Heura Studios for heurastudios.com, the Heura Studios app, its models and the API.');
+    'The terms between you and Corantic for corantic.com, the Corantic app, its models and the API.');
   await close();
   ({ page, close } = await open('/privacy/'));
   all = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-  for (const said of ['Heura Studios (“Heura”, “we”, “us”) is based in Vancouver, British Columbia, Canada.',
-    'and only our founders can access it.', 'if Heura Studios is involved in a merger or acquisition',
-    'on hardware Heura Studios operates in Canada', 'Heura Studios, Vancouver, British Columbia, Canada. Privacy officer:']) {
+  for (const said of ['Corantic (“Heura”, “we”, “us”) is based in Vancouver, British Columbia, Canada.',
+    'and only our founders can access it.', 'if Corantic is involved in a merger or acquisition',
+    'on hardware Corantic operates in Canada', 'Corantic, Vancouver, British Columbia, Canada. Privacy officer:']) {
     assert.ok(all.includes(said), said);
   }
   assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),
-    'What personal information Heura Studios collects, how we use it, and the choices you have.');
+    'What personal information Corantic collects, how we use it, and the choices you have.');
   await close();
 });
 
@@ -222,8 +222,8 @@ test('the Privacy Policy covers the suggestion form, says what it collects and w
   const all = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
   for (const said of [
     'This version takes effect on November 26, 2026.',
-    'It was updated on November 27, 2026 to cover the suggestion form at the bottom of heurastudios.com’s pages; nothing else in it changed.',
-    'the Heura Studios app at app.heurastudios.com, the waitlist, inquiry and suggestion forms, our models (including Heura Arche)',
+    'It was updated on November 27, 2026 to cover the suggestion form at the bottom of corantic.com’s pages; nothing else in it changed.',
+    'the Corantic app at app.heurastudios.com, the waitlist, inquiry and suggestion forms, our models (including Heura Arche)',
     'Communicate: reply to your questions and suggestions, send service notices,',
     'Google LLC (United States) runs our waitlist, inquiry and suggestion forms (Google Sheets and Apps Script) and our email.']) {
     assert.ok(all.includes(said), said);

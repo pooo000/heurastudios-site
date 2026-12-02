@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heurastudios.com/sitemap.xml
+Sitemap: https://corantic.com/sitemap.xml

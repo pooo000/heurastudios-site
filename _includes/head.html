@@ -8,7 +8,7 @@
 {%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} – Heura Studios</title>
+<title>{{ page.title | escape }} – Corantic</title>
 <meta name="description" content="{{ page.description | escape }}">
 <meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#000000">
 {%- comment -%}
@@ -47,23 +47,23 @@
 {%- assign og_title = page.og_title | default: page.title -%}
 {%- assign og_description = page.og_description | default: page.description %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-<meta property="og:site_name" content="Heura Studios">
+<meta property="og:site_name" content="Corantic">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:description" content="{{ og_description | escape }}">
-<meta property="og:image" content="https://heurastudios.com/og-image.png">
+<meta property="og:image" content="https://corantic.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Heura Studios. Training agents without Machine Learning specialists. Beside it, a model’s pipeline in Heura Studios.">
+<meta property="og:image:alt" content="Corantic. Training agents without Machine Learning specialists. Beside it, a model’s pipeline in Corantic.">
 {%- if page.layout == 'post' %}
 <meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title | escape }}">
 <meta name="twitter:description" content="{{ og_description | escape }}">
-<meta name="twitter:image" content="https://heurastudios.com/og-image.png">
+<meta name="twitter:image" content="https://corantic.com/og-image.png">
 {%- if page.url == '/' %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Heura Studios","alternateName":"heurastudios.com","url":"https://heurastudios.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Corantic","alternateName":"corantic.com","url":"https://corantic.com/"}</script>
 {%- endif %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
