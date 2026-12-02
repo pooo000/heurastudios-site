@@ -2,10 +2,12 @@
 // suggestions and send them to contact@heurastudios.com"): a node of its own under the footer's row, on wires of its
 // own, with the suggestion (it grows as it's typed), an email (optional) and Send. It posts to the forms' Apps Script
 // (kind=suggestion), stood in for here; the script keeps it on the sheet's Suggestions tab and emails it to
-// contact@heurastudios.com (_backend/test checks that half).
+// contact@heurastudios.com (_backend/test checks that half). On the home page since Dec 2, 2026 (the photo look, from the
+// redesign canvas) it's the same form in one row of the footer: what it's for over the suggestion, which it labels,
+// the email beside it, then Send; no node and no wires.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startServer, launch } = require('./helpers');
+const { startServer, launch, readPng } = require('./helpers');
 
 const SCRIPT = 'https://script.google.com/macros/s/AKfycbzZfe89ETbdFbdA9Yvv-BJn_RDsXYpnbazX_mfaa4_vJPWOwQsnIa13JanuQATVI6C8/exec';
 const PAGES = ['/', '/tools/', '/datasets/', '/openai-fine-tuning/', '/asteria/', '/waitlist/', '/privacy/', '/terms/',
@@ -34,8 +36,11 @@ async function standIn(page, reply = { ok: true }, status = 200) {
   return sent;
 }
 
-const box = page => page.locator('footer .ov-node.is-qol');
-const field = (page, label) => box(page).getByLabel(label, { exact: true });
+const box = page => page.locator('footer .is-qol');   // (the pipeline's node, or on the home page the footer's row)
+// the suggestion by its name (its label is the home page's own line there; the every-page test checks both labels)
+const field = (page, label) => label === 'Suggestion' ? box(page).locator('textarea[name="suggestion"]')
+  : box(page).getByLabel(label, { exact: true });
+const HOME_LINE = 'QOL suggestions: small fixes for Heura Studios, straight to the team.';
 const send = page => box(page).getByRole('button', { name: 'Send', exact: true }).click();
 const focused = page => page.evaluate(() => document.activeElement.id);
 
@@ -54,8 +59,14 @@ test('every page has the QOL suggestions box at the bottom of its footer, postin
     const { page, errors, close } = await open(path);
     const at = path;
     assert.equal(await box(page).count(), 1, at);
-    assert.equal(await box(page).getByRole('heading', { level: 2 }).innerText(), 'QOL suggestions', at);
-    assert.equal(await box(page).locator('.ov-qol-lead').innerText(), 'Small quality-of-life fixes for Heura Studios. Each one goes to the team.', at);
+    if (path === '/') {   // the photo look's row: its line labels the suggestion, and there's no heading
+      assert.equal(await box(page).getByRole('heading').count(), 0, at);
+      assert.equal(await box(page).getByLabel(HOME_LINE, { exact: true }).evaluate(t => t.id), 'ov-qol-text', at);
+    } else {
+      assert.equal(await box(page).getByRole('heading', { level: 2 }).innerText(), 'QOL suggestions', at);
+      assert.equal(await box(page).locator('.ov-qol-lead').innerText(), 'Small quality-of-life fixes for Heura Studios. Each one goes to the team.', at);
+      assert.equal(await box(page).getByLabel('Suggestion', { exact: true }).evaluate(t => t.id), 'ov-qol-text', at);
+    }
     const form = page.getByRole('form', { name: 'QOL suggestions' });
     assert.equal(await form.getAttribute('action'), SCRIPT, at);
     assert.equal(await form.getAttribute('method'), 'post', at);
@@ -68,7 +79,7 @@ test('every page has the QOL suggestions box at the bottom of its footer, postin
     assert.equal(await box(page).locator('#ov-qol-fine').innerText(), 'An email is only for a reply.', at);
     assert.equal(await box(page).getByRole('button').innerText(), 'Send', at);
     // in the footer, under its row and above the copyright and the Appearance setting
-    const [qol, row, bottom] = [await box(page).boundingBox(), await page.locator('.ov-node.is-contact').boundingBox(),
+    const [qol, row, bottom] = [await box(page).boundingBox(), await page.locator('.ov-node.is-contact, .ph-foot-row').boundingBox(),
       await page.locator('.ov-foot-bottom').boundingBox()];
     assert.ok(qol.y > row.y + row.height && qol.y + qol.height < bottom.y, at);
     // the shared form logic and the box's own, once each
@@ -276,7 +287,7 @@ test('on a computer it sits under the row, only as wide as its form needs, wired
 
 test('on a phone it’s the last node of the stack, a wire down into it from Contact, its fields one under another', async () => {
   for (const width of [320, 390, 768]) {
-    const { page, close } = await open('/', { viewport: { width, height: 900 } });
+    const { page, close } = await open('/terms/', { viewport: { width, height: 900 } });
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const q = await qolPipe(page);
     const at = `${width}px`;
@@ -300,7 +311,7 @@ test('on a phone it’s the last node of the stack, a wire down into it from Con
 
 for (const scheme of ['light', 'dark']) {
   test(`its words read at 4.5:1 or more and its fields’ edges at 3:1, on the footer’s dark canvas (${scheme})`, async () => {
-    const { page, close } = await open('/', { colorScheme: scheme });
+    const { page, close } = await open('/terms/', { colorScheme: scheme });
     const colors = await page.evaluate(() => {
       const node = document.querySelector('.ov-node.is-qol'), bg = getComputedStyle(node).backgroundColor;
       const css = (sel, prop = 'color') => getComputedStyle(node.querySelector(sel))[prop];
@@ -371,3 +382,73 @@ test('on the home page the inquiry form and the box each send only their own fie
   assert.deepEqual(errors, []);
   await close();
 });
+
+// The home page's row (Dec 2, the photo look): on a computer the suggestion, the email and Send in one row under the
+// line that says what it's for, their feet level; on a phone the suggestion takes the row and the email and Send share
+// the next. On the screen, nothing sideways.
+test('on the home page it’s one row on a computer, the suggestion over the email and Send on a phone', async () => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const { page, close } = await open('/', { viewport: { width, height: 900 } });
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const q = await page.evaluate(() => {
+      const r = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
+      return { line: r('.ph-qol-label'), text: r('#ov-qol-text'), email: r('#ov-qol-email'), send: r('.ph-qol .ov-qol-send'),
+        wrap: r('.ph-foot .ov-wrap'), pad: parseFloat(getComputedStyle(document.querySelector('.ph-foot .ov-wrap')).paddingLeft),
+        sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const at = `${width}px`;
+    assert.ok(q.line.bottom <= q.text.top && Math.abs(q.line.left - q.text.left) < 1, `${at}: the line over the suggestion`);
+    assert.ok(near(q.text.left, q.wrap.left + q.pad), `${at}: on the footer's left edge`);
+    if (width >= 768) {
+      assert.ok(q.text.right < q.email.left && q.email.right < q.send.left, `${at}: in a row`);
+      assert.ok(near(q.text.bottom, q.email.bottom) && near(q.email.bottom, q.send.bottom), `${at}: their feet level`);
+      assert.ok(near(q.send.right, q.wrap.right - q.pad), `${at}: Send at the right edge`);
+    } else {
+      assert.ok(q.text.bottom < q.email.top, `${at}: the email under the suggestion`);
+      assert.ok(near(q.email.bottom, q.send.bottom) && q.email.right < q.send.left, `${at}: Send beside the email`);
+      assert.ok(near(q.text.left, q.email.left), `${at}: on one left edge`);
+    }
+    assert.ok(q.sideways <= 0, `${at}: nothing scrolls sideways`);
+    await close();
+  }
+});
+
+// On the home page the footer is the photograph under a near-black veil, so its words are measured against the
+// photograph there, at its lightest (its odd lightest 1% left out), and a field's edge and fill as they show on it.
+const rgba = (css) => { const v = css.match(/[\d.]+/g).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+const over = (fg, bg) => { const [r, g, b, a] = rgba(fg), [R, G, B] = rgba(bg); return `rgb(${r * a + R * (1 - a)}, ${g * a + G * (1 - a)}, ${b * a + B * (1 - a)})`; };
+for (const scheme of ['light', 'dark']) {
+  test(`on the home page its words read at 4.5:1 or more and its fields’ edges at 3:1, on the footer’s photograph (${scheme})`, async () => {
+    for (const width of [1440, 390]) {
+      const { page, close } = await open('/', { colorScheme: scheme, viewport: { width, height: 900 } });
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.evaluate(async () => {
+        const m = getComputedStyle(document.querySelector('.ph-foot')).backgroundImage.match(/url\("?([^")]*)"?\)/);
+        const img = new Image(); img.src = m[1]; await img.decode();
+      });
+      const colors = await page.evaluate(() => {
+        const q = document.querySelector('.ph-qol');
+        const css = (sel, prop = 'color') => getComputedStyle(q.querySelector(sel))[prop];
+        return { words: ['.ph-qol-label label', '#ov-qol-fine', 'label[for="ov-qol-email"]', '.ph-qol-error', '.ph-qol-done-title', '.ov-qol-again']
+          .map(s => [s, css(s)]), fill: css('textarea', 'backgroundColor'), edge: css('textarea', 'borderTopColor'), typed: css('textarea'),
+          send: [css('.ov-qol-send'), css('.ov-qol-send', 'backgroundColor')], bottom: getComputedStyle(document.querySelector('.ov-foot-bottom')).color };
+      });
+      const b = await page.locator('.ph-qol').boundingBox();
+      await page.addStyleTag({ content: '.ph-foot * { visibility: hidden !important; }' });
+      await page.waitForTimeout(100);
+      const shot = readPng(await page.screenshot({ clip: { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) } }));
+      const px = [];
+      for (let y = 0; y < shot.height; y += 2) for (let x = 0; x < shot.width; x += 2) px.push(shot.rgb(x, y));
+      px.sort((a, c) => luminance(`rgb(${a.join(',')})`) - luminance(`rgb(${c.join(',')})`));
+      const bg = `rgb(${px[Math.floor(px.length * 0.99)].join(', ')})`;
+      const at = `${width} ${scheme}`;
+      assert.ok(luminance(bg) < 0.05, `${at}: the footer is near black there (${bg})`);
+      for (const [sel, fg] of [...colors.words, ['the copyright line', colors.bottom]]) assert.ok(ratio(fg, bg) >= 4.5, `${at}: ${sel}: ${fg} on ${bg}`);
+      const field = over(colors.fill, bg), edge = over(colors.edge, field);
+      assert.ok(ratio(colors.typed, field) >= 4.5, `${at}: what's typed: ${colors.typed} on ${field}`);
+      assert.ok(ratio(edge, bg) >= 3 && ratio(edge, field) >= 3, `${at}: a field's edge: ${edge} on ${bg} and ${field}`);
+      assert.ok(ratio(...colors.send) >= 4.5, `${at}: Send: ${colors.send}`);
+      await close();
+    }
+  });
+}

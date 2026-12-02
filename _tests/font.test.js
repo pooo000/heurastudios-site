@@ -1,14 +1,16 @@
 // Every word in Roboto Mono (Ryan, Nov 14, 2026: "change the font for EVERYTHING into roboto mono"; before it, from
 // Oct 19, Cantarell, and before that Archivo for the text and Newsreader for the headlines and leads): Roboto Mono from
 // Google Fonts at 400 and 700, upright and italic (the posts use italics). --sans and --serif both name it, so every
-// rule gets it whichever one it picks. Code in a post is monospace too.
+// rule gets it whichever one it picks. Code in a post is monospace too. Since Dec 2, 2026 the home page (the photo look,
+// from the redesign canvas) sets every word in Light, 300, and says an error or a "sent" at 400; the stylesheet asks for
+// 300 too, and a browser only fetches a weight a page uses.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { startServer, launch, buildSite, ROOT } = require('./helpers');
 
-const FAMILY = 'Roboto Mono:ital,wght@0,400;0,700;1,400;1,700';
+const FAMILY = 'Roboto Mono:ital,wght@0,300;0,400;0,700;1,400;1,700';
 // the blog's reading column is DM Sans (Ryan, Dec 1, 2026: "something more readable ... round and nice but also formal
 // enough"); the header and footer around it, and code in a post, stay as they were
 const READ = 'DM Sans:ital,wght@0,400;0,700;1,400;1,700';
@@ -30,7 +32,7 @@ let server, browser;
 test.before(async () => { server = await startServer(); browser = await launch(); });
 test.after(async () => { await browser.close(); await server.close(); });
 
-test('every page and layout asks Google Fonts for Roboto Mono and DM Sans (the blog column), 400 and 700, upright and italic, and for nothing else', () => {
+test('every page and layout asks Google Fonts for Roboto Mono (300, 400 and 700) and DM Sans (the blog column), upright and italic, and for nothing else', () => {
   // every page as Jekyll builds it (the <head> is _includes/head.html)
   const site = buildSite();
   const built = (rel = '') => fs.readdirSync(path.join(site, rel)).flatMap(name => {
@@ -74,18 +76,21 @@ test('--sans and --serif in site.css are both Roboto Mono, with the same fallbac
   assert.match(token('read'), /^"DM Sans", .*, sans-serif$/, '--read, the blog column\'s font');
 });
 
-test('every weight the styles ask for is one the page loads, 400 or 700, so what the CSS says is what shows', () => {
+test('every weight the styles ask for is one the page loads, 300, 400 or 700, so what the CSS says is what shows', () => {
   const sheets = files().filter(f => f.endsWith('.css'));
   assert.ok(sheets.length >= 4, sheets.join(', '));
   for (const f of sheets) {
     for (const [, value] of read(f).matchAll(/font-weight:\s*([^;}\s]+)/g)) {
-      assert.ok(['400', '700', 'inherit'].includes(value), `${f}: font-weight: ${value}`);
+      assert.ok(['300', '400', '700', 'inherit'].includes(value), `${f}: font-weight: ${value}`);
     }
   }
+  // Light is the photo look's (photo.css) and nothing else's
+  for (const f of sheets.filter(f => f !== 'photo.css')) assert.doesNotMatch(read(f), /font-weight:\s*300/, f);
 });
 
-// every element with words of its own, and every field: its font and its weight as the page computes them
-async function checkWords(url, p) {
+// every element with words of its own, and every field: its font and its weight as the page computes them (the weights
+// a page may use: 400 and 700, or on the home page, 300 and 400)
+async function checkWords(url, p, weights = ['400', '700']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
   try {
     const page = await ctx.newPage();
@@ -102,7 +107,7 @@ async function checkWords(url, p) {
     for (const w of words) {
       if (w.code) { assert.match(w.family, /monospace$/, `${p}: ${w.what}`); continue; }
       assert.match(w.family, w.blog ? /^DM Sans, / : /^Roboto Mono, /, `${p}: ${w.what}`);
-      assert.ok(['400', '700'].includes(w.weight), `${p}: ${w.what} at ${w.weight}`);
+      assert.ok(weights.includes(w.weight), `${p}: ${w.what} at ${w.weight}`);
     }
     return words;
   } finally {
@@ -110,8 +115,11 @@ async function checkWords(url, p) {
   }
 }
 
-test('every word on every page is set in Roboto Mono, at 400 or 700', async () => {
-  for (const p of ['/', '/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/']) await checkWords(server.url, p);
+test('every word on every page is set in Roboto Mono, at 400 or 700; on the home page, Light', async () => {
+  for (const p of ['/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/']) await checkWords(server.url, p);
+  const home = await checkWords(server.url, '/', ['300', '400']);
+  const heavier = home.filter(w => w.weight !== '300').map(w => w.what);
+  assert.deepEqual(heavier, ['h3 “Inquiry sent”', 'p “Suggestion sent”'], 'Light but for what says a form went');
 });
 
 test('and on the blog as Jekyll builds it, a post’s italics included', async () => {

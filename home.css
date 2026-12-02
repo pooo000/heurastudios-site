@@ -1,56 +1,32 @@
-/* The home page (/): hero, screen recording, specifications and the inquiry form (Tools: tools.css). */
+/* The home page (/): the screen recording, specifications and the inquiry form (the hero: photo.css; Tools: tools.css). */
 
-/* the hero (Ryan, Nov 14: "the one thats on the side", then "make the spacing a bit tighter"): the headline and,
-   under it, the lead, on the left */
-.hm-hero { padding-top: clamp(32px, 4vw, 64px); }
-.hm-title { max-width: 16em; }   /* (two lines on a computer: "Training agents without / Machine Learning specialists") */
-.hm-hero-side { margin-top: clamp(14px, 1.2vw, 18px); }
-.hm-hero-side .ov-lead { max-width: 40em; }
-/* Book a demo and Start training (Nov 26, after Arga Labs' hero): under the lead; on a computer, at the right, level
-   with the lead's last line */
-.hm-hero-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 2vw, 28px); }
-@media (min-width: 900px) {
-  .hm-hero-side { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  .hm-hero-acts { flex: none; margin-top: 0; }
-}
-/* a phone: the two share the row, each as wide as it needs and then growing to fill it */
-@media (max-width: 599px) {
-  .hm-hero-acts { flex-wrap: nowrap; gap: 10px; }
-  .hm-hero-acts > .ov-btn { flex: 1 1 auto; padding: 0 12px; }
-}
-/* on a computer the hero and the recording share the first island (Ryan, Nov 16: fewer boxes up top), its own
-   padding the hero's top (site.css, the islands) */
-@media (min-width: 1024px) { .hm-top > .hm-hero { padding-top: 0; } }
+/* The hero itself (the photograph, the header over it, the words and the buttons) is the photo look's: photo.css. */
 
-/* the recording: a run in Heura Studios, in a thin frame */
-.hm-run { margin-top: clamp(32px, 3.6vw, 56px); }
+/* the recording: a run in Heura Studios, floating over the photograph's lake (the redesign canvas, Dec 2, 2026), in the
+   Studio's dark appearance (Rosé Pine) on light and dark pages alike, in a frame of its base color, #191724 */
+.hm-film { margin: clamp(48px, 7vw, 88px) auto 0; max-width: 1180px; text-align: left; }
 .hm-frame {
-  position: relative; overflow: hidden; aspect-ratio: 1440 / 900;
-  border-radius: clamp(8px, 1.1vw, 14px); box-shadow: 0 0 0 1px var(--ring);
-  /* the recording's first frame, for the appearance in use, until the video has one of its own */
-  background: var(--panel) url("/img/notebook-run.webp") center / cover no-repeat;
+  position: relative; overflow: hidden; aspect-ratio: 1440 / 900; border-radius: 14px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 40px 90px -30px rgb(0 0 0 / .55);
+  /* the recording's first frame, until the video has one of its own */
+  background: #191724 url("/img/notebook-run-dark.webp") center / cover no-repeat;
 }
-:root[data-theme="dark"] .hm-frame { background-image: url("/img/notebook-run-dark.webp"); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .hm-frame { background-image: url("/img/notebook-run-dark.webp"); } }
 .hm-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* on a phone, the Studio recorded at a phone's size (390 x 600), and its own first frame */
 @media (max-width: 599px) {
-  .hm-frame { aspect-ratio: 390 / 600; background-image: url("/img/notebook-run-phone.webp"); }
-  :root[data-theme="dark"] .hm-frame { background-image: url("/img/notebook-run-phone-dark.webp"); }
-}
-@media (max-width: 599px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .hm-frame { background-image: url("/img/notebook-run-phone-dark.webp"); }
+  .hm-frame { aspect-ratio: 390 / 600; border-radius: 12px; background-image: url("/img/notebook-run-phone-dark.webp"); }
 }
 /* under it, the caption, and Pause beside it (below it on a phone): a sibling, so it's no part of the caption */
 .hm-film { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
 .hm-frame { grid-column: 1 / -1; }
-.hm-caption { grid-row: 2; grid-column: 1; max-width: 46em; margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.hm-caption { grid-row: 2; grid-column: 1; max-width: 76ch; margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .hm-toggle {
-  grid-row: 2; grid-column: 2; align-self: start; margin-top: 6px;
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
-  border: 0; border-radius: 999px; background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge);
-  font: inherit; font-size: 15px; line-height: 1; cursor: pointer;
+  position: relative; grid-row: 2; grid-column: 2; align-self: start; margin-top: 16px;
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink);
+  font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
 }
+.hm-toggle::before { content: ""; position: absolute; inset: -4px 0; }   /* 44px to tap */
 .hm-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hm-toggle[hidden] { display: none; }
 @media (max-width: 599px) {

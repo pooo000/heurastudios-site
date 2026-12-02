@@ -62,7 +62,7 @@ test('the mark is the ink: black on the light page, light on the dark one, besid
   for (const theme of ['light', 'dark']) {
     const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1280, height: 860 } });
     const page = await ctx.newPage();
-    await page.goto(server.url + '/');
+    await page.goto(server.url + '/tools/');
     const got = await page.locator('.ov-top .ov-logo').evaluate(a => {
       const svg = a.querySelector('svg');
       const r = svg.getBoundingClientRect();
@@ -82,10 +82,42 @@ test('the mark is the ink: black on the light page, light on the dark one, besid
   }
 });
 
+// The home page's header and footer (the photo look, Dec 2): the same mark, larger, as the redesign canvas has its
+// logo: 26px beside the name in Light 19px over the photograph, 32px beside it at 23px in the footer; the mark in the
+// name's ink (black on the light page, light on the dark one; always light in the footer), level with it.
+test('on the home page the mark is larger, in the ink, beside the name in Light and level with it', async () => {
+  for (const theme of ['light', 'dark']) {
+    const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1280, height: 860 } });
+    const page = await ctx.newPage();
+    await page.goto(server.url + '/');
+    for (const [where, w, size, ink] of [['.ph-top', 26, 19, theme === 'light' ? 'rgb(0, 0, 0)' : 'rgb(245, 245, 245)'],
+      ['.ph-foot', 32, 23, 'rgb(245, 245, 245)']]) {
+      const got = await page.locator(`${where} .ov-logo`).evaluate(a => {
+        const svg = a.querySelector('svg');
+        const r = svg.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(a.lastChild);
+        const t = range.getBoundingClientRect();
+        const s = getComputedStyle(a);
+        return { color: getComputedStyle(svg).color, text: s.color, w: r.width, h: r.height, size: parseFloat(s.fontSize),
+          weight: s.fontWeight, mid: r.top + r.height / 2, textMid: t.top + t.height / 2 };
+      });
+      const at = `${theme} ${where}`;
+      assert.equal(got.color, got.text, `${at}: the mark is the logo's ink`);
+      assert.equal(got.color, ink, at);
+      assert.equal(got.w, w, at);
+      assert.ok(Math.abs(got.h - w * 91.9 / 100.5) < 0.05, `${at}: the drawing's shape (${got.h})`);
+      assert.deepEqual([got.size, got.weight], [size, '300'], at);
+      assert.ok(Math.abs(got.mid - got.textMid) < 2, `${at}: level with the name (${got.mid} vs ${got.textMid})`);
+    }
+    await ctx.close();
+  }
+});
+
 test('black and white only: no orange in any served page, style or script', () => {
   const files = ['index.html', 'waitlist/index.html', 'privacy/index.html', 'terms/index.html', '_layouts/default.html',
     '_layouts/blog.html', '_layouts/post.html', '_includes/head.html', '_includes/header.html',
-    '_includes/footer.html', '_includes/logo.html', 'home.css', 'form.js', 'blog/index.html', 'site.css', 'blog.css', 'legal.css', 'waitlist/waitlist.css', 'site.js',
+    '_includes/footer.html', '_includes/logo.html', '_includes/photo-header.html', '_includes/photo-footer.html', 'photo.css', 'home.css', 'form.js', 'blog/index.html', 'site.css', 'blog.css', 'legal.css', 'waitlist/waitlist.css', 'site.js',
     'home.js', 'waitlist/waitlist.js', 'qol.js', 'favicon.svg'];
   for (const file of files) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8');

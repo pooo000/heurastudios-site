@@ -1,5 +1,6 @@
 ---
 layout: default
+look: photo
 title: "Post-training for AI-native companies"
 description: "Post-training for AI-native companies. Fine-tune the base on your team’s examples. Test every version on your eval set. Ship only the ones that don’t get worse."
 og_title: "Heura Studios"
@@ -8,49 +9,45 @@ css: [/home.css]
 js: [/recording.js, /home.js]
 ---
 <main id="main">
-  <div class="hm-top">
-    <section class="hm-hero" aria-labelledby="hm-title">
-      <div class="ov-wrap hm-hero-row">
-        <h1 id="hm-title" class="ov-display hm-title">Training agents without Machine Learning specialists</h1>
-        <div class="hm-hero-side">
-          <p class="ov-lead">Fine-tune the base on your team’s examples.<br> Test every version on your eval set.<br> Ship only the ones that don’t get worse.</p>
-          {%- comment -%}
-            The two ways in (Ryan, Nov 26, 2026, from Arga Labs' hero: "have book a demo and like start training for the
-            sign up thing but have them in the top text thing"): Book a demo, the booking page; Start training, the app's
-            sign-up. On a computer they sit at the right, level with the lead's last line; narrower, under it.
-          {%- endcomment %}
-          <div class="hm-hero-acts">
-            <a class="ov-btn ov-btn-primary" href="{{ site.demo_url }}">Book a demo</a>
-            <a class="ov-btn ov-btn-quiet" href="{{ site.app_url }}/signup">Start training</a>
-          </div>
+  {%- comment -%}
+    The hero (Ryan, Dec 2, 2026: "rebuild the new heurastudios landing site based on the new corantic site look", then
+    "keep the training agents without"): the redesign canvas's, as Heura Studios. Over the mountains photograph
+    (photo.css; the header sits on it too): a New pill for the latest post, the name, the line the hero has had since
+    Nov 16, Book a demo (the booking page) and Start training (the app's sign-up), and the recording, floating over the
+    lake. Every word in Roboto Mono Light.
+  {%- endcomment %}
+  <div class="ph-hero">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-hero-in">
+      <a class="ph-pill" href="/blog/arche-in-hardware-fpv-drones/"><span class="ph-pill-tag">New</span>Arche flies an FPV drone at 120 km/h<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <h1 id="hm-title" class="ph-title">Meet Heura Studios</h1>
+      <p class="ph-sub">Training agents without<br> Machine Learning specialists</p>
+      <div class="ph-acts">
+        <a class="ov-btn ov-btn-primary ph-btn" href="{{ site.demo_url }}">Book a demo</a>
+        <a class="ov-btn ph-btn ph-btn-glass" href="{{ site.app_url }}/signup">Start training<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      {%- comment -%}
+        The screen recording of a model written in script.md, then Train v1 (made with _tools/record-notebook.py), in
+        the Studio's dark appearance (Rosé Pine) whatever the page's, as the redesign has it: it floats over the
+        photograph. home.js plays it (recording.js: on screen, Pause and Play, Reduce Motion). Without JS the browser's
+        own controls show. Phone-sized files first; .mp4 before .webm for iPhones.
+      {%- endcomment %}
+      <figure class="hm-film">
+        <div class="hm-frame">
+          <video class="hm-video" width="1440" height="900" muted loop playsinline controls preload="none"
+            data-light="/img/notebook-run-dark" data-dark="/img/notebook-run-dark"
+            data-phone-light="/img/notebook-run-phone-dark" data-phone-dark="/img/notebook-run-phone-dark"
+            aria-describedby="hm-run-caption">
+            <source src="/img/notebook-run-phone-dark.mp4" type="video/mp4" media="(max-width: 599px)">
+            <source src="/img/notebook-run-phone-dark.webm" type="video/webm" media="(max-width: 599px)">
+            <source src="/img/notebook-run-dark.mp4" type="video/mp4">
+            <source src="/img/notebook-run-dark.webm" type="video/webm">
+          </video>
         </div>
-      </div>
-    </section>
-
-    {%- comment -%}
-      Screen recording of a model written in script.md, then Train v1 (made with _tools/record-notebook.py). home.js handles play/pause, light/dark and
-      reduced motion. Without JS the browser's own controls show. Phone-sized files first; .mp4 before .webm for iPhones.
-    {%- endcomment %}
-    <section class="hm-run" aria-labelledby="hm-run-title">
-      <div class="ov-wrap">
-        <h2 id="hm-run-title" class="ov-sr">A run in Heura Studios</h2>
-        <figure class="hm-film">
-          <div class="hm-frame">
-            <video class="hm-video" width="1440" height="900" muted loop playsinline controls preload="none"
-              data-light="/img/notebook-run" data-dark="/img/notebook-run-dark"
-              data-phone-light="/img/notebook-run-phone" data-phone-dark="/img/notebook-run-phone-dark"
-              aria-describedby="hm-run-caption">
-              <source src="/img/notebook-run-phone.mp4" type="video/mp4" media="(max-width: 599px)">
-              <source src="/img/notebook-run-phone.webm" type="video/webm" media="(max-width: 599px)">
-              <source src="/img/notebook-run.mp4" type="video/mp4">
-              <source src="/img/notebook-run.webm" type="video/webm">
-            </video>
-          </div>
-          <button class="hm-toggle" type="button" aria-label="Pause the recording" hidden>Pause</button>
-          <figcaption id="hm-run-caption" class="hm-caption">A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.</figcaption>
-        </figure>
-      </div>
-    </section>
+        <button class="hm-toggle" type="button" aria-label="Pause the recording" hidden>Pause</button>
+        <figcaption id="hm-run-caption" class="hm-caption">A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.</figcaption>
+      </figure>
+    </div>
   </div>
 
   <section class="ov-section" id="specs" aria-labelledby="hm-specs-title">

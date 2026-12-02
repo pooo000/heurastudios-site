@@ -1,0 +1,73 @@
+{%- comment -%}
+  The photo look's footer (the home page, Dec 2, 2026, from the redesign canvas): a regular full-width footer, near
+  black over the mountains photograph. The logo with the line under it; Product, Legal and Contact; QOL suggestions in
+  one row (its form is the same one as footer.html's, qol.js and form.js run it, so the ids stay); then the copyright and
+  the Appearance setting (site.js). Always dark. Styles: photo.css, "footer".
+{%- endcomment -%}
+<footer class="ph-foot">
+  <div class="ov-wrap">
+    <div class="ph-foot-row">
+      <div class="ph-foot-brand">
+        {% include logo.html %}
+        <p class="ph-foot-line">Training agents without Machine Learning specialists.</p>
+      </div>
+      <div class="ph-foot-links">
+        <nav class="ph-foot-col" aria-label="Product">
+          <a href="/tools/">Tools</a>
+          <a href="/datasets/">Datasets</a>
+          <a href="{{ site.app_url }}/signup">Start training</a>
+          <a href="/blog/">Blog</a>
+        </nav>
+        <nav class="ph-foot-col" aria-label="Legal">
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+        </nav>
+        <div class="ph-foot-col">
+          <a href="mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com">Email the founders</a>
+        </div>
+      </div>
+    </div>
+    {%- comment -%}
+      QOL suggestions (Ryan, Nov 27, 2026), in the redesign's one row: what it's for over the suggestion, the email
+      beside it, then Send. It posts to the forms' Apps Script (kind=suggestion, _backend/): a row on the sheet's
+      Suggestions tab and an email to contact@heurastudios.com. Without JavaScript the browser posts it.
+    {%- endcomment %}
+    <div class="ph-qol is-qol">
+      <form id="ov-qol-form" class="ph-qol-form" action="{{ site.form_endpoint }}" method="post" novalidate aria-label="QOL suggestions">
+        <div class="ph-qol-field is-text">
+          <p class="ph-qol-label"><label for="ov-qol-text">QOL suggestions: small fixes for Heura Studios, straight to the team.</label> <span id="ov-qol-fine">An email is only for a reply.</span></p>
+          <textarea id="ov-qol-text" name="suggestion" rows="1" maxlength="2000" required></textarea>
+        </div>
+        <div class="ph-qol-field is-mail">
+          <label class="ph-qol-label" for="ov-qol-email">Email (optional)</label>
+          <input class="is-email" id="ov-qol-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="ov-qol-fine">
+        </div>
+        <button class="ov-btn ov-btn-primary ov-qol-send" type="submit">Send</button>
+        {%- comment -%} Honeypot: hidden from people; bots that fill it get "ok" and nothing is saved. {%- endcomment %}
+        <div class="ov-qol-trap" aria-hidden="true">
+          <label for="ov-qol-website">Website</label>
+          <input id="ov-qol-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="kind" value="suggestion">
+        <input type="hidden" name="from" value="{{ page.url }}">
+        <p class="ph-qol-error" id="ov-qol-error" role="alert"></p>
+      </form>
+      <div class="ph-qol-done" id="ov-qol-done" tabindex="-1" hidden>
+        <p class="ph-qol-done-title">Suggestion sent</p>
+        <p id="ov-qol-done-text"></p>
+        <button class="ov-qol-again" id="ov-qol-again" type="button">Send another</button>
+      </div>
+    </div>
+    <div class="ov-foot-bottom ph-foot-bottom">
+      <p>© 2026 Heura Studios</p>
+      <div class="ov-appearance">
+        <span id="ov-appearance-label">Appearance</span>
+        <div class="ov-seg" role="radiogroup" aria-labelledby="ov-appearance-label">
+          <label><input type="radio" name="ov-appearance" value="system" checked><span>System</span></label>
+          <label><input type="radio" name="ov-appearance" value="light"><span>Light</span></label>
+          <label><input type="radio" name="ov-appearance" value="dark"><span>Dark</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

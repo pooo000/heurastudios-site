@@ -41,7 +41,7 @@ for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/privacy/', '/terms
     for (const width of [320, 360, 375, 390, 414, 420, 439, 440, 479, 480, 549, 550, 600, 619, 620, 759, 760, 834, 869, 870, 880, 960, 1024, 1280]) {
       const { page, close } = await open(path, { viewport: { width, height: 700 } });
       const row = await page.evaluate(() => {
-        const r = document.querySelector('.ov-top-row');
+        const r = document.querySelector('.ov-top-row, .ph-top-row');   // (the home page's header: the photo look's, Dec 2)
         const cs = getComputedStyle(r);
         const inner = [r.getBoundingClientRect().left + parseFloat(cs.paddingLeft), r.getBoundingClientRect().right - parseFloat(cs.paddingRight)];
         const shown = [...r.children].filter(e => getComputedStyle(e).display !== 'none').map(e => {
@@ -63,7 +63,7 @@ for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/privacy/', '/terms
       assert.equal(await header.getByText('Request access').count(), 0, `${where}: no Request access`);
       assert.equal(await header.getByText('Sign up').count(), 0, `${where}: no Sign up`);
       const last = row.shown[row.shown.length - 1];
-      assert.ok(last.what.includes('ov-top-acts') && Math.abs(last.right - row.inner[1]) <= 1, `${where}: they sit at the right`);
+      assert.ok(/\b(ov|ph)-top-acts\b/.test(last.what) && Math.abs(last.right - row.inner[1]) <= 1, `${where}: they sit at the right`);
       const [l, u] = [await login.boundingBox(), await demo.boundingBox()];
       assert.ok(l.x + l.width <= u.x + 0.5, `${where}: Log in comes before Book a demo`);
       assert.ok(Math.abs(u.x + u.width - row.inner[1]) <= 1, `${where}: Book a demo is the last thing in the header`);
@@ -81,9 +81,9 @@ for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/privacy/', '/terms
 
 // Ryan, Nov 14: a redesign of the top; he chose "the one thats on the side" (option B): the header is a capsule floating
 // 12px under the top of the screen, outlined in the page's line color and fully round, the section you're on in the
-// ink and the others quieter.
+// ink and the others quieter. (Not the home page since Dec 2: its header is the photo look's, photo.test.js.)
 test('the header is a capsule: outlined, fully round, floating under the top; the section you are on in the ink', async () => {
-  for (const [width, path] of [[390, '/'], [1024, '/tools/'], [1280, '/datasets/'], [1600, '/blog/']]) {
+  for (const [width, path] of [[390, '/waitlist/'], [1024, '/tools/'], [1280, '/datasets/'], [1600, '/blog/']]) {
     const { page, close } = await open(path, { viewport: { width, height: 800 } });
     const look = await page.evaluate(() => {
       const top = document.querySelector('.ov-top'), row = document.querySelector('.ov-top-row');

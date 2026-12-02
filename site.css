@@ -101,7 +101,8 @@ button, input { font: inherit; color: inherit; }
    it was one of seven per visit, the ocean and five skies the others, since Nov 14). It covers the screen and stays
    still while the page scrolls over it: fixed, under everything. In dark it's dimmed.
    Phones and tablets (under 1024px) keep the page as it was, its own color from edge to edge, and never download a
-   picture. (--canvas shows while it loads.) */
+   picture. (--canvas shows while it loads.) The home page is the exception since Dec 2, 2026: its photograph is its
+   hero's and its islands sit on the grey (photo.css, the photo look). */
 :root {
   --isle-w: 1280px;                         /* an island at its widest: as wide as the column's sheet was */
   --isle-side: clamp(12px, 2.2vw, 32px);    /* the picture beside an island, at least */

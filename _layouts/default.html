@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if page.look == 'photo' %} class="ov-photo"{% endif %}>
 <head>
 {% include head.html %}
 </head>
 <body>
-{% include header.html %}
+{%- comment -%}
+  look: photo (the home page, Dec 2, 2026): the redesign's own header, over the page's photograph, and its own footer,
+  black over the same photograph (photo.css). Every other page: the capsule header and the pipeline footer.
+{%- endcomment %}
+{% if page.look == 'photo' %}{% include photo-header.html %}{% else %}{% include header.html %}{% endif %}
 
 {{ content }}
 
-{% include footer.html %}
+{% if page.look == 'photo' %}{% include photo-footer.html %}{% else %}{% include footer.html %}{% endif %}
 </body>
 </html>

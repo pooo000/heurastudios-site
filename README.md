@@ -23,8 +23,9 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_layouts/default.html` | The page shell every page uses: `<head>`, header, page content, footer |
 | `_includes/head.html` | Everything in `<head>`: meta and link-preview tags, the theme script, fonts, CSS and JS |
 | `_includes/header.html`, `footer.html`, `logo.html` | The shared header (the sections, then Log in, the app's, and Book a demo, the booking page), footer (with the QOL suggestions box at its bottom) and logo |
+| `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (Dec 2, 2026, the home page's): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and hero, its sections as islands on the grey, and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post |
-| `index.html` + `home.css` + `home.js` | Home page: hero (with Book a demo and Start training), screen recording, specs, the inquiry form |
+| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, Meet Heura Studios, Book a demo and Start training), the screen recording, specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: every Studio tool, what it takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -124,9 +125,36 @@ Manage deployments > Edit > Version: New version. The `/exec` URL stays the same
 If the front matter is broken (a missing `---`, or a title containing a colon but no quotes), GitHub emails the
 error and the site keeps its last good version. Fix the file and commit again.
 
+## The photo look (the home page)
+
+Since Dec 2, 2026 the home page has the look of the "Corantic redesign" canvas (claude.ai, Main.dc.html), as Heura
+Studios (Ryan: "rebuild the new heurastudios landing site based on the new corantic site look", then "keep the
+training agents without"). `look: photo` in a page's front matter turns it on: `_layouts/default.html` marks the root
+(`html.ov-photo`) and puts `_includes/photo-header.html` and `photo-footer.html` in place of the shared header and
+footer, and `_includes/head.html` adds `photo.css` and preloads a phone-sized copy of the photograph.
+
+- **The hero:** the mountains photograph (`img/backdrops/mountains.webp`; under 1024px `mountains-1280.webp`, 1280 x
+  720) from the top of the page to 260px above the hero's foot, fading out, under a veil (light, thicker on phones; dark
+  in dark). The header sits on it (not sticky), then the New pill (the latest post: update its words and link in
+  `index.html` for a new one), Meet Heura Studios, the line under it, Book a demo and Start training, and the recording,
+  floating over the lake.
+- **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
+- **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
+  phone or a tablet they're as on every page.
+- **The footer:** full width, near black over the same photograph, always dark: the logo and its line, Product, Legal
+  and Contact, QOL suggestions in one row (the same form and ids as the shared footer's, so `qol.js` runs it), the
+  copyright and the Appearance setting.
+- **Past the ends** (the browser's bounce): the root's color is the photograph's veiled sky at the top and the footer's
+  near black in the page's lower half.
+- **Type:** Roboto Mono Light (300) for every word; an error and a "sent" at 400.
+
+`_tests/photo.test.js` checks the look; `home.test.js` the hero's words, buttons, legibility on the photograph and the
+recording.
+
 ## Media and icons
 
-- **Screen recording** (`img/notebook-run*`): a sample model written in its notebook's script.md, then Train v1 and
+- **Screen recording** (`img/notebook-run*`; the home page plays the dark files, `-dark` and `-phone-dark`, on any page
+  since Dec 2, 2026): a sample model written in its notebook's script.md, then Train v1 and
   its first run, in the real Studio, signed in as William Wu, in desktop and phone sizes, light and dark, as `.mp4`
   (H.264, for iPhones) and `.webm`, each with a `.webp` poster. 60 frames a second, at the screen's density: 2880 x
   1800 on a computer (the page at 1280 x 800), 1170 x 1800 on a phone (390 x 600). Frames that big come slower than
@@ -143,7 +171,7 @@ error and the site keeps its last good version. Fix the file and commit again.
   re-records some. It runs the Studio with stand-in engines (no GPU, no real OpenAI), with sample data for a
   made-up store, Fernbrook. Each tool's steps are a function in the script, named for its `clip:`. Last recorded
   Oct 29, 2026, from the app at f6764a9.
-- **Side margins and the sheet:** on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
+- **Side margins and the sheet** (every page but the home page): on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
   margins and stays still while the page scrolls (`body::before` in `site.css`, fixed), and the column is a sheet
   on it, the page's color with an edge (`main::before`). The header covers only the column, as the sheet's top
   (`.ov-top::before`), so beside it the canvas runs up to the top of the screen.

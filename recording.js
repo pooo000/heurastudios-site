@@ -14,7 +14,6 @@
     var phone = hasPhone && window.matchMedia ? matchMedia('(max-width: 599px)') : null;   // same breakpoint as <source media>
     var onScreen = false;
     var userChoice = null;      // true/false once the visitor presses Play or Pause
-    var loadedTheme = 'light';  // the HTML names the light files
 
     function shouldPlay() {
       return userChoice !== null ? userChoice : !(reduceMotion && reduceMotion.matches);
@@ -33,21 +32,24 @@
     }
 
     // Point the poster and the <source>s at the current theme's files. Returns true if the sources changed
-    // (the browser only re-picks a source on load()).
+    // (the browser only re-picks a source on load()). A recording with the same files for both (the home page's,
+    // dark on any page since Dec 2, 2026) never changes.
     function matchTheme() {
       var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       var base = video.getAttribute('data-' + theme);
       var phoneBase = hasPhone ? video.getAttribute('data-phone-' + theme) : base;
       if (!base || !phoneBase) return false;
       video.poster = (phone && phone.matches ? phoneBase : base) + '.webp';
-      if (theme === loadedTheme) return false;
-      loadedTheme = theme;
       var sources = video.querySelectorAll('source');
+      var changed = false;
       for (var i = 0; i < sources.length; i++) {
-        var b = sources[i].hasAttribute('media') ? phoneBase : base;
-        sources[i].src = b + (sources[i].type === 'video/webm' ? '.webm' : '.mp4');
+        var want = (sources[i].hasAttribute('media') ? phoneBase : base) + (sources[i].type === 'video/webm' ? '.webm' : '.mp4');
+        if (sources[i].getAttribute('src') !== want) {
+          sources[i].setAttribute('src', want);
+          changed = true;
+        }
       }
-      return true;
+      return changed;
     }
 
     function reload() {

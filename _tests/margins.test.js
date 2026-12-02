@@ -23,7 +23,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch, readPng } = require('./helpers');
 
-const PAGES = ['/', '/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/'];
+// (the home page has the photo look since Dec 2, 2026: its photograph is the hero's, its islands sit on the grey and its
+// footer is its own; photo.test.js)
+const PAGES = ['/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/'];
 const LEGAL = ['/privacy/', '/terms/'];
 const COLUMN = 1184;   // what .ov-wrap leaves for the words and panels on a wide screen: 1280px less 48px each side
 const ISLAND = 1280;   // an island at its widest (a reading page's: 880)
@@ -126,7 +128,7 @@ test('on a computer the words sit on islands: the page’s color, rounded, the p
   const width = 1600, r = 32;   // (an island's corners at this width)
   for (const scheme of ['light', 'dark']) {
     const color = [PAGE[scheme], PAGE[scheme], PAGE[scheme]].join();
-    for (const [path, wide] of [['/', ISLAND], ['/tools/', ISLAND], ['/datasets/', ISLAND], ['/privacy/', 880]]) {
+    for (const [path, wide] of [['/tools/', ISLAND], ['/datasets/', ISLAND], ['/privacy/', 880]]) {
       const { page, close } = await bare(path, width, scheme, 1000, 'main > * *');
       const isle = await island(page);
       const at = `${path} (${scheme})`;
@@ -141,7 +143,7 @@ test('on a computer the words sit on islands: the page’s color, rounded, the p
       const corner = await band(page, { x: left, y: Math.round(isle.y), width: r, height: r });
       assert.notEqual(corner.rgb(1, 1).join(), color, `${at}: a rounded corner`);
       assert.equal(corner.rgb(r - 1, r - 1).join(), color, `${at}: the island inside it`);
-      if (path === '/') {   // the picture between the first island and the next (scrolled to the middle of the screen)
+      if (path === '/datasets/') {   // the picture between the first island and the next (scrolled to the middle of the screen)
         await page.evaluate((y) => scrollTo(0, y), Math.round(isle.y + isle.h) - 500);
         await page.waitForTimeout(100);
         const first = await island(page), next = await island(page, 1);
@@ -159,7 +161,7 @@ test('in dark the backdrop is dimmed: under half as bright as in light', async (
   const width = 1600, margin = (width - COLUMN) / 2;
   const bright = {};
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await bare('/', width, scheme);
+    const { page, close } = await bare('/tools/', width, scheme);
     bright[scheme] = mean(await band(page, { x: 0, y: 120, width: margin - 60, height: 360 }), 0, margin - 61);
     await close();
   }
@@ -185,7 +187,7 @@ test('the backdrop is the mountains, on every page and every visit, the only pic
   }
   // a 2560 x 1440 photograph, asked for by the head on a computer, before the styles do
   const page = await ctx.newPage();
-  await page.goto(server.url + '/');
+  await page.goto(server.url + '/tools/');
   const preload = page.locator('link[rel="preload"][as="image"]');
   assert.equal(await preload.getAttribute('href'), '/img/backdrops/mountains.webp');
   assert.equal(await preload.getAttribute('media'), '(min-width: 1024px)');
@@ -223,7 +225,7 @@ test('a phone or a tablet (under 1024px) gets no picture and no islands, and fet
 test('on a computer the header’s capsule floats on the picture, no strip beside or above it, outlined; the footer is an island of the Studio’s dark canvas', async () => {
   const width = 1600;
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await bare('/', width, scheme);
+    const { page, close } = await bare('/tools/', width, scheme);
     const header = await page.locator('header.ov-top').boundingBox();
     const capsule = await page.locator('.ov-top-row').boundingBox();
     const clip = { x: 0, y: 0, width, height: Math.round(header.y + header.height) };
@@ -281,7 +283,7 @@ test('on a computer the header’s capsule floats on the picture, no strip besid
 test('on a computer, pulled down past its top, the page shows the picture above it, all the way across', async () => {
   for (const width of [1600, 1024]) {
     for (const scheme of ['light', 'dark']) {
-      const { page, close } = await bare('/', width, scheme);
+      const { page, close } = await bare('/tools/', width, scheme);
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ov-top'), '::before').content), 'none',
         `${width} ${scheme}: no strip above the header`);
       await page.evaluate(() => { for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.translate = '0 150px'; });
@@ -307,7 +309,7 @@ test('pulled up past its end: on a phone or a tablet more footer, not the page c
   for (const [width, height] of [[1600, 1000], [1280, 900], [1024, 768], [768, 1024], [390, 844]]) {
     const computer = width >= 1024;
     for (const scheme of ['light', 'dark']) {
-      const { page, close } = await bare('/', width, scheme, height);
+      const { page, close } = await bare('/tools/', width, scheme, height);
       const end = await page.evaluate(() => {
         scrollTo(0, document.documentElement.scrollHeight);
         const root = document.documentElement, foot = document.querySelector('.ov-foot');
@@ -332,7 +334,7 @@ test('pulled up past its end: on a phone or a tablet more footer, not the page c
 
 test('the picture stays still while the page scrolls: only the column moves', async () => {
   const width = 1600, margin = (width - COLUMN) / 2;
-  const { page, close } = await bare('/', width);
+  const { page, close } = await bare('/tools/', width);
   const clip = { x: 0, y: 120, width: margin - 60, height: 300 };
   const before = await band(page, clip);
   await page.evaluate(() => scrollTo(0, 310));
@@ -461,7 +463,7 @@ test('the footer’s nodes are wired across too: a port feeds several, and a wir
   for (const width of [1600, 1100, 900]) {
     const ctx = await browser.newContext({ viewport: { width, height: 1000 } });
     const page = await ctx.newPage();
-    await page.goto(server.url + '/');
+    await page.goto(server.url + '/tools/');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const f = await footerPipe(page);
     const at = `${width}px`;
@@ -506,7 +508,7 @@ test('on a phone the footer’s nodes stack, a wire down from each one to the ne
   for (const width of [390, 768]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto(server.url + '/');
+    await page.goto(server.url + '/tools/');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const f = await footerPipe(page);
     const at = `${width}px`;
@@ -531,7 +533,7 @@ test('no title wires where there is no room (under 1100px), none on the other pa
   // (the drawing itself: the box the wires meet is a line, 0px tall)
   const shown = async (page, sel) => page.locator(sel).first().isVisible();
   for (const width of [390, 1024, 1100, 1280, 1600, 2560]) {
-    for (const path of [...PAGES, '/blog/']) {
+    for (const path of [...PAGES, '/', '/blog/']) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(server.url + path);
