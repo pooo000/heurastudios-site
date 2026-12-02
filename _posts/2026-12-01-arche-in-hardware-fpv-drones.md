@@ -1,6 +1,6 @@
 ---
 title: "Arche in Hardware: FPV drones"
-description: "Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA on a free Kaggle GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read."
+description: "Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read."
 author: Ryan
 ---
 
@@ -11,7 +11,7 @@ Heura Studios trains a model for the one context you need it in, from reading a 
 <figcaption>Arche piloting exam circuit 13000, a circuit it had never flown: the 1,552 m lap in 52 seconds, 119.3 km/h on average and 121.2 at the top, never closer than 0.99 m to anything. Left: the drone’s camera, with the boxes its eyes drew and Arche’s call at the bottom. The video is repainted black for clarity; the drone saw the normal render. Right: the circuit from above and the path flown.</figcaption>
 </figure>
 
-Arche in Hardware is where we put Arche in charge of a machine, and this drone is the first. Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. You don’t need a bigger model to fly a drone through arches at 120 km/h. You need your model trained on that one job. That fine-tune ran on one of Kaggle’s free GPUs.
+Arche in Hardware is where we put Arche in charge of a machine, and this drone is the first. Arche is small: 2 billion parameters, 4 GiB of GPU memory once loaded. You don’t need a bigger model to fly a drone through arches at 120 km/h. You need your model trained on that one job. We accelerated that fine-tune on a single GPU.
 
 Three parts fly the drone: a Boxes model sees, Arche calls the line and the speed, and the flight computer moves the motors, with a safety planner checking Arche’s calls in between.
 
@@ -52,7 +52,7 @@ The split-S uses the same chain. At the top it rolls upside down at 12 radians a
 <div class="bl-stats">
 <div><b>2B</b><span>parameters in Arche</span></div>
 <div><b>17.4M</b><span>of them trained by the pilot LoRA, under 1%</span></div>
-<div><b>14.5 min</b><span>of training on one free Kaggle T4</span></div>
+<div><b>14.5 min</b><span>of training, accelerated on one GPU</span></div>
 <div><b>98%</b><span>speed calls matching the expert’s, on 300 situations held out from training</span></div>
 <div><b>6 of 10</b><span>laps finished on circuits it had never flown</span></div>
 <div><b>55</b><span>arches threaded</span></div>
@@ -81,7 +81,7 @@ Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybulle
 
 Arche learned the job the way any Heura model learns one: a LoRA trained on lessons, scored on an eval set it never trains on. Each lesson is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment. The eyes and planner flew 16 practice circuits to record 3,657 of them; Arche trained on 3,142, and 300 others are the eval set. The base is Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked. The LoRA is rank 16 on every attention and MLP layer of the language model.
 
-The run went on one of Kaggle’s T4s rather than inside the Studio, so here it is laid out the way the Studio’s Fine-tune tab lays out a run:
+We accelerated the run on a GPU rather than running it inside the Studio, so here it is laid out the way the Studio’s Fine-tune tab lays out a run:
 
 <div class="bl-studio" role="group" aria-label="The pilot’s run, laid out like the Fine-tune tab in Heura Studios">
 <p class="bl-studio-head"><strong>Fine-tune</strong> <span>Arche 0.43.0 → arche-pilot</span></p>
@@ -159,7 +159,7 @@ A speed is a finished lap’s average on the loop; a distance is how far into th
 
 ## Why 2B is the point
 
-Arche didn’t get there by being big. It got there by being taught. The whole pilot is a 2B model and one rank-16 LoRA, trained in a quarter of an hour on a free GPU, and it learned something no chat model is trained for: reading a racing line out of a list of gaps at 120 km/h.
+Arche didn’t get there by being big. It got there by being taught. The whole pilot is a 2B model and one rank-16 LoRA, trained in a quarter of an hour on one GPU, and it learned something no chat model is trained for: reading a racing line out of a list of gaps at 120 km/h.
 
 That’s Heura Studios in one flight. Pick the job, write the lessons, train a LoRA on Arche, and take the file home. The eyes in this post are an ordinary Boxes model, and the pilot is an ordinary LoRA, the same kind of file you download when you train in the Studio.
 
