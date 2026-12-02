@@ -19,7 +19,10 @@ async function open(options = {}) {
   await page.goto(server.url + '/openai-fine-tuning/');
   // (the browser may fetch the page's own icon after load, which isn't the file leaving: Chromium 1243 does, now and then)
   const icon = u => /^\/(favicon[^/]*|apple-touch-icon\.png)$/.test(new URL(u).pathname);
-  page.on('request', r => { const u = r.url(); if (!u.startsWith('blob:') && !u.startsWith('data:') && !icon(u)) requests.push(u); });
+  // (nor is site.js's one-time refetch of the site's own pages after load, Dec 2: GETs of the home page and the header's)
+  const refetch = r => r.method() === 'GET' && r.resourceType() === 'fetch'
+    && new URL(r.url()).origin === new URL(server.url).origin && ['/', '/tools/', '/blog/', '/asteria/'].includes(new URL(r.url()).pathname);
+  page.on('request', r => { const u = r.url(); if (!u.startsWith('blob:') && !u.startsWith('data:') && !icon(u) && !refetch(r)) requests.push(u); });
   return { page, errors, requests, close: () => ctx.close() };
 }
 

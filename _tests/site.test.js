@@ -2,7 +2,7 @@
 // company to the Apps Script behind the form (stood in for here, so no Google setup is needed).
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startServer, launch } = require('./helpers');
+const { startServer, launch, buildSite } = require('./helpers');
 
 let server, browser;
 test.before(async () => { server = await startServer(); browser = await launch(); });
@@ -257,5 +257,67 @@ test('nothing scrolls sideways on a phone', async () => {
     await page.waitForTimeout(300);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 0, path);
     await close();
+  }
+});
+
+// Ryan, Dec 2, 2026 (14:49): "when i click the logo it goes to corantic bruh". From 8:34 to 12:55 PT that day a
+// Cloudflare rule sent heurastudios.com to corantic.com with a permanent redirect (301), and a browser that saw it kept
+// it after the rule was off: the logo, or the address typed in, still went to corantic.com. Every page now fetches the
+// home page and the header's pages once with cache: 'reload' (site.js), which replaces a kept redirect. Here a server
+// redirects those pages as Cloudflare did, then stops, as the rule was turned off.
+test('a browser that kept the morning’s redirect to corantic.com goes home again from the logo after one visit', async () => {
+  const fs = require('node:fs'), http = require('node:http'), path = require('node:path');
+  const root = buildSite();
+  const PAGES = ['/', '/tools/', '/blog/', '/asteria/'];
+  const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+    '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+  let rule = true;
+  const corantic = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>corantic</title>'); });
+  await new Promise(r => corantic.listen(0, '127.0.0.1', r));
+  const site = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (rule && PAGES.includes(p)) {   // (Cloudflare's 301: no cache headers, so a browser keeps it)
+      res.writeHead(301, { location: `http://localhost:${corantic.address().port}${p}` }); res.end(); return;
+    }
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(root, p);
+    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise(r => site.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${site.address().port}`;
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
+  try {
+    const page = await ctx.newPage();
+    for (const p of PAGES) {   // the morning: every page went to corantic.com
+      await page.goto(url + p);
+      assert.equal(await page.title(), 'corantic', `${p} in the morning`);
+    }
+    rule = false;   // the rule turned off: the kept redirect still wins
+    await page.goto(url + '/');
+    assert.equal(await page.title(), 'corantic', 'the kept redirect, before the fix runs');
+    // one visit to a page it didn't keep (any link with a query, or another page)
+    const fetched = [];
+    page.on('request', r => { if (r.resourceType() === 'fetch') fetched.push(new URL(r.url()).pathname); });
+    await page.goto(url + '/?utm_source=launch');
+    await page.waitForFunction(() => localStorage.getItem('ov-fresh') === '1', null, { timeout: 5000 });
+    assert.deepEqual(fetched.sort(), [...PAGES].sort(), 'the home page and the header’s, once each');
+    await page.locator('header .ov-logo').click();
+    await page.waitForLoadState();
+    assert.match(await page.title(), /Heura Studios$/, 'the logo goes home');
+    assert.equal(new URL(page.url()).host, new URL(url).host);
+    for (const p of PAGES) {
+      await page.goto(url + p);
+      assert.match(await page.title(), /Heura Studios$/, `${p} typed in`);
+    }
+    // and never again in this browser
+    fetched.length = 0;
+    await page.goto(url + '/datasets/');
+    await page.waitForTimeout(500);
+    assert.deepEqual(fetched, [], 'only once');
+  } finally {
+    await ctx.close();
+    site.close(); corantic.close();
   }
 });

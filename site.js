@@ -109,3 +109,27 @@
     if (started && started.catch) started.catch(() => { video.controls = true; });
   });
 })();
+
+// Dec 2, 2026, 8:34 to 12:55 PT, a Cloudflare rule sent heurastudios.com to corantic.com with a permanent redirect
+// (301), and a browser keeps a 301: one that saw it still went to corantic.com from the logo, or from heurastudios.com
+// typed in, after the rule was turned off (Ryan: "when i click the logo it goes to corantic"). Fetching a page with
+// cache: 'reload' replaces a kept redirect with the page itself, so once per browser, after this page has loaded, the
+// pages the logo and the header lead to are fetched that way (not Datasets: it's 600 KB, and few saw it then). Until
+// Feb 2027; by then the browsers that kept it have been back.
+(function () {
+  var KEY = 'ov-fresh';
+  if (!window.fetch || Date.now() > Date.UTC(2027, 1, 1)) return;
+  try {
+    if (window.localStorage.getItem(KEY) === '1') return;
+  } catch (e) {
+    return;   // (no storage: it would run on every page)
+  }
+  window.addEventListener('load', function () {
+    var pages = ['/', '/tools/', '/blog/', '/asteria/'];
+    Promise.all(pages.map(function (path) {
+      return fetch(path, { cache: 'reload', credentials: 'same-origin' }).catch(function () { /* offline: next time */ throw 0; });
+    })).then(function () {
+      try { window.localStorage.setItem(KEY, '1'); } catch (e) { /* blocked storage */ }
+    }, function () { /* one failed: try again on the next page */ });
+  });
+})();
