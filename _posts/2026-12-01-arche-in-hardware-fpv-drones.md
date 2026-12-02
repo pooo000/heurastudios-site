@@ -27,7 +27,7 @@ Here a Boxes model is the drone’s only eyes. Nothing tells the drone where the
 - **How well:** on 1,084 frames from laps it never trained on, it caught 97.5% of the nearby obstacles.
 - **What happens to the boxes:** each frame’s boxes go into a map of what’s ahead, which keeps track of obstacles after they leave the frame. Arches only count once most of their width is in view, since a hidden leg would put the opening in the wrong place.
 
-The eyes are the same Boxes model as in our [last post](/blog/fpv-drone/), trained on with the new arch label.
+We didn’t box the frames by hand. In a simulator, every frame’s boxes come exact from the renderer’s own pixel mask, so they stand in for the boxes a person draws in the Boxes tab. The eyes took five versions to get here, each training on from the one before with the Studio’s Box the rest loop: fly with the latest eyes, keep the frames they got wrong, and train on those.
 
 
 Here’s that kind of data in the Studio. We took one of the 12 laps the eyes trained on, saved every tenth frame of its first 40 seconds with the boxes the simulator drew, and brought the zip into a Boxes model with Import a dataset:
@@ -80,7 +80,10 @@ The split-S uses the same chain. At the top it rolls upside down at 12 radians a
 
 Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones), an open-source quadcopter simulator built on PyBullet.
 
-- **Drone:** the simulator’s racing quad, 0.83 kg, with 4.17 times as much thrust as weight.
+- **Drone:** the simulator’s racing quad, 0.83 kg, with 4.17 times as much thrust as weight, rated to 200 km/h.
+- **Physics:** 480 steps a second, with rotor drag and body drag.
+- **Camera:** 480 × 360 pixels, a 90° tall view, 30 frames a second, held level and tipped 12° down like a stabilised camera.
+- **What it knows:** its own position, speed and tilt, as a flight controller’s sensors would give them. Nothing about the obstacles.
 - **Circuit:** a loop of sharp turns, down to a 60 m radius, 20 m wide and 1.5 to 1.7 km a lap. About 60 pillars and blocks, always leaving a 4 m lane open, and 5 or 6 arches with 8 m openings set a few metres off the centre of the track.
 - **Two layers:** the drone flies out and around the loop 6 m up, then climbs to 22 m on the straight back. At its end it threads the top of a stacked arch, then drops back through the bottom with the split-S.
 - **Set speed:** 120 km/h, slowing only for the split-S.
@@ -93,9 +96,37 @@ Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybulle
 
 ### The eyes
 
-- **Model:** D-FINE nano, from the Studio’s Boxes engine, trained on from the last post’s eyes with a third label, arch.
-- **Training:** 20 minutes, 5 epochs, on 6,006 frames from 12 laps flown by a planner that sees every obstacle. 4,936 of the boxes are arches.
-- **Test:** 1,084 frames from 3 other laps. 97.5% of nearby obstacles caught and 69.9% of all of them, with a precision of 0.67, in 32.7 ms a frame.
+The eyes are D-FINE nano, a small real-time detector pretrained on COCO, trained with the Studio’s own Boxes engine and accelerated on T4 GPUs: pictures at 512 pixels, 8 at a time, learning rate 0.0002.
+
+| Version, and what it trained on | Epochs | Time | Near recall | Precision |
+| --- | --- | --- | --- | --- |
+| **v1**, from D-FINE nano: 5,835 frames (69,030 boxes) from 26 flights by a planner that knows every obstacle | 8 | 30 min | 98.1% | 0.675 |
+| **v2**, from v1: 3,366 frames, most of them ones v1 got wrong flying 10 courses itself | 4 | 9 min | 98.3% | 0.688 |
+| **v3**, from v2: 2,514 frames, most of them ones v2 got wrong on 24 practice courses | 4 | 6 min | 98.4% | 0.694 |
+| **v4**, from v3: 3,591 frames (41,851 boxes) from 16 flights with the level camera | 4 | 9 min | 99.0% | 0.724 |
+| **v5**, from v4, with arches: 6,006 frames from 12 circuit laps, 4,936 of the boxes arches | 5 | 20 min | 97.5% | 0.67 |
+
+Versions 1 to 4 learned two labels, pillar and block, on the corridor below, and were each judged on the same 744 frames from 5 courses they never trained on. Version 5 added the arch for the circuit and was judged on 1,084 frames from 3 laps it never trained on, where it caught 69.9% of all obstacles. Near recall is the share of obstacles taller than 30% of the frame, about 30 m away or closer, that the eyes found: the ones the drone has to dodge next. Every version took about 30 ms a frame on a T4.
+
+### Where it started: the corridor
+
+Before the circuit, the eyes learned on a straight course: 600 m long and 40 m wide, with 100 to 150 pillars and blocks, flown 6 m up at a 162 km/h cruise, with a planner flying the drone from the eyes’ map. Every round took the same exam of 24 courses the eyes never trained on, and the same planner flew them knowing every obstacle’s true position, as a ceiling.
+
+<figure>
+<img src="/img/blog/fpv-drone-exams.png" width="1740" height="940" alt="Horizontal bar chart of corridor exam courses finished without a crash, out of 24, cruising at 162 km/h. On the same 24 exam courses: round 2 with eyes v2 finished 20, round 3 with eyes v3 18, round 4 with eyes v4 and the level camera 21, round 5 with the planner fix 23, and the planner given every obstacle’s true position 24. On 24 new courses: round 5 finished 23, and the planner given true positions 23.">
+<figcaption>Corridor exam courses finished, round by round.</figcaption>
+</figure>
+
+| Round | Finished (of 24) | Average | Top |
+| --- | --- | --- | --- |
+| 2: eyes v2, camera fixed to the frame | 20 | 145.7 km/h | 167.2 km/h |
+| 3: eyes v3 | 18 | 146.0 km/h | 167.1 km/h |
+| 4: eyes v4, level camera, a map that tracks | 21 | 146.3 km/h | 166.3 km/h |
+| 5: the planner fix, no new training | 23 | 141.8 km/h | 165.8 km/h |
+| The planner given every obstacle’s true position | 24 | 144.9 km/h | 165.4 km/h |
+{: .bl-compact}
+
+Round 5 then flew 24 new courses and finished 23, at 142.2 km/h on average; the planner given true positions also finished 23. Across all 48 exam courses round 5 finished 46, averaging 142 km/h, with a median closest pass of 1.29 m. Three of round 4’s crashes were replayed on the first 24 while chasing a planner bug, so the 24 new courses are the honest number. The circuit took that setup further: arches, two layers, a split-S, and Arche making the calls.
 
 ### Training Arche
 
@@ -177,6 +208,12 @@ In the air, Arche made 2,016 calls over 414 seconds and 11.9 km of flying, and t
 
 A speed is a finished lap’s average on the loop; a distance is how far into the lap the flight ended. Arche finished 13006, where both other brains crashed, slowing to 100.3 km/h with the planner overriding it 36.3% of the time. It also finished 13008, where the planner that sees every obstacle crashed 236 m in.
 
+## What we learned on the way
+
+- **A camera fixed to the frame loses the ground.** The first camera was bolted on and tilted up 35°, as on a racing quad. When the drone pitched back to brake, the bottoms of the obstacles, where the map measures distance from, slid out of view right when it mattered. Holding the camera level, retraining the eyes on its view and tracking obstacles across frames took the corridor exam from 18 to 21.
+- **The planner’s fallback was backwards.** When every move came too close to something, it picked the one whose trouble came latest, even one that ended in a crash. Now it takes the move that stays clearest. That took the practice courses from 18 of 24 to 48 of 48, and the exam from 21 to 23.
+- **Copying the planner with a small network didn’t work.** Before any of this, we trained a small network to fly straight from the boxes by imitating the planner, with DAgger to cover its own mistakes. It crashed on every flight we tried, so the flying stayed with the planner until Arche took over the calls.
+
 ## Why 2B is the point
 
 Arche didn’t get there by being big. It got there by being taught. The whole pilot is a 2B model and one rank-16 LoRA, trained in a quarter of an hour on one GPU, and it learned something no chat model is trained for: reading a racing line out of a list of gaps at 120 km/h.
@@ -189,6 +226,7 @@ That’s Heura Studios in one flight. Pick the job, write the lessons, train a L
 - **10 circuits is a small exam.** Six laps against five is a lead, not proof.
 - **It isn’t real time yet.** Arche takes about a second per call on a T4, and the simulator waits for it. Five calls a second in real time needs it about 5 times faster.
 - **The split-S is slow.** The two layers are only 16 m apart, so the drone brakes to about 40 km/h to fit the half loop.
+- **The flight computer is the simulator’s:** a speed, tilt and rate cascade, not Betaflight or PX4 firmware.
 - **The drone is simulated.** Rendered frames, simulated physics, and a drone that knows exactly where it is. The eyes trained on boxes the simulator drew, not ones boxed by a person in the Studio; a real drone needs real footage, boxed in the Boxes tab.
 
 ## Train your own
