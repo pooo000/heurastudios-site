@@ -34,19 +34,37 @@ Everything runs in [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybulle
 
 ## Training Arche
 
-Arche learned the job the way any Heura model learns one: a LoRA trained on lessons.
+Arche learned the job the way any Heura model learns one: a LoRA trained on lessons, scored on an eval set it never trains on. Each lesson is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment: 3,657 of them from 16 practice circuits. The base is Heura Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked. The LoRA is rank 16 on every attention and MLP layer of the language model.
 
-- **Base:** Heura Arche 0.43.0, which is Qwen3-VL-2B-Instruct with Arche’s 0.43.0 adapter merged in, its SHA-256 checked.
-- **Pilot LoRA:** rank 16 on every attention and MLP layer of the language model.
-- **Lessons:** 3,657 from 16 practice circuits. Each is the situation as the eyes saw it, written as text, and the call the planner that sees every obstacle made at that moment.
-- **Hardware:** one Kaggle T4, in fp16, with 5.2 GiB of GPU memory at the peak.
-- **Time:** 393 steps in 14.5 minutes. The loss fell from 0.370 at step 50 to 0.212.
+The run went on one of Kaggle’s T4s rather than inside the Studio, so here it is laid out the way the Studio’s Fine-tune tab lays out a run:
 
-Before it flew, we quizzed it on 300 lessons it never trained on:
+<div class="bl-studio" role="group" aria-label="The pilot’s run, laid out like the Fine-tune tab in Heura Studios">
+<p class="bl-studio-head"><strong>Fine-tune</strong> <span>Heura Arche 0.43.0 → arche-pilot</span></p>
+<p class="bl-studio-set">1 round on 3,657 lessons. Eval set: 300 situations held out from training.</p>
+<div class="bl-studio-groups">
+<section><h3>Evals</h3><dl>
+<dt>Speed call right</dt><dd>98%</dd>
+<dt>Line within 1.5 m</dt><dd>57%</dd>
+<dt>Median line miss</dt><dd>1.0 m</dd>
+<dt>Unreadable answers</dt><dd>0 of 300</dd>
+</dl></section>
+<section><h3>Training</h3><dl>
+<dt>Rounds</dt><dd>1 of 1</dd>
+<dt>Epochs</dt><dd>1</dd>
+<dt>Learning rate</dt><dd>2e-4</dd>
+<dt>Loss</dt><dd>0.370 → 0.212</dd>
+<dt>Run time</dt><dd>14 min 31 s</dd>
+</dl></section>
+<section><h3>Serving</h3><dl>
+<dt>Answer time</dt><dd>1.0 s on a T4</dd>
+<dt>Base model</dt><dd>Heura Arche 0.43.0</dd>
+<dt>Adapter</dt><dd>LoRA, rank 16</dd>
+<dt>GPU memory</dt><dd>5.2 GiB peak</dd>
+</dl></section>
+</div>
+</div>
 
-- **Speed:** the same call as the expert 98% of the time.
-- **Line:** within 1.5 m of the expert’s 57% of the time; the median miss was 1.0 m, on a 20 m wide track.
-- **Format:** 0 answers the drone couldn’t read.
+On a 20 m wide track, the median miss on the line was 1.0 m, and none of its 300 answers came out in a form the drone couldn’t read.
 
 ## Results
 
