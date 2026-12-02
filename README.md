@@ -17,8 +17,11 @@ This branch is a copy of the heurastudios.com site (`main`) with the company ren
   corantic.com; the dated legal versions (`/terms/2026-*/`, `/privacy/2026-*/`), records of what people agreed to, whose
   note now says Ostravanne and Heura Studios are now Corantic; the Apps Script (`_backend/`, deployed separately); the
   scripts in `_tools/`; the blog's URLs (one post's address still says heura-studios, so old links keep working).
-- **Still showing the old name:** the app's screenshots and screen recordings in `img/` show the app as it is today.
-  Re-record them once the app itself says Corantic (see Media and icons).
+- **Pictures:** where the app's own name showed in a picture the site uses (the home page's recording and its posters,
+  the Base model tool's clip, the old waitlist page's chat card, a blog screenshot), the words were redrawn as
+  Corantic in the same font, size and color, frame by frame for the recordings (the Base model clip only where its
+  dialog doesn't cover them). The real app still says Heura Studios: re-record these once it says Corantic (see
+  Media and icons). The `img/studio-*` screens no page uses still show the old name.
 - **Before it goes live:** have the Terms and Privacy Policy checked. They name Corantic as the company and still use
   "Heura" as its short name; both must match the registered company.
 - `_tests/brand.test.js` checks that no built page but the dated legal versions says Heura Studios.
