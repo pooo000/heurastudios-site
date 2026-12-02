@@ -26,7 +26,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (Dec 2, 2026, the home page's): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and hero, its sections as islands on the grey, and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post |
 | `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
-| `tools/index.html` + `tools.css` + `tools.js` | Tools page: every Studio tool, what it takes and gives, and its recording |
+| `tools/index.html` + `tools.css` + `tools.js` | Tools page: the notebook's tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
 | `openai-fine-tuning/` (`index.html`, `migrate.css`, `migrate.js`) | The OpenAI migration page: OpenAI's fine-tuning dates, a converter that turns an OpenAI fine-tuning file (JSONL) into the Studio's question,answer CSV in the browser (nothing is uploaded), and the steps to train it. The Studio's limits in `migrate.js` are the app's (`studio/projects.py`) |
@@ -165,12 +165,16 @@ recording.
   Heura Arche (it answers as its brief says) and its trainer (seconds a run, and a LoRA a real one's size); the
   caption says they're simulated. Last recorded Nov 18, 2026, from the app's `live` (48e2b71): Rosé Pine Dawn in
   light, Rosé Pine in dark.
-- **Tool recordings** (`img/tools/<clip>*`): one short clip per tool on the Tools page, a close-up of its panel in the
-  real Studio at 640 x 480, light and dark (`<clip>-dark.*`), in the same three files. To re-record:
-  `python3 _tools/record-tools.py <app checkout> img/tools`, then again with `--dark`; `--only fine-tune,serving`
-  re-records some. It runs the Studio with stand-in engines (no GPU, no real OpenAI), with sample data for a
-  made-up store, Fernbrook. Each tool's steps are a function in the script, named for its `clip:`. Last recorded
-  Oct 29, 2026, from the app at f6764a9.
+- **Tool recordings** (`img/tools/<clip>*`): one short clip per tool on the Tools page (since Dec 2, 2026 the
+  notebook's tools, from script.md to Pruning), light and dark (`<clip>-dark.*`): `.mp4` (H.264), `.webm` (VP9) and
+  the first frame (`.webp`). Each is a 4:3 piece of the real Studio (the page at 1280 x 800, drawn at 2x) at full size.
+  Made with `_tools/record-tools-notebook.py`, which runs the app with the docs site's harness
+  (heurastudios-docs `scripts/screens`: stand-ins for the trainer and the model, Fernbrook's demo notebooks) and plays
+  one scene a tool, slowed down and sped back up like the home page's recording; its docstring says how. The clips
+  here were recorded Dec 2 from the app's `pruning-dec1` (live c17bf63 plus Pruning) as it is: Heura Studios, Heura
+  Arche. (corantic.com's, the new name's preview, came from a copy with the name changed.) Pruning's small model is
+  the stand-in's, as the page's small print says the runs are simulated. The old pipeline Studio's tools (Grounding to
+  Playground, Oct 29) were made with `_tools/record-tools.py`; their clips are in the history.
 - **Side margins and the sheet** (every page but the home page): on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
   margins and stays still while the page scrolls (`body::before` in `site.css`, fixed), and the column is a sheet
   on it, the page's color with an edge (`main::before`). The header covers only the column, as the sheet's top

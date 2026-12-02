@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Tools"
-description: "Every tool in Heura Studios, from Grounding to the Playground: what each one takes, what it gives, and a short recording of it in use."
+description: "Every tool in a Heura Studios notebook, from script.md to Pruning: what each one takes, what it gives, and a short recording of it in use."
 og_title: "Heura Studios Tools"
 current: tools
 css: [/tools.css]
@@ -9,24 +9,25 @@ js: [/recording.js, /tools.js]
 ---
 {%- comment -%}
   The Tools page (Ryan, Oct 29: "make tools a separate page", "every single feature have a video demo", "dont put how
-  to use. like just have the tool thingy and like have the video below"). The rows come from _data/tools.yml (the
-  Studio's palette, in its groups and order); each tool's recording is img/tools/<clip>.* (and -dark.*), made with
-  _tools/record-tools.py from the real Studio. tools.js plays each while it's on screen (recording.js).
+  to use. like just have the tool thingy and like have the video below"; Dec 2: today's notebook, "feature fine
+  tuning, pruning etc"). The rows come from _data/tools.yml, in four groups; each tool's recording is
+  img/tools/<clip>.* (and -dark.*), made with _tools/record-tools-notebook.py from the real Studio. tools.js plays each
+  while it's on screen (recording.js).
 {%- endcomment %}
 <main id="main" class="tl-main">
   <div class="ov-wrap">
     <div class="tl-intro">
       <h1 class="ov-display">Tools</h1>
-      <p class="ov-lead">Operators bring the signal. The owner keeps the eval set, the base model and the gate.</p>
-      <p class="hm-key"><span class="hm-key-tile" aria-hidden="true"></span>Owner only</p>
+      <p class="ov-lead">Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.</p>
+      <p class="tl-note">Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.</p>
     </div>
 {%- for group in site.data.tools %}
     <section class="tl-group cat-{{ group.id }}" aria-labelledby="tl-{{ group.id }}">
       <h2 class="tl-group-name" id="tl-{{ group.id }}"><span class="hm-dot" aria-hidden="true"></span>{{ group.name }}</h2>
       <ul class="tl-list" aria-labelledby="tl-{{ group.id }}">
 {%- for tool in group.tools %}
-        <li class="tl-tool{% if tool.owner %} is-owner{% endif %}" id="{{ tool.clip }}">
-          <h3 class="tl-name"><span class="hm-tile" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter">{{ tool.icon }}</svg></span>{{ tool.name }}{% if tool.owner %} <span class="hm-owner">Owner only</span>{% endif %}</h3>
+        <li class="tl-tool" id="{{ tool.clip }}">
+          <h3 class="tl-name"><span class="hm-tile" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter">{{ tool.icon }}</svg></span>{{ tool.name }}{% if tool.new %} <span class="tl-new">New</span>{% endif %}</h3>
           <dl class="tl-io">
             <div><dt>Takes</dt><dd>{{ tool.takes }}</dd></div>
             <div><dt>Gives</dt><dd>{{ tool.gives }}</dd></div>

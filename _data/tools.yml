@@ -1,92 +1,108 @@
-# The Studio's tools, on the Tools page (/tools/), in the same groups and order as the app's palette
-# (web/studio/views/pipeline.js there).
-# owner: true  -> dark tile + "Owner only" (screen readers)
-# icon: the inner SVG of a 20x20 line icon
-# clip: its recording, img/tools/<clip>.mp4/.webm/.webp (and -dark.*), made with _tools/record-tools.py
+# The tools on the Tools page (/tools/): today's notebook, from script.md to Pruning, in four groups (Dec 2, 2026;
+# Ryan: "change the tools page to feature something else", "feature fine tuning, pruning etc").
+# clip: its anchor (/tools/#<clip>) and its recording, img/tools/<clip>.mp4/.webm/.webp (and -dark.*), made with
+#       _tools/record-tools-notebook.py
 # shows: what the recording shows, for screen readers (the video's name)
+# icon: the inner SVG of a 20x20 line icon
+# new: true -> a "New" tag after its name
 
-- id: signal
-  name: Signal
+- id: write
+  name: Write
   tools:
-    - name: Grounding
-      clip: grounding
-      shows: "a file of gift card rules is added, read and live"
-      takes: "documents"
-      gives: "context, retrieved at answer time"
-      icon: '<path d="M10 2.5v7.5M3.5 10h13M6 13.25h8M8.5 16.5h3"/>'
-    - name: Policies
-      clip: policies
-      shows: "a rule is added: never promise a delivery date"
-      takes: "rules, in plain words"
-      gives: "a constraint on every answer"
-      icon: '<path d="M5.5 3.5h-2.5v13h2.5M8 6.5h9M8 10h9M8 13.5h6"/>'
-    - name: Demonstrations
-      clip: demonstrations
-      shows: "a question is added with the answer it should get"
-      takes: "input and output pairs"
-      gives: "training rows, three per new pair"
+    - name: script.md
+      clip: script
+      shows: "a new line typed under Quarry’s script, marked as a rule once it’s read"
+      takes: "who the model is, in plain sentences"
+      gives: "its brief and its first tests, each sentence read as identity, voice, a rule or a fact"
+      icon: '<path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 9.5h5M7.5 12.5h5M7.5 15.5h3"/>'
+    - name: Examples and fixes
+      clip: examples
+      shows: "a question about sold-out products typed with its SQL answer, then added"
+      takes: "questions with the exact answers you want, and the fixes you make in chat"
+      gives: "the training data"
       icon: '<rect x="2.5" y="6.5" width="6" height="7"/><rect x="11.5" y="6.5" width="6" height="7" fill="currentColor"/><path d="M8.5 10h3"/>'
-    - name: Corrections
-      clip: corrections
-      shows: "a wrong answer is fixed in the Playground, then waits in Corrections for the next run"
-      takes: "an answer from the Playground, fixed or marked good"
-      gives: "a demonstration"
-      icon: '<path d="M3 6h5M3 14h5M5.5 11.5v5M11 6h6M11 14h6"/>'
-    - name: Interviews
-      clip: interviews
-      shows: "an answer about what the shop sells is saved as two facts, and the next question comes"
-      takes: "an operator’s answers to the model’s questions"
-      gives: "facts and rules it answers from"
-      icon: '<path d="M3 5.25a2.75 2.75 0 1 1 3.75 2.55c-.6.25-1 .75-1 1.4v.8"/><circle cx="5.75" cy="12.9" r=".95" fill="currentColor" stroke="none"/><path d="M11 5h6.5M11 8.5h4.5M9 13.5h8.5M9 17h5.5"/>'
-- id: train
-  name: Training
+    - name: Files and rules
+      clip: rules
+      shows: "a new rule typed and added to the rules and facts every answer follows"
+      takes: "documents, facts and instructions"
+      gives: "reference it reads on every answer"
+      icon: '<path d="M5.5 3.5h-2.5v13h2.5M8 6.5h9M8 10h9M8 13.5h6"/>'
+    - name: Datasets
+      clip: datasets
+      shows: "the Coding sets, then all 100, then one set’s examples in its preview"
+      takes: "any of 100 ready-made sets across ten subjects"
+      gives: "training examples in one step, or a CSV"
+      icon: '<rect x="3" y="3.5" width="14" height="13"/><path d="M3 8h14M3 12.25h14M8 3.5v13"/>'
+
+- id: check
+  name: Check
   tools:
-    - name: Eval set
-      clip: eval-set
-      shows: "an eval run: 3 of its 8 prompts pass"
-      takes: "prompts, each with what a passing answer must contain"
-      gives: "a pass rate, before and after every run"
-      owner: true
+    - name: Tests
+      clip: tests
+      shows: "Run tests, and the latest run’s six scores"
+      takes: "questions, each with what a passing answer must say"
+      gives: "a score before and after every run; the held-out ones decide what ships"
       icon: '<path d="M2.5 5l2 2 3-3.5M2.5 10.5l2 2 3-3.5M3 14.5l3.5 3.5M6.5 14.5L3 18M10 5.5h7M10 11h7M10 16.25h7"/>'
-    - name: Base model
-      clip: base-model
-      shows: "the engines it can answer with: Heura Arche on this server, or OpenAI"
-      takes: "Heura Arche (2B), or a model you bring"
-      gives: "the model that answers"
-      owner: true
-      icon: '<path d="M10 3l7 3.5-7 3.5-7-3.5zM3 10.25l7 3.5 7-3.5M3 13.75l7 3.5 7-3.5"/>'
-    - name: Fine-tune
-      clip: fine-tune
-      shows: "a run trains 13 new lessons, and checkpoint 1 goes live"
-      takes: "new demonstrations and corrections, plus a replay mix"
-      gives: "a LoRA checkpoint on Heura Arche"
-      icon: '<path d="M3 2.5v14.5h14.5"/><path d="M5.5 4.5c1.5 6.5 4.5 9.5 11 10"/>'
-    - name: OpenAI fine-tune
-      clip: openai-fine-tune
-      shows: "OpenAI fine-tunes a GPT model on the lessons, sped up, and it goes into use"
-      takes: "the same rows"
-      gives: "a fine-tuned OpenAI model"
-      owner: true
-      icon: '<path d="M3 5.5v11.5h11.5"/><path d="M5.5 7.5c1.2 4.6 3.6 6.8 8.5 7.2"/><path d="M12.5 2.5h5v5M17.5 2.5l-5.5 5.5"/>'
-- id: release
-  name: Release
-  tools:
-    - name: Promotion gate
-      clip: promotion-gate
-      shows: "its rule, and the checkpoints: v1 promoted on a tie"
-      takes: "a run’s checkpoint"
-      gives: "the live checkpoint, unless it scores lower"
-      owner: true
-      icon: '<path d="M4.5 3.5l11 4.75-11 4.75M4.5 16.5h11"/>'
-    - name: Serving
-      clip: serving
-      shows: "the embed gets a new greeting, and its live preview answers a question"
-      takes: "the live checkpoint"
-      gives: "an OpenAI-compatible endpoint, an embed, an export"
-      icon: '<circle cx="6" cy="10" r="3.25"/><path d="M9.25 10h8.25M14.5 7l3 3-3 3"/>'
-    - name: Playground
-      clip: playground
-      shows: "a question about gift cards is answered from Grounding, and marked good"
+    - name: Chat, keep and fix
+      clip: chat
+      shows: "a question about this week’s shipped orders, the SQL answer, then Keep"
       takes: "your questions"
-      gives: "Serving’s answers, and corrections from the ones you mark"
+      gives: "the live version’s answers; keep one, or fix it into a lesson with one key"
       icon: '<path d="M2.5 3.5h10v5.5h-6.5l-2 2v-2h-1.5z"/><path d="M17.5 9.5h-8v5.5h4.5l2 2v-2h1.5z"/>'
+
+- id: train
+  name: Train
+  tools:
+    - name: Fine-tuning
+      clip: fine-tuning
+      shows: "v3 trained, its round in the console, until it’s live"
+      takes: "the lessons, plus a replay mix of Heura Arche’s own data"
+      gives: "a new version: rounds of LoRA training until every lesson is right"
+      icon: '<path d="M3 2.5v14.5h14.5"/><path d="M5.5 4.5c1.5 6.5 4.5 9.5 11 10"/>'
+    - name: Release gate
+      clip: release-gate
+      shows: "the end of a run: v3 is live, fixed 0 and broke 0 on the held-out tests"
+      takes: "every run’s version"
+      gives: "the live version, unless the held-out tests say the new one is worse"
+      icon: '<path d="M4.5 3.5l11 4.75-11 4.75M4.5 16.5h11"/>'
+    - name: Base models
+      clip: base-models
+      shows: "Heura Arche, Heura Asteria and Heura Aniketos, then Build with Heura Arche and Import a model"
+      takes: "Heura Arche, an open model from Hugging Face, or an adapter trained elsewhere"
+      gives: "the model a run starts from"
+      icon: '<path d="M10 3l7 3.5-7 3.5-7-3.5zM3 10.25l7 3.5 7-3.5M3 13.75l7 3.5 7-3.5"/>'
+    - name: Pruning
+      clip: pruning
+      new: true
+      shows: "the 300M size picked, then the small copy’s answers to the tests"
+      takes: "a trained model and a size, from 100M to 400M parameters"
+      gives: "a small copy that runs on its own, packed in 8 bits and scored on the same tests"
+      icon: '<path d="M3 4h14M3 7.5h14M3 11h7M3 14.5h7M3 18h14"/><path d="M12.5 10l4 5M16.5 10l-4 5"/>'
+    - name: Outside engines
+      clip: outside-engines
+      shows: "Add a connection, with Claude, GPT, Gemini or your own model"
+      takes: "Claude, GPT, Gemini or your own model server"
+      gives: "their answers scored on your tests, and GPT fine-tuned on OpenAI"
+      icon: '<path d="M3 5.5v11.5h11.5"/><path d="M5.5 7.5c1.2 4.6 3.6 6.8 8.5 7.2"/><path d="M12.5 2.5h5v5M17.5 2.5l-5.5 5.5"/>'
+
+- id: ship
+  name: Ship
+  tools:
+    - name: Downloads
+      clip: downloads
+      shows: "the Output section: Download LoRA, Download the runtime and Pruning"
+      takes: "any trained version"
+      gives: "a LoRA adapter for transformers and peft, or a runtime package that runs offline"
+      icon: '<path d="M10 2.5v10M6 8.75l4 4 4-4M3 16.5h14"/>'
+    - name: Website agent
+      clip: website-agent
+      shows: "the website node’s embed settings, then its live preview opened in the corner"
+      takes: "one script tag on your site"
+      gives: "the live version, answering from the corner of the page"
+      icon: '<rect x="2.5" y="3.5" width="15" height="13"/><path d="M2.5 7h15"/><circle cx="13.75" cy="12.75" r="1.75"/>'
+    - name: Pipeline
+      clip: pipeline
+      shows: "data.md, train.md, gate.md and deploy.md opened in turn"
+      takes: "the notebook’s parts, as nodes"
+      gives: "every tool the model is built from, the wires between them, and what changes when you unplug one"
+      icon: '<circle cx="4.5" cy="5" r="2"/><circle cx="15.5" cy="10" r="2"/><circle cx="4.5" cy="15" r="2"/><path d="M6.5 5h3.5v10H6.5M10 10h3.5"/>'
