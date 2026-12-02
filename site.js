@@ -100,3 +100,12 @@
   window.addEventListener('resize', queue);
   update();
 })();
+
+// A silent looping video (a post's video with autoplay and no controls). A phone can refuse to autoplay it, as an
+// iPhone in Low Power Mode does; then its controls come up, so a tap still plays it.
+(() => {
+  document.querySelectorAll('video[autoplay]').forEach((video) => {
+    const started = video.play && video.play();
+    if (started && started.catch) started.catch(() => { video.controls = true; });
+  });
+})();
