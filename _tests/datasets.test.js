@@ -372,14 +372,22 @@ test('without a script every topic shows, and a card’s link still opens its pr
   await close();
 });
 
-test('on a computer each topic is an island; on a phone one column and a preview that fits, nothing sideways', async () => {
+// (Dec 3, 2026: in the photo look, no islands: "the datasets and the waitlist are still not redesigned bro lock in")
+test('on a computer the parts sit on the page under the band, a hairline over each but the first; on a phone one column and a preview that fits, nothing sideways', async () => {
   const wide = await open({ viewport: { width: 1600, height: 1000 } });
-  const isles = await wide.page.locator('main > section').evaluateAll(ss => ss.map(s => {
-    const r = s.getBoundingClientRect(), cs = getComputedStyle(s);
-    return { id: s.id || s.className, w: Math.round(r.width), x: Math.round(r.x), radius: parseFloat(cs.borderTopLeftRadius) };
+  const parts = await wide.page.locator('.ph-body > section').evaluateAll(ss => ss.map(s => {
+    const r = s.getBoundingClientRect(), cs = getComputedStyle(s), w = s.querySelector('.ov-wrap'), line = getComputedStyle(w, '::before');
+    return { id: s.id || s.className, radius: parseFloat(cs.borderTopLeftRadius), bg: cs.backgroundColor, shadow: cs.boxShadow,
+      line: line.content !== 'none' && parseFloat(line.height) === 1, left: Math.round(w.getBoundingClientRect().x + parseFloat(getComputedStyle(w).paddingLeft)) };
   }));
-  assert.equal(isles.length, 13, 'the top, search, the 10 topics and the end');
-  for (const i of isles) assert.ok(i.w === 1280 && i.x === 160 && i.radius > 0, `${i.id}: an island (${i.w}, ${i.x}, ${i.radius})`);
+  assert.equal(parts.length, 13, 'the featured row, search, the 10 topics and the end');
+  for (const [i, p] of parts.entries()) {
+    assert.ok(p.radius === 0 && p.bg === 'rgba(0, 0, 0, 0)' && p.shadow === 'none', `${p.id}: on the page (${p.radius}, ${p.bg}, ${p.shadow})`);
+    assert.equal(p.line, i > 0, `${p.id}: ${i > 0 ? 'a hairline over it' : 'none over the first'}`);
+    assert.equal(p.left, parts[0].left, `${p.id}: lined up`);
+  }
+  const title = await wide.page.locator('h1').evaluate(h => Math.round(h.getBoundingClientRect().x));
+  assert.equal(title, parts[0].left, 'under the band’s title');
   const cols = await wide.page.locator('#coding .ds-card').evaluateAll(cs => new Set(cs.slice(0, 6).map(c => Math.round(c.getBoundingClientRect().x))).size);
   assert.equal(cols, 3, 'three sets to a row');
   await wide.close();

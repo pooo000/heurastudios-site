@@ -11,6 +11,10 @@ kramdown:
   input: GFM
   hard_wrap: false
 defaults:
+  # every page in the photo look (Dec 3, 2026: the whole site; a page gets the old capsule header and pipeline footer
+  # only if its front matter says look: classic)
+  - scope: { path: "" }
+    values: { look: photo }
   - scope: { path: "", type: posts }
     values: { layout: post, look: photo, css: [/blog.css] }
 

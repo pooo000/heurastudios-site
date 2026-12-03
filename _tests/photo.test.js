@@ -1,6 +1,6 @@
 // The photo look (Ryan, Dec 2, 2026: "rebuild the new heurastudios landing site based on the new corantic site look";
-// the home page, look: photo): the redesign canvas's, as Heura Studios. (Since Dec 3 the Tools page, the blog and the
-// legal pages have it too, opening with a band in place of the hero: band.test.js.)
+// the home page, look: photo): the redesign canvas's, as Heura Studios. (Since Dec 3 every page has it, the others
+// opening with a band in place of the hero: band.test.js.)
 // - The mountains photograph behind the header and the hero, on every screen, fading out at its foot so the recording
 //   floats over the lake; nothing fixed behind the page. A phone or a tablet gets a smaller copy (1280 x 720).
 // - Under the hero, the sections: on a computer islands on the grey (the Studio canvas's, #f3f3f3, #0c0c0c in dark), as
@@ -54,19 +54,17 @@ function share(shot, x, color, y0 = 0, y1 = shot.height - 1) {
   return n / (y1 - y0 + 1);
 }
 
-test('the home page has the photo look: its own header and footer, and the root marked for it; so do the Tools page, the blog and the legal pages (band.test.js), and no other page', async () => {
+test('every page has the photo look: its own header and footer, and the root marked for it (the home page’s hero here; the others’ band in band.test.js)', async () => {
   const { page, errors, close } = await open(1280);
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ov-photo')), true);
-  assert.equal(await page.locator('header.ph-top').count(), 1);
-  assert.equal(await page.locator('footer.ph-foot').count(), 1);
-  assert.equal(await page.locator('.ov-top, .ov-foot, .ov-pipe').count(), 0, 'not the capsule header or the pipeline footer');
-  assert.equal(await page.locator('link[rel="stylesheet"][href="/photo.css"]').count(), 1);
   assert.deepEqual(errors, []);
-  for (const path of ['/datasets/', '/asteria/', '/waitlist/', '/openai-fine-tuning/']) {
+  for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/blog/sleep-training/', '/privacy/', '/terms/', '/asteria/',
+    '/waitlist/', '/openai-fine-tuning/']) {
     await page.goto(server.url + path);
-    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ov-photo')), false, path);
-    assert.equal(await page.locator('.ph-top, .ph-foot, link[href="/photo.css"]').count(), 0, path);
-    assert.equal(await page.locator('header.ov-top').count(), 1, path);
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ov-photo')), true, path);
+    assert.equal(await page.locator('header.ph-top').count(), 1, path);
+    assert.equal(await page.locator('footer.ph-foot').count(), 1, path);
+    assert.equal(await page.locator('.ov-top, .ov-foot, .ov-pipe').count(), 0, `${path}: not the capsule header or the pipeline footer`);
+    assert.equal(await page.locator('link[rel="stylesheet"][href="/photo.css"]').count(), 1, path);
   }
   await close();
 });

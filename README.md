@@ -127,14 +127,15 @@ Manage deployments > Edit > Version: New version. The `/exec` URL stays the same
 If the front matter is broken (a missing `---`, or a title containing a colon but no quotes), GitHub emails the
 error and the site keeps its last good version. Fix the file and commit again.
 
-## The photo look (the home page, the Tools page, the blog, the legal pages)
+## The photo look (every page)
 
 Since Dec 2, 2026 the home page has the look of the "Corantic redesign" canvas (claude.ai, Main.dc.html), as Heura
 Studios (Ryan: "rebuild the new heurastudios landing site based on the new corantic site look", then "change the
-header just to training agents without machine learning specialist"); since Dec 3 the Tools page, the blog and its
-posts, and the legal pages have it too (Ryan: "use the design skill and redesign the tools page and blog page and
-legal pages", then "remove the floating islands for these"). `look: photo` in a page's front matter turns it on (posts
-get it from `_config.yml`'s defaults): `_layouts/default.html` marks the root (`html.ov-photo`) and puts
+header just to training agents without machine learning specialist"); since Dec 3 every page has it (Ryan: "use the
+design skill and redesign the tools page and blog page and legal pages", then "remove the floating islands for these",
+then "the datasets and the waitlist are still not redesigned bro lock in"). `look: photo` turns it on, and
+`_config.yml` gives it to every page by default (`look: classic` would bring back the old capsule header, pipeline
+footer and islands on the fixed photograph, still in `site.css`, `_includes/header.html` and `footer.html`, unused): `_layouts/default.html` marks the root (`html.ov-photo`) and puts
 `_includes/photo-header.html` and `photo-footer.html` in place of the shared header and footer, and
 `_includes/head.html` adds `photo.css` and preloads a phone-sized copy of the photograph. The header and the footer
 underline the page you're on (front matter `current`).
@@ -167,6 +168,11 @@ underline the page you're on (front matter `current`).
   - **Legal:** the title and the page's description (an earlier version's note instead, frosted); the document's
     twelve numbered sections as its contents, beside the words and staying in view from 1100px, folded at the top
     under that. The pipeline wires that ran beside the titles (Nov 2026) went with the old look.
+  - **Datasets:** the title, the lead and the numbers in the band; the featured row, search and the topics (a hairline
+    over each) and the ask on the page. **Asteria:** the report's line, the title, the lead and Join the waitlist in
+    the band; the report and the two ways in below. **The migration page:** its line, title, lead and buttons in the
+    band; the dates, the converter and the steps below. **The old waitlist:** the title and the lead in the band; the
+    form and the sample chat below. Sections under a band take `.ph-sec`: a hairline over each but the first.
 
 `_tests/photo.test.js` checks the look; `band.test.js` the other pages' band, its legibility and that there are no
 islands under it; `home.test.js` the hero's words, buttons, legibility on the photograph and the recording.
@@ -195,14 +201,10 @@ islands under it; `home.test.js` the hero's words, buttons, legibility on the ph
   Arche. (corantic.com's, the new name's preview, came from a copy with the name changed.) Pruning's small model is
   the stand-in's, as the page's small print says the runs are simulated. The old pipeline Studio's tools (Grounding to
   Playground, Oct 29) were made with `_tools/record-tools.py`; their clips are in the history.
-- **Side margins and the sheet** (the pages not in the photo look): on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
-  margins and stays still while the page scrolls (`body::before` in `site.css`, fixed), and the column is a sheet
-  on it, the page's color with an edge (`main::before`). The header covers only the column, as the sheet's top
-  (`.ov-top::before`), so beside it the canvas runs up to the top of the screen.
-- **The footer is a pipeline** (`_includes/footer.html`, styled in `site.css`): its sections are Studio nodes on
-  the Studio's dark canvas, wired in order and across. Wires that pass a node run under or over it (`.ov-lane`);
-  the nodes sit at fixed heights, so moving one means moving its wires' ends too. On a phone the nodes stack.
-  `_tests/margins.test.js` checks all of this.
+- **The old look** (`look: classic`, no page uses it since Dec 3, 2026): side margins with the fixed photograph and
+  islands on it (`body::before` in `site.css`), the capsule header (`_includes/header.html`) and the footer as a
+  pipeline of Studio nodes (`_includes/footer.html`). Its tests (margins, the capsule, the pipeline footer) went with
+  it; the history has them.
 - **Logo and icons** (`favicon.*`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png`): all drawn from one
   drawing in `_tools/make-logo.py`. Run `python3 _tools/make-logo.py` (add `--card` to also update the link-preview
   card). If the drawing changes, update the inline SVG in `_includes/logo.html` to match. The tests check that.

@@ -1,15 +1,13 @@
-/* Heura Asteria's page (/asteria/): the overview (three facts) and the waitlist's two ways in, with an account (first
-   in line) or without one (the form). Each section an island on a computer, like every page; black and white only. */
+/* Heura Asteria's page (/asteria/), in the photo look (Dec 3, 2026): the band over the mountains with the report's line,
+   the title, the lead and Join the waitlist (photo.css); then the report (the summary, the rest fading out under it
+   until Read more) and the waitlist's two ways in, with an account (first in line) or without one (the form), on the
+   page itself. Black and white only. */
 
-/* ---- the report (the top island): the summary, then the rest fading out under it until Read more */
-.as-hero { padding-top: clamp(32px, 4vw, 64px); }   /* (on a computer the island's padding is its top) */
-.as-kicker { margin: 0 0 14px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
-.as-lead { margin-top: clamp(14px, 1.2vw, 18px); }
-.as-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px, 2.4vw, 32px); }
-.as-summary { margin: clamp(22px, 2.4vw, 30px) 0 0; padding-left: 20px; max-width: 62em; font-size: 14.5px; line-height: 1.6; }
+/* ---- the report: the summary, then the rest fading out under it until Read more */
+.as-summary { margin: 0; max-width: 62em; font-size: 14.5px; line-height: 1.6; }
 .as-summary li + li { margin-top: 8px; }
 .as-more { margin-top: clamp(28px, 3vw, 40px); }
-.as-more h2 { margin: clamp(28px, 3vw, 40px) 0 10px; font-size: clamp(19px, .6vw + 14px, 23px); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.as-more h2 { margin: clamp(28px, 3vw, 40px) 0 10px; font-size: clamp(19px, .6vw + 14px, 23px); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; }
 .as-more h2:first-child { margin-top: 0; }
 .as-more p, .as-more ul { max-width: 62em; font-size: 14.5px; line-height: 1.6; text-wrap: pretty; }
 .as-more p { margin: 0 0 12px; }
@@ -17,7 +15,7 @@
 .as-more li + li { margin-top: 6px; }
 .as-more .as-note { margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }
 .as-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-/* folded (asteria.js adds .is-folded): a short look, fading out into the island, and Read more under it */
+/* folded (asteria.js adds .is-folded): a short look, fading out into the page, and Read more under it */
 .as-more.is-folded {
   max-height: 260px; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
@@ -36,12 +34,12 @@
 .as-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
 .as-table th, .as-table td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .as-table tr:last-child th, .as-table tr:last-child td { border-bottom: 0; }
-.as-table thead th, .as-table tbody th { font-weight: 700; background: var(--panel); }
+.as-table thead th, .as-table tbody th { font-weight: 400; background: var(--panel); }
 .as-table td { min-width: 11em; }
 .as-table tbody th { width: 13em; min-width: 9em; }
 
 /* ---- the two ways in */
-.as-join { scroll-margin-top: calc(var(--header) + 16px); }
+.as-join { scroll-margin-top: 24px; }   /* (Join the waitlist lands it 24px under the top: no header stays up there) */
 .as-join .ov-h2 { margin: 0; }
 .as-ways {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(12px, 1.4vw, 20px);
@@ -52,7 +50,7 @@
   padding: clamp(18px, 1.8vw, 26px); border: 1px solid var(--edge); border-radius: clamp(14px, 1.4vw, 18px);
   background: var(--panel);
 }
-.as-way h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.as-way h3 { margin: 0; font-size: 19px; font-weight: 400; line-height: 1.3; letter-spacing: -.02em; }
 .as-way > p { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
 .as-way-account { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .as-way-account > p, .as-way-account .as-fine { color: color-mix(in srgb, var(--page) 72%, var(--ink)); }
@@ -60,7 +58,7 @@
 .as-way-account .ov-btn-quiet { background: transparent; color: var(--page); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--page) 45%, var(--ink)); }
 .as-way-account p.as-badge {
   display: inline-block; margin: 0 0 14px; padding: 5px 10px; border-radius: 999px;
-  background: var(--page); color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.2;
+  background: var(--page); color: var(--ink); font-size: 12px; font-weight: 400; line-height: 1.2;
 }
 .as-way-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .as-fine { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
@@ -69,8 +67,8 @@
 /* ---- the form (without an account) */
 .as-form { display: grid; gap: 18px; margin-top: 22px; }
 .as-field { display: grid; gap: 8px; }
-.as-field label, .as-gpu legend { font-size: 14px; font-weight: 700; line-height: 1.3; }
-.as-optional { font-weight: 400; color: var(--ink-2); }
+.as-field label, .as-gpu legend { font-size: 14px; font-weight: 400; line-height: 1.3; }
+.as-optional { color: var(--ink-2); }
 .as-field input, .as-field textarea {
   display: block; width: 100%; margin: 0; padding: 0 14px; border: 1px solid var(--field); border-radius: 12px;
   background: var(--page); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4;
@@ -87,17 +85,12 @@
 .as-gpu label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14.5px; cursor: pointer; }
 .as-gpu input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 .as-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-.as-error { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--bad); }
+.as-error { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--bad); }
 .as-error:empty { display: none; }
 .as-submit { width: 100%; }
 .as-submit[disabled] { opacity: .6; cursor: progress; }
 .as-form .as-fine { margin-top: -4px; }
 .as-done { margin-top: 22px; outline: none; }
-.as-done h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.as-done h3 { margin: 0; font-size: 17px; font-weight: 400; }
 .as-done p { margin: 8px 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 
-/* phones and tablets: the site's own padding (no islands under 1024px) */
-@media (max-width: 1023px) {
-  .as-main > section { padding: clamp(36px, 8vw, 56px) 0 0; }
-  .as-main > section:last-child { padding-bottom: clamp(48px, 10vw, 72px); }
-}

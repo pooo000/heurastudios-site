@@ -1,5 +1,6 @@
 ---
 layout: default
+look: photo
 title: "Heura Asteria waitlist"
 description: "Heura Asteria: Heura’s GPU models in three sizes, 2B, 10B and 50B. The report, and the waitlist. People with a Heura Studios account get it first."
 og_title: "Heura Asteria: join the waitlist"
@@ -21,15 +22,29 @@ js: [/asteria/asteria.js]
 <main id="main" class="as-main">
   {%- comment -%}
     The report (Ryan, Nov 24: "have that thing as a floating island at the top ... the summary at the top and then it
-    fades and you can click on it and theres read more"): the public part of the doc "Heura Asteria: specs and how it
+    fades and you can click on it and theres read more"; no islands since Dec 3): the public part of the doc "Heura Asteria: specs and how it
     compares to Arche" (its costs and open questions stay internal). The summary shows; the rest fades out under it
     until Read more (asteria.js; without JavaScript it all shows).
   {%- endcomment %}
-  <section class="as-hero as-report" aria-labelledby="as-title">
+  {%- comment -%}
+    In the photo look since Dec 3, 2026 (Ryan: "the datasets and the waitlist are still not redesigned bro lock in"): the
+    band over the mountains with the report's line, the title, the lead and Join the waitlist; then the report and the
+    two ways in on the page itself, a hairline over the second.
+  {%- endcomment %}
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <p class="ph-band-kicker as-kicker">Coming soon to Heura Studios · Report, November 24, 2026</p>
+      <h1 id="as-title" class="ph-band-title">Heura Asteria</h1>
+      <p class="ov-lead ph-band-lead as-lead">Heura’s GPU models, in three sizes: 2B, 10B and 50B. Training moves off the CPU and onto data-center GPUs, and you pick the size each agent needs.</p>
+      <div class="ph-acts as-acts">
+        <a class="ov-btn ov-btn-primary ph-btn" href="#join">Join the waitlist</a>
+      </div>
+    </div>
+  </div>
+  <div class="ph-body">
+  <section class="ph-sec as-hero as-report" aria-labelledby="as-title">
     <div class="ov-wrap">
-      <p class="as-kicker">Coming soon to Heura Studios · Report, November 24, 2026</p>
-      <h1 id="as-title" class="ov-display">Heura Asteria</h1>
-      <p class="ov-lead as-lead">Heura’s GPU models, in three sizes: 2B, 10B and 50B. Training moves off the CPU and onto data-center GPUs, and you pick the size each agent needs.</p>
       <ul class="as-summary">
         <li><strong>Why:</strong> Heura Arche trains and answers on our server’s CPU in 32-bit, so a small 3-round training takes about 6 hours and an answer about 90 seconds. A data-center GPU does the same math roughly 260 to 4,000 times faster at peak.</li>
         <li><strong>The sizes:</strong> 2B for fast, simple agents that can run on a laptop; 10B for most business agents; 50B for the hardest work, on data-center GPUs.</li>
@@ -103,14 +118,10 @@ js: [/asteria/asteria.js]
         <p class="as-note">Sources: <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf" rel="noopener">NVIDIA T4 datasheet</a>, <a href="https://www.nvidia.com/en-us/data-center/h100.html" rel="noopener">NVIDIA H100</a>, <a href="https://inferencex.semianalysis.com/chips/h100" rel="noopener">SemiAnalysis H100 specs</a> (989 TFLOPS is the dense bfloat16 figure), <a href="https://arxiv.org/abs/2511.21631v1" rel="noopener">Qwen3-VL technical report</a>. Our own figures come from the Studio’s server and our training runs, November 2026.</p>
       </div>
       <button class="as-more-btn" type="button" aria-controls="as-more" aria-expanded="true" hidden>Show less</button>
-
-      <div class="as-acts">
-        <a class="ov-btn ov-btn-primary" href="#join">Join the waitlist</a>
-      </div>
     </div>
   </section>
 
-  <section class="as-join" id="join" aria-labelledby="as-join-title">
+  <section class="ph-sec as-join" id="join" aria-labelledby="as-join-title">
     <div class="ov-wrap">
       <h2 id="as-join-title" class="ov-h2">Join the waitlist</h2>
       <p class="ov-section-lead">Two ways in. People with a Heura Studios account get Asteria first, in the order they joined.</p>
@@ -170,4 +181,5 @@ js: [/asteria/asteria.js]
       </div>
     </div>
   </section>
+  </div>
 </main>

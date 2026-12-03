@@ -58,35 +58,10 @@ test('the mark is the drawing: five wires, no plugs, the bundle through the midd
   assert.match(MARK, /stroke="currentColor"/);
 });
 
-test('the mark is the ink: black on the light page, light on the dark one, beside the name and level with it', async () => {
-  for (const theme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1280, height: 860 } });
-    const page = await ctx.newPage();
-    await page.goto(server.url + '/datasets/');   // (a page with the capsule header; the photo look's is below)
-    const got = await page.locator('.ov-top .ov-logo').evaluate(a => {
-      const svg = a.querySelector('svg');
-      const r = svg.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(a.lastChild);
-      const t = range.getBoundingClientRect();
-      return { color: getComputedStyle(svg).color, text: getComputedStyle(a).color, w: r.width, h: r.height,
-        mid: r.top + r.height / 2, textMid: t.top + t.height / 2, gap: t.left - r.right };
-    });
-    assert.equal(got.color, got.text, `${theme}: the mark is the logo's ink`);
-    assert.equal(got.color, theme === 'light' ? 'rgb(0, 0, 0)' : 'rgb(245, 245, 245)', theme);
-    assert.equal(got.w, 24);
-    assert.ok(Math.abs(got.h - 21.95) < 0.02, `height ${got.h}`);
-    assert.ok(Math.abs(got.mid - got.textMid) < 2, `${theme}: level with the name (${got.mid} vs ${got.textMid})`);
-    assert.ok(got.gap > 8 && got.gap < 12, `${theme}: 10px from the name, got ${got.gap}`);
-    await ctx.close();
-  }
-});
-
-// The photo look's header and footer (the home page since Dec 2; the Tools page, the blog and the legal pages since
-// Dec 3): the same mark, larger, as the redesign canvas has its logo: 26px beside the name in Light 19px over the
+// The photo look's header and footer (the home page since Dec 2; every page since Dec 3): the same mark, larger, as the redesign canvas has its logo: 26px beside the name in Light 19px over the
 // photograph, 32px beside it at 23px in the footer; the mark in the name's ink (black on the light page, light on the
 // dark one; always light in the footer), level with it.
-for (const path of ['/', '/tools/', '/blog/heura-eval-004/', '/terms/']) test(`on ${path} (the photo look) the mark is larger, in the ink, beside the name in Light and level with it`, async () => {
+for (const path of ['/', '/tools/', '/datasets/', '/blog/heura-eval-004/', '/terms/', '/waitlist/']) test(`on ${path} (the photo look) the mark is larger, in the ink, beside the name in Light and level with it`, async () => {
   for (const theme of ['light', 'dark']) {
     const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1280, height: 860 } });
     const page = await ctx.newPage();

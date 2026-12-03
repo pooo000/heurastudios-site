@@ -1,14 +1,14 @@
 // The band (Dec 3, 2026, Ryan: "use the design skill and redesign the tools page and blog page and legal pages", then
-// "remove the floating islands for these"): the Tools page, the blog and its posts, and the legal pages (each version)
-// have the photo look (photo.test.js has the home page's), opening on the mountains photograph, the header and the page's
+// "remove the floating islands for these", then "the datasets and the waitlist are still not redesigned bro lock in"):
+// every page but the home page (photo.test.js has its hero) opens on the mountains photograph, the header and the page's
 // title over it, as the home page's hero does; the photograph fades out at the band's foot. Under the band, no islands:
 // the page's own color from edge to edge, on every screen, its column lined up with the band's words.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch, readPng } = require('./helpers');
 
-const BANDS = ['/tools/', '/blog/', '/blog/sleep-training/', '/blog/heura-eval-004/', '/privacy/', '/terms/', '/privacy/2026-10-15/',
-  '/terms/2026-11-18/'];
+const BANDS = ['/tools/', '/datasets/', '/blog/', '/blog/sleep-training/', '/blog/heura-eval-004/', '/privacy/', '/terms/',
+  '/privacy/2026-10-15/', '/terms/2026-11-18/', '/asteria/', '/waitlist/', '/openai-fine-tuning/'];
 const PAGE = { light: 255, dark: 0 };   // the page's own color, a channel
 
 let server, browser;
@@ -68,7 +68,7 @@ test('each has the photo look’s header and footer, the root marked for it, and
 });
 
 test('the photograph: behind the header and the title from the top of the page, edge to edge, fading out at the band’s foot; one copy fetched, nothing fixed behind the page', async () => {
-  for (const path of ['/tools/', '/blog/', '/blog/sleep-training/', '/privacy/']) {
+  for (const path of ['/tools/', '/datasets/', '/blog/', '/blog/sleep-training/', '/privacy/', '/asteria/']) {
     for (const [width, height] of [[1600, 1000], [1024, 768], [768, 1024], [390, 844]]) {
       for (const scheme of ['light', 'dark']) {
         const { page, fetched, close } = await open(path, width, height, scheme);
@@ -96,7 +96,7 @@ test('the photograph: behind the header and the title from the top of the page, 
 });
 
 test('under the band, no islands: the page’s own color from edge to edge, on every screen', async () => {
-  for (const path of ['/tools/', '/blog/', '/blog/heura-eval-004/', '/terms/']) {
+  for (const path of ['/tools/', '/datasets/', '/blog/', '/blog/heura-eval-004/', '/terms/', '/asteria/', '/waitlist/', '/openai-fine-tuning/']) {
     for (const [width, height] of [[1600, 1000], [1280, 900], [1024, 768], [390, 844]]) {
       for (const scheme of ['light', 'dark']) {
         const { page, close } = await open(path, width, height, scheme);
@@ -104,7 +104,7 @@ test('under the band, no islands: the page’s own color from edge to edge, on e
         const body = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
         assert.equal(body, scheme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)', `${at}: the page's color behind it all`);
         const flat = await page.evaluate(() => [...document.querySelectorAll('.ph-body, .ph-body > *, .ph-body > * > :is(section, article, div)')]
-          .filter(e => !e.matches('.tl-frame')).map(e => {
+          .filter(e => !e.matches('.tl-frame, .ov-chat')).map(e => {   // (a recording's frame; the waitlist's picture of a website)
             const cs = getComputedStyle(e);
             return [cs.borderTopLeftRadius, cs.boxShadow];
           }));
@@ -135,8 +135,9 @@ test('under the band, no islands: the page’s own color from edge to edge, on e
 });
 
 test('the band’s words line up with the column under them', async () => {
-  const under = { '/tools/': '.tl-group-name', '/blog/': '.bl-list time', '/blog/sleep-training/': '.bl-post > p',
-    '/privacy/': '.lg-toc, .lg-fold' };
+  const under = { '/tools/': '.tl-group-name', '/datasets/': '.ds-kicker', '/blog/': '.bl-list time',
+    '/blog/sleep-training/': '.bl-post > p', '/privacy/': '.lg-toc, .lg-fold', '/asteria/': '.as-summary',
+    '/waitlist/': '.wl-panel', '/openai-fine-tuning/': '.mg-dates' };
   for (const [path, sel] of Object.entries(under)) {
     for (const width of [1600, 1280, 1024, 768, 390]) {
       const { page, close } = await open(path, width);
@@ -154,7 +155,8 @@ test('the band’s words line up with the column under them', async () => {
 // ink on the dark veil. (home.test.js measures the home page's hero the same way.)
 for (const scheme of ['light', 'dark']) {
   test(`the words over the photograph read on it (${scheme})`, async () => {
-    for (const path of ['/tools/', '/blog/', '/blog/heura-eval-004/', '/privacy/', '/terms/2026-11-18/']) {
+    for (const path of ['/tools/', '/datasets/', '/blog/', '/blog/heura-eval-004/', '/privacy/', '/terms/2026-11-18/', '/asteria/',
+      '/waitlist/', '/openai-fine-tuning/']) {
       for (const [width, height] of [[1600, 1000], [1280, 860], [1024, 768], [768, 1024], [390, 844], [320, 700]]) {
         const { page, close } = await open(path, width, height, scheme);
         await photo(page);
@@ -196,8 +198,9 @@ for (const scheme of ['light', 'dark']) {
 }
 
 test('the header and the footer say which page you’re on, underlined', async () => {
-  for (const [path, header, footer] of [['/tools/', 'Tools', 'Tools'], ['/blog/', 'Blog', 'Blog'], ['/privacy/', null, 'Privacy Policy'],
-    ['/terms/', null, 'Terms of Service'], ['/blog/sleep-training/', null, null]]) {
+  for (const [path, header, footer] of [['/tools/', 'Tools', 'Tools'], ['/datasets/', 'Datasets', 'Datasets'], ['/blog/', 'Blog', 'Blog'],
+    ['/privacy/', null, 'Privacy Policy'], ['/terms/', null, 'Terms of Service'], ['/asteria/', 'Asteria waitlist', null],
+    ['/blog/sleep-training/', null, null], ['/waitlist/', null, null], ['/openai-fine-tuning/', null, null]]) {
     const { page, close } = await open(path);
     const marked = async (where) => page.locator(`${where} a[aria-current="page"]`).evaluateAll(as => as.map(a =>
       [a.textContent.trim(), getComputedStyle(a).textDecorationLine]));
@@ -229,5 +232,18 @@ test('without JavaScript the band, the title and the footer show', async () => {
     assert.equal(await page.locator('.ph-band h1').isVisible(), true, path);
     assert.equal(await page.locator('.ph-foot').isVisible(), true, path);
     await close();
+  }
+});
+
+// (from margins.test.js, retired with the old look on Dec 3)
+test('nothing scrolls sideways, on any page at any width, and no title wires anywhere', async () => {
+  for (const width of [320, 390, 1024, 1100, 1280, 1600, 2560]) {
+    for (const path of ['/', ...BANDS]) {
+      const { page, close } = await open(path, width, 900);
+      const at = `${path} at ${width}px`;
+      assert.equal(await page.locator('.ov-wires').count(), 0, `${at}: no title wires`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${at}: sideways`);
+      await close();
+    }
   }
 });

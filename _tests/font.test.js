@@ -3,9 +3,9 @@
 // Google Fonts at 400 and 700, upright and italic (the posts use italics). --sans and --serif both name it, so every
 // rule gets it whichever one it picks. Code in a post is monospace too. Since Dec 2, 2026 the home page (the photo look,
 // from the redesign canvas) sets every word in Light, 300, and says an error or a "sent" at 400; the stylesheet asks for
-// 300 too, and a browser only fetches a weight a page uses. Since Dec 3 the Tools page, the blog and the legal pages
-// have the photo look too: Light, with 400 where something stands out (a legal page's bold words, its table's first
-// column); the blog's own words stay DM Sans, 400 and 700.
+// 300 too, and a browser only fetches a weight a page uses. Since Dec 3 every page has the photo look: Light, with 400
+// where something stands out (a bold word, a card's or a field's name, a table's first column); the blog's own words
+// stay DM Sans, 400 and 700.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -86,8 +86,7 @@ test('every weight the styles ask for is one the page loads, 300, 400 or 700, so
       assert.ok(['300', '400', '700', 'inherit'].includes(value), `${f}: font-weight: ${value}`);
     }
   }
-  // Light is the photo look's (photo.css) and nothing else's
-  for (const f of sheets.filter(f => f !== 'photo.css')) assert.doesNotMatch(read(f), /font-weight:\s*300/, f);
+  // (Light, 300, is every page's since Dec 3, 2026: the photo look's, set once on the body in photo.css)
 });
 
 // every element with words of its own, and every field: its font and its weight as the page computes them (the weights
@@ -119,8 +118,9 @@ async function checkWords(url, p, weights = ['400', '700']) {
   }
 }
 
-test('every word on every page is set in Roboto Mono, at 400 or 700; in the photo look, Light', async () => {
-  for (const p of ['/datasets/', '/waitlist/', '/asteria/']) await checkWords(server.url, p);
+test('every word on every page is set in Roboto Mono, in the photo look’s Light (300) and 400 where something stands out', async () => {
+  // (a card's or a form's names, a table's heads, an error: 400)
+  for (const p of ['/datasets/', '/waitlist/', '/asteria/', '/openai-fine-tuning/']) await checkWords(server.url, p, PHOTO);
   const home = await checkWords(server.url, '/', PHOTO);
   const heavier = home.filter(w => w.weight !== '300').map(w => w.what);
   assert.deepEqual(heavier, ['h3 “Inquiry sent”', 'p “Suggestion sent”'], 'Light but for what says a form went');

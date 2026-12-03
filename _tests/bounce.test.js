@@ -2,18 +2,14 @@
 // so like when i scroll up theres still the black part"; Nov 15, the bottom: "The bottom is kina cooked too bro fix
 // that gap too"; Nov 16, on a computer: "floating islands for text and make everything else just the background").
 // Chromium bounces as a Mac's trackpad does with ElasticOverscroll on: a finger dragged on past an end pulls the page
-// on with it, and it springs back when the finger lifts. What the pull uncovers: on a phone or a tablet, past the top
-// the page's own color, past the end the footer's dark canvas, all the way across, never the page's color under the
-// dark footer; on a computer, the picture that's the background of it all, as it is behind the islands. (The pages in
-// the photo look, the home page since Dec 2, 2026 and the Tools page, the blog and the legal pages since Dec 3, have
-// nothing fixed behind them: past the top the photograph's veiled sky, past the end the footer's near black, on every
-// screen.)
+// on with it, and it springs back when the finger lifts. What the pull uncovers, since every page has had the photo look
+// (Dec 3, 2026): past the top the photograph's veiled sky, past the end the footer's near black, on every screen,
+// never the page's color under the dark footer. (Until then the other pages had a picture fixed behind them.)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { startServer, readPng } = require('./helpers');
 
-const PAGE = { light: 255, dark: 0 };   // the page's own color, a channel
 const FOOT = 12;                        // the footer's canvas, #0c0c0c
 
 let server, browser;
@@ -76,51 +72,12 @@ function all(shot, x, y0, y1, color) {
   return true;
 }
 
-// Whether rows y0 to y1 (both in) of column x are the picture, as it is with nothing over it (to within 3)
-function picture(shot, alone, x, y0, y1) {
-  for (let y = y0; y <= y1; y++) {
-    const a = shot.rgb(x, y), b = alone.rgb(x, y);
-    if (a.some((v, i) => Math.abs(v - b[i]) > 3)) return false;
-  }
-  return true;
-}
-
-test('pulled on past its end: on a phone or a tablet, more footer all the way across; on a computer, the picture', async () => {
-  for (const [width, height] of [[1600, 1000], [1280, 900], [768, 1024], [390, 844]]) {
-    const computer = width >= 1024;
-    for (const scheme of ['light', 'dark']) {
-      const { shot, moved, alone } = await pull('/datasets/', width, height, scheme, 'end');
-      const at = `${width} ${scheme}`;
-      assert.ok(moved >= 10, `${at}: the page bounced (${moved}px; Chromium's ElasticOverscroll)`);
-      for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
-        if (computer) assert.ok(picture(shot, alone, x, height - moved + 2, height - 1), `${at}: the picture under the page at x ${x}`);
-        else assert.ok(all(shot, x, height - moved + 2, height - 1, FOOT), `${at}: footer under the page at x ${x}`);
-      }
-    }
-  }
-});
-
-test('pulled on past its top: on a phone or a tablet, the page’s own color; on a computer, the picture', async () => {
-  for (const [width, height] of [[1600, 1000], [1024, 768], [390, 844]]) {
-    const computer = width >= 1024;
-    for (const scheme of ['light', 'dark']) {
-      const { shot, moved, alone } = await pull('/datasets/', width, height, scheme, 'top');
-      const at = `${width} ${scheme}`;
-      assert.ok(moved >= 10, `${at}: the page bounced (${moved}px; Chromium's ElasticOverscroll)`);
-      for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
-        if (computer) assert.ok(picture(shot, alone, x, 0, moved - 3), `${at}: the picture above the page at x ${x}`);
-        else assert.ok(all(shot, x, 0, moved - 3, PAGE[scheme]), `${at}: the page's color above it at x ${x}`);
-      }
-    }
-  }
-});
-
-// The photo look (the home page, and since Dec 3 the Tools page, the blog and the legal pages): nothing is fixed behind
-// it, so a pull uncovers the root's color, which follows the page: in its upper half the photograph's sky as its veil
-// leaves it, in its lower half the footer's near black.
+// The photo look (every page since Dec 3, 2026): nothing is fixed behind it, so a pull uncovers the root's color, which
+// follows the page: in its upper half the photograph's sky as its veil leaves it, in its lower half the footer's near
+// black.
 const SKY = { light: { wide: 221, narrow: 236 }, dark: { wide: 81, narrow: 81 } };   // a channel (photo.css)
 const PHOTO = [['/', [[1600, 1000], [1280, 900], [768, 1024], [390, 844]]], ['/tools/', [[1440, 900], [390, 844]]],
-  ['/privacy/', [[1280, 900]]]];
+  ['/privacy/', [[1280, 900]]], ['/datasets/', [[1280, 900]]]];
 test('the photo look pulled on past its end: the footer’s near black, all the way across, on every screen', async () => {
   for (const [path, sizes] of PHOTO) for (const [width, height] of sizes) {
     for (const scheme of ['light', 'dark']) {
@@ -136,7 +93,7 @@ test('the photo look pulled on past its end: the footer’s near black, all the 
 
 test('the photo look pulled on past its top: the photograph’s sky, as its veil leaves it, all the way across', async () => {
   for (const [path, sizes] of [['/', [[1600, 1000], [1024, 768], [768, 1024], [390, 844]]], ['/tools/', [[1440, 900], [390, 844]]],
-    ['/blog/', [[1280, 900]]]]) for (const [width, height] of sizes) {
+    ['/blog/', [[1280, 900]]], ['/asteria/', [[1280, 900]]]]) for (const [width, height] of sizes) {
     for (const scheme of ['light', 'dark']) {
       const { shot, moved } = await pull(path, width, height, scheme, 'top');
       const at = `${path} ${width} ${scheme}`, sky = SKY[scheme][width > 860 ? 'wide' : 'narrow'];

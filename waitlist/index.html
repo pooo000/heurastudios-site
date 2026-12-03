@@ -1,20 +1,31 @@
 ---
 layout: default
+look: photo
 title: "Join the waitlist"
 description: "Join the Heura Studios waitlist and get an email when the beta opens."
 og_title: "Join the Heura Studios waitlist"
 og_description: "Build your company's own AI. No code. Get an email when the Heura Studios beta opens."
-reveal: true
 css: [/waitlist/waitlist.css]
 js: [/waitlist/waitlist.js]
 ---
-<main class="wl-main">
+{%- comment -%}
+  The old waitlist page (kept for old links), in the photo look since Dec 3, 2026 (Ryan: "the datasets and the waitlist
+  are still not redesigned bro lock in"): the title and the lead in the band over the mountains; then the form, and
+  beside it on a computer the sample chat a Heura Studios agent puts on a website.
+{%- endcomment -%}
+<main id="main" class="wl-main">
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <h1 class="ph-band-title wl-title" id="wl-title">Join the waitlist</h1>
+      <p class="ph-band-lead wl-lead">Heura Studios opens to beta testers soon. Leave your work email and company, and you’ll get an email when it’s your turn.</p>
+    </div>
+  </div>
+  <div class="ph-body">
   <div class="ov-wrap wl-grid">
     <div class="wl-panel">
       {%- comment -%} Posts to the Apps Script in _backend/ (form.js sends it with fetch; without JS it posts normally). {%- endcomment %}
-      <form id="wl-form" class="wl-form" action="{{ site.form_endpoint }}" method="post" novalidate>
-        <h1 class="wl-title" data-reveal>Join the waitlist</h1>
-        <p class="wl-lead" data-reveal style="--d:.1s">Heura Studios opens to beta testers soon. Leave your work email and company, and you’ll get an email when it’s your turn.</p>
+      <form id="wl-form" class="wl-form" action="{{ site.form_endpoint }}" method="post" novalidate aria-labelledby="wl-title">
         <div class="wl-fields">
           <div class="wl-field">
             <label for="wl-email">Work email</label>
@@ -37,8 +48,8 @@ js: [/waitlist/waitlist.js]
       </form>
 
       <section class="wl-done" id="wl-done" tabindex="-1" aria-labelledby="wl-done-title" hidden>
-        <h1 id="wl-done-title" class="wl-title">You’re on the waitlist</h1>
-        <p class="wl-lead" id="wl-done-text"></p>
+        <h2 id="wl-done-title" class="wl-done-title">You’re on the waitlist</h2>
+        <p class="wl-done-text" id="wl-done-text"></p>
         <a class="ov-btn ov-btn-quiet wl-home" href="/">Back to home</a>
       </section>
     </div>
@@ -54,5 +65,6 @@ js: [/waitlist/waitlist.js]
         </button>
       </div>
     </div>
+  </div>
   </div>
 </main>

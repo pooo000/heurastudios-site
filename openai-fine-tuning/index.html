@@ -1,5 +1,6 @@
 ---
 layout: default
+look: photo
 title: "Moving off OpenAI fine-tuning"
 description: "OpenAI stops new fine-tuning jobs on January 6, 2027. Convert your OpenAI training file to a Heura Studios CSV in your browser and train your own agent, without a machine learning specialist."
 og_title: "Moving off OpenAI fine-tuning"
@@ -16,15 +17,26 @@ js: [/openai-fine-tuning/migrate.js]
   1,000 rows an import, 5,000 an AI, questions up to 2,000 characters, answers up to 4,000.
 {%- endcomment -%}
 <main id="main" class="mg-main">
-  <section class="mg-hero" aria-labelledby="mg-title">
-    <div class="ov-wrap">
-      <p class="mg-kicker">For teams who fine-tuned on OpenAI</p>
-      <h1 id="mg-title" class="ov-display">Moving off OpenAI fine-tuning</h1>
-      <p class="ov-lead mg-lead">OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Heura Studios and keep training your own agent, without a machine learning specialist.</p>
-      <div class="mg-acts">
-        <a class="ov-btn ov-btn-primary" href="#convert">Convert your file</a>
-        <a class="ov-btn ov-btn-quiet" href="{{ site.app_url }}/signup">Start training</a>
+  {%- comment -%}
+    In the photo look since Dec 3, 2026 (Ryan: "the datasets and the waitlist are still not redesigned bro lock in"):
+    the band over the mountains with the line over the title, the title, the lead and the two buttons; then the dates,
+    the converter and the steps on the page itself, a hairline over each but the first.
+  {%- endcomment %}
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <p class="ph-band-kicker mg-kicker">For teams who fine-tuned on OpenAI</p>
+      <h1 id="mg-title" class="ph-band-title">Moving off OpenAI fine-tuning</h1>
+      <p class="ov-lead ph-band-lead mg-lead">OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Heura Studios and keep training your own agent, without a machine learning specialist.</p>
+      <div class="ph-acts mg-acts">
+        <a class="ov-btn ov-btn-primary ph-btn" href="#convert">Convert your file</a>
+        <a class="ov-btn ph-btn ph-btn-glass" href="{{ site.app_url }}/signup">Start training</a>
       </div>
+    </div>
+  </div>
+  <div class="ph-body">
+  <section class="ph-sec mg-hero" aria-label="What changes, and when">
+    <div class="ov-wrap">
       <dl class="mg-dates">
         <div>
           <dt>January 6, 2027</dt>
@@ -43,7 +55,7 @@ js: [/openai-fine-tuning/migrate.js]
     </div>
   </section>
 
-  <section class="mg-convert" id="convert" aria-labelledby="mg-convert-title">
+  <section class="ph-sec mg-convert" id="convert" aria-labelledby="mg-convert-title">
     <div class="ov-wrap">
       <h2 id="mg-convert-title" class="ov-h2">Convert your training file</h2>
       <p class="ov-section-lead">Drop in the .jsonl file you fine-tuned with. You get a question,answer CSV the Studio imports, and your system message to use as the agent’s script. The file never leaves your browser.</p>
@@ -90,7 +102,7 @@ js: [/openai-fine-tuning/migrate.js]
     </div>
   </section>
 
-  <section class="mg-steps" aria-labelledby="mg-steps-title">
+  <section class="ph-sec mg-steps" aria-labelledby="mg-steps-title">
     <div class="ov-wrap">
       <h2 id="mg-steps-title" class="ov-h2">Then train it in Heura Studios</h2>
       <ol class="mg-step-list">
@@ -129,4 +141,5 @@ js: [/openai-fine-tuning/migrate.js]
       <p class="mg-fine">A conversation with several turns becomes one row per reply, each with the question just before it. If a GPT model wrote your answers, check OpenAI’s terms before training another model on them: they limit using its output to build other models. The answers your own team wrote are yours to train on.</p>
     </div>
   </section>
+  </div>
 </main>

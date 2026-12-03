@@ -169,6 +169,19 @@
   max-width: 36ch; margin-top: 22px; font-size: clamp(18px, 1.4vw + 8px, 26px); line-height: 1.35; letter-spacing: -.03em;
   color: var(--ink); text-wrap: pretty;
 }
+/* a line over the title, when a page has one (the migration page's, Asteria's), and the page's buttons, left */
+.ph-band-kicker { margin-bottom: 18px; font-size: 13px; line-height: 1.45; }
+.ph-band .ph-acts { justify-content: flex-start; }
+@media (max-width: 599px) { .ph-band .ph-acts > .ph-btn { flex: 0 1 auto; } }
+/* the sections under a band (the Datasets page, Asteria's, the migration page): on the page itself, a hairline over each
+   but the first, lined up with the words */
+.ph-sec + .ph-sec { margin-top: clamp(56px, 7vw, 96px); }
+.ph-sec + .ph-sec > .ov-wrap::before {
+  content: ""; display: block; height: 1px; margin-bottom: clamp(36px, 4.4vw, 56px); background: var(--line);
+}
+/* a bold word in the photo look's Light: 400 (the blog's own words keep their 700) */
+:root.ov-photo :is(strong, b):not(.bl-main *) { font-weight: 400; }
+
 /* the page under the band: its own color (not the home's grey), its content in a plain wrapper (so nothing in it is an
    island, site.css), and room under it before the footer */
 :root.ov-photo body:has(.ph-band) { background: var(--page); }

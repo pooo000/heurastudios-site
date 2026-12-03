@@ -1,5 +1,6 @@
 ---
 layout: default
+look: photo
 title: "Datasets"
 description: "100 ready-made datasets for training a model in Heura Studios, from engineering, CAD and coding to languages: question,answer CSVs written by people and openly licensed."
 og_title: "Heura Studios Datasets"
@@ -11,8 +12,7 @@ js: [/datasets.js]
   The Datasets page (Ryan, Nov 18: "build a seperate tab on the heura studios site and have the dataset preview list of
   it, have like different slots for each topic and stuff something like https://www.argalabs.com/twins", then "have it
   as a seperate tab at the top"). The library the app's Datasets page has (app.heurastudios.com, #/datasets, behind
-  log-in): the title and a featured row, then search and the topics, then each topic on its own island, a card for
-  each set. A card opens its preview: three of its rows with their credits, how its rows were picked, its source and
+  log-in): the title and a featured row, then search and the topics, then each topic, a card for each set. A card opens its preview: three of its rows with their credits, how its rows were picked, its source and
   license. Downloads stay in the app. The sets are _data/datasets.json (made from the app with
   _tools/make-datasets.py); the featured row and the topics' icons are _data/datasets_page.yml. datasets.js runs search,
   the topic filter and the previews (<dialog>); with no script every topic shows, and a card's link opens its preview
@@ -28,12 +28,18 @@ js: [/datasets.js]
 {%- endfor %}
 </svg>
 <main id="main" class="ds-main">
-  <section class="ds-hero" aria-labelledby="ds-title">
-    <div class="ov-wrap">
+  {%- comment -%}
+    In the photo look since Dec 3, 2026 (Ryan: "the datasets and the waitlist are still not redesigned bro lock in"): the
+    title, the lead and the numbers in the band over the mountains; then the featured row, search and the topics, each
+    topic under a hairline, and the ask, on the page itself (no islands).
+  {%- endcomment %}
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
       <div class="ds-hero-row">
         <div class="ds-hero-words">
-          <h1 id="ds-title" class="ov-display">Datasets</h1>
-          <p class="ov-lead ds-lead">Ready-made examples for training a model in Heura Studios.<br> One question,answer CSV each, up to 1,000 rows.<br> Written by people and openly licensed.</p>
+          <h1 id="ds-title" class="ph-band-title">Datasets</h1>
+          <p class="ov-lead ph-band-lead ds-lead">Ready-made examples for training a model in Heura Studios.<br> One question,answer CSV each, up to 1,000 rows.<br> Written by people and openly licensed.</p>
         </div>
         <dl class="ds-stats">
           <div><dt>Datasets</dt><dd>{{ lib.count }}</dd></div>
@@ -41,6 +47,11 @@ js: [/datasets.js]
           <div><dt>Topics</dt><dd>{{ lib.topics.size }}</dd></div>
         </dl>
       </div>
+    </div>
+  </div>
+  <div class="ph-body">
+  <section class="ph-sec ds-hero" aria-labelledby="ds-featured-title">
+    <div class="ov-wrap">
       <h2 class="ds-kicker" id="ds-featured-title">Featured</h2>
       <ul class="ds-featured" aria-labelledby="ds-featured-title">
 {%- for slug in site.data.datasets_page.featured %}
@@ -59,7 +70,7 @@ js: [/datasets.js]
     </div>
   </section>
 
-  <section class="ds-browse" id="all" aria-labelledby="ds-all-title">
+  <section class="ph-sec ds-browse" id="all" aria-labelledby="ds-all-title">
     <div class="ov-wrap">
       <div class="ds-browse-head">
         <div class="ds-browse-title">
@@ -86,7 +97,7 @@ js: [/datasets.js]
   </section>
 {%- for t in lib.topics %}
 
-  <section class="ds-topic" id="{{ t.id }}" data-topic="{{ t.id }}" aria-labelledby="ds-t-{{ t.id }}">
+  <section class="ph-sec ds-topic" id="{{ t.id }}" data-topic="{{ t.id }}" aria-labelledby="ds-t-{{ t.id }}">
     <div class="ov-wrap">
       <div class="ds-topic-head">
         <h2 class="ds-topic-name" id="ds-t-{{ t.id }}"><span class="ds-tile is-big" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" focusable="false"><use href="#ds-i-{{ t.id }}"/></svg></span>{{ t.name | escape }}</h2>
@@ -106,7 +117,7 @@ js: [/datasets.js]
   </section>
 {%- endfor %}
 
-  <section class="ds-ask" id="ask" aria-labelledby="ds-ask-title">
+  <section class="ph-sec ds-ask" id="ask" aria-labelledby="ds-ask-title">
     <div class="ov-wrap ds-ask-row">
       <div class="ds-ask-words">
         <h2 id="ds-ask-title" class="ov-h2">Don’t see the dataset you need?</h2>
@@ -118,10 +129,11 @@ js: [/datasets.js]
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 {%- comment -%}
-  The previews, one per set, outside main (they aren't islands). datasets.js opens one as a modal dialog when its
+  The previews, one per set, outside main. datasets.js opens one as a modal dialog when its
   card's link is followed (and when the page is opened at its address, /datasets/#<slug>); with no script the link
   makes it the page's target, which datasets.css shows the same way. Its Close goes back to the set's topic.
 {%- endcomment %}
