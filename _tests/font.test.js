@@ -3,7 +3,9 @@
 // Google Fonts at 400 and 700, upright and italic (the posts use italics). --sans and --serif both name it, so every
 // rule gets it whichever one it picks. Code in a post is monospace too. Since Dec 2, 2026 the home page (the photo look,
 // from the redesign canvas) sets every word in Light, 300, and says an error or a "sent" at 400; the stylesheet asks for
-// 300 too, and a browser only fetches a weight a page uses.
+// 300 too, and a browser only fetches a weight a page uses. Since Dec 3 the Tools page, the blog and the legal pages
+// have the photo look too: Light, with 400 where something stands out (a legal page's bold words, its table's first
+// column); the blog's own words stay DM Sans, 400 and 700.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -89,7 +91,9 @@ test('every weight the styles ask for is one the page loads, 300, 400 or 700, so
 });
 
 // every element with words of its own, and every field: its font and its weight as the page computes them (the weights
-// a page may use: 400 and 700, or on the home page, 300 and 400)
+// a page may use in Roboto Mono: 400 and 700, or in the photo look, 300 and 400; the blog's own words, in DM Sans: 400
+// and 700)
+const PHOTO = ['300', '400'], READ_WEIGHTS = ['400', '700'];
 async function checkWords(url, p, weights = ['400', '700']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
   try {
@@ -107,7 +111,7 @@ async function checkWords(url, p, weights = ['400', '700']) {
     for (const w of words) {
       if (w.code) { assert.match(w.family, /monospace$/, `${p}: ${w.what}`); continue; }
       assert.match(w.family, w.blog ? /^DM Sans, / : /^Roboto Mono, /, `${p}: ${w.what}`);
-      assert.ok(weights.includes(w.weight), `${p}: ${w.what} at ${w.weight}`);
+      assert.ok((w.blog ? READ_WEIGHTS : weights).includes(w.weight), `${p}: ${w.what} at ${w.weight}`);
     }
     return words;
   } finally {
@@ -115,21 +119,29 @@ async function checkWords(url, p, weights = ['400', '700']) {
   }
 }
 
-test('every word on every page is set in Roboto Mono, at 400 or 700; on the home page, Light', async () => {
-  for (const p of ['/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/']) await checkWords(server.url, p);
-  const home = await checkWords(server.url, '/', ['300', '400']);
+test('every word on every page is set in Roboto Mono, at 400 or 700; in the photo look, Light', async () => {
+  for (const p of ['/datasets/', '/waitlist/', '/asteria/']) await checkWords(server.url, p);
+  const home = await checkWords(server.url, '/', PHOTO);
   const heavier = home.filter(w => w.weight !== '300').map(w => w.what);
   assert.deepEqual(heavier, ['h3 “Inquiry sent”', 'p “Suggestion sent”'], 'Light but for what says a form went');
+  const tools = await checkWords(server.url, '/tools/', PHOTO);
+  assert.deepEqual(tools.filter(w => w.weight !== '300').map(w => w.what), ['p “Suggestion sent”'], '/tools/: Light');
+  for (const p of ['/privacy/', '/terms/', '/terms/2026-10-15/']) {
+    const words = await checkWords(server.url, p, PHOTO);
+    // (Light, but a bold word in the text and a table's first column at 400)
+    const heavier = words.filter(w => w.weight !== '300' && w.what !== 'p “Suggestion sent”');
+    assert.ok(heavier.every(w => /^(strong|td) /.test(w.what)), `${p}: ${heavier.map(w => w.what)}`);
+  }
 });
 
-test('and on the blog as Jekyll builds it, a post’s italics included', async () => {
+test('and on the blog as Jekyll builds it, its own words in DM Sans, a post’s italics included', async () => {
   const built = await startServer(buildSite());
   try {
     for (const p of ['/blog/', '/blog/heura-eval-004/', '/blog/sleep-training/', '/blog/what-teams-train/',
       '/blog/arche-in-hardware-fpv-drones/']) {
-      await checkWords(built.url, p);
+      await checkWords(built.url, p, PHOTO);
     }
-    const words = await checkWords(built.url, '/blog/why-heura-studios-fits-small-business/');
+    const words = await checkWords(built.url, '/blog/why-heura-studios-fits-small-business/', PHOTO);
     const italic = words.filter(w => w.what.startsWith('em '));
     assert.ok(italic.length >= 3 && italic.every(w => w.style === 'italic'), JSON.stringify(italic));
   } finally {

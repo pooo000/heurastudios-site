@@ -1,47 +1,54 @@
-/* The blog (/blog/ and each post, built by Jekyll from _layouts/): one reading column, like the legal pages.
-   Builds on site.css: the tokens (light and dark), the header and the footer. */
+/* The blog (/blog/ and each post, built by Jekyll from _layouts/), in the photo look (Dec 3, 2026, Ryan: "use the
+   design skill and redesign the tools page and blog page and legal pages"): the band over the mountains (photo.css)
+   with the page's title, then one reading column (880px, as it was) on the page itself: no islands (Ryan, Dec 3: "remove
+   the floating islands for these"). Every word of the blog's own in the reading font (Ryan, Dec 1, 2026: "something more readable ... round and
+   nice but also formal enough"): DM Sans, its title over the mountains included, with the mono spacing tweaks undone;
+   the header, the footer and code stay as they are. Builds on site.css (the tokens, light and dark) and photo.css. */
 
-.bl-main { padding: clamp(32px, 4vw, 64px) 0 clamp(64px, 8vw, 112px); }
-/* the reading font (Ryan, Dec 1, 2026: "something more readable ... round and nice but also formal enough"): DM Sans
-   in the column, with the mono spacing tweaks undone; the header, the footer and code stay as they are */
-.bl-main { font-family: var(--read); font-size: 16px; line-height: 1.65; letter-spacing: 0; word-spacing: normal; }   /* the title as close under the header as the home page's (Nov 14) */
-.bl-wrap { max-width: 880px; }
-.bl-main h1 {
-  font-family: var(--read); font-weight: 400; font-size: clamp(40px, 3vw + 22px, 64px);
-  line-height: 1.03; letter-spacing: -.02em; text-wrap: balance;
+.bl-main {
+  --col: 880px;
+  font-family: var(--read); font-size: 17px; font-weight: 400; line-height: 1.65; letter-spacing: 0; word-spacing: normal;
 }
 .bl-main a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
-.ov-nav a[aria-current="page"] { color: var(--ink); }   /* the header says which page this is */
 
-/* ---- the list: date, title, summary, the report */
-.bl-lead { margin-top: 14px; max-width: 60ch; color: var(--ink-2); font-size: 18px; }
-.bl-list { margin-top: clamp(32px, 5vw, 56px); border-top: 1px solid var(--line); }
-.bl-list > li { display: grid; gap: 6px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.bl-list time { color: var(--ink-2); font-size: 15px; }
-.bl-list h2 {
-  font-family: var(--read); font-weight: 400; font-size: clamp(24px, .8vw + 20px, 30px);
-  line-height: 1.15; letter-spacing: -.01em; text-wrap: balance;
+/* the band's words, in the reading font: its title a touch less tight than the mono's, the date and the lead in the ink
+   (the graphite doesn't read over the mountains) */
+.bl-main .ph-band-title { font-size: clamp(36px, 4.4vw + 12px, 76px); line-height: 1.04; letter-spacing: -.035em; }
+.bl-main .bl-title { font-size: clamp(32px, 2.6vw + 18px, 56px); line-height: 1.08; letter-spacing: -.025em; }
+.bl-main .ph-band-lead { max-width: 30em; font-size: clamp(18px, .9vw + 12px, 22px); line-height: 1.45; letter-spacing: -.01em; }
+.bl-byline { margin-top: 18px; font-size: 16px; }
+/* the report, frosted, as the home's Start training */
+.bl-get { margin-top: 24px; }
+.bl-main .bl-get a.bl-download {   /* (in the reading font, at its own weight, over the photo look's Light buttons) */
+  min-height: 48px; padding: 0 22px; background: var(--glass); color: var(--ink); font-family: var(--read); font-size: 15px;
+  font-weight: 400; text-decoration: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+@media (hover: hover) { .bl-get .bl-download:hover { opacity: .86; } }
+
+/* ---- the list: the date in a column of its own, then the title, the summary and the report */
+.bl-list > li { display: grid; gap: 6px; padding: 28px 0; border-top: 1px solid var(--line); }
+.bl-list > li:first-child { padding-top: 0; border-top: 0; }
+.bl-list > li:last-child { padding-bottom: 0; }
+.bl-list time { color: var(--ink-2); font-size: 15px; }
+.bl-list h2 { font-size: clamp(22px, .8vw + 18px, 28px); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
 .bl-list h2 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
   text-decoration-thickness: 1px; transition: text-decoration-color .15s ease; }
 @media (hover: hover) { .bl-list h2 a:hover { text-decoration-color: currentColor; } }
-.bl-summary { max-width: 64ch; color: var(--ink-2); }
+.bl-summary { max-width: 64ch; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 .bl-report { justify-self: start; margin-top: 4px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
-.bl-empty { margin-top: 40px; color: var(--ink-2); }
+.bl-empty { color: var(--ink-2); }
+.bl-posts, .bl-article { max-width: var(--col); }
 /* wide: the date sits in its own column beside the rest */
 @media (min-width: 760px) {
-  .bl-list > li { grid-template-columns: 170px minmax(0, 1fr); column-gap: 32px; }
-  .bl-list time { grid-row: 1 / span 3; padding-top: 7px; }
+  .bl-list > li { grid-template-columns: 150px minmax(0, 1fr); column-gap: 32px; }
+  .bl-list time { grid-row: 1 / span 3; padding-top: 6px; }
   .bl-list > li > :not(time) { grid-column: 2; }
 }
 
 /* ---- a post */
-.bl-byline { margin-top: 14px; color: var(--ink-2); }
-.bl-get { margin-top: 18px; }
 .bl-download { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
-.bl-post { margin-top: clamp(28px, 4vw, 48px); }
 .bl-post > * + * { margin-top: 14px; }
-.bl-post p, .bl-post ul, .bl-post ol { max-width: 68ch; }
+.bl-post p, .bl-post ul, .bl-post ol { max-width: 37em; }   /* (about 75 letters a line: DM Sans averages half an em) */
 .bl-post h2 {
   margin-top: 48px; font-family: var(--read); font-weight: 400; font-size: clamp(26px, .8vw + 21px, 32px);
   line-height: 1.15; letter-spacing: -.01em;
@@ -59,7 +66,7 @@
 /* a few lines of a model's script (the teams post, Nov 18): no browser indent, so a phone keeps the width; one sentence
    a line with a › before it, as the Studio's script editor shows them; a line that wraps hangs under its first word */
 .bl-post blockquote { margin-inline: 0; margin-bottom: 0; }
-.bl-post blockquote p { max-width: 68ch; padding-left: 2ch; text-indent: -2ch; }
+.bl-post blockquote p { max-width: 37em; padding-left: 2ch; text-indent: -2ch; }
 .bl-post blockquote p::before { content: "›"; display: inline-block; width: 2ch; text-indent: 0; }
 .bl-post code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
 /* tables: numbers line up, and a wide one scrolls inside itself on a phone, never the page */
@@ -104,11 +111,11 @@
 .bl-post img.bl-map { width: 100%; max-width: 360px; height: auto; }
 @media (max-width: 560px) { .bl-gallery { grid-template-columns: 1fr; } }
 .bl-stack img + img { margin-top: 10px; }
-.bl-post figcaption { max-width: 68ch; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.bl-post figcaption { max-width: 42em; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .bl-end { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .bl-back { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
 @media print {
-  .ov-top, .ov-foot, .bl-end { display: none; }
+  .ph-top, .ph-foot, .ph-photo, .bl-get, .bl-end { display: none; }
   .bl-post img { box-shadow: none; }
 }

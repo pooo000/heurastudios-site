@@ -1,5 +1,6 @@
 ---
 layout: default
+look: photo
 title: "Tools"
 description: "Every tool in a Heura Studios notebook, from script.md to Pruning: what each one takes, what it gives, and a short recording of it in use."
 og_title: "Heura Studios Tools"
@@ -10,20 +11,40 @@ js: [/recording.js, /tools.js]
 {%- comment -%}
   The Tools page (Ryan, Oct 29: "make tools a separate page", "every single feature have a video demo", "dont put how
   to use. like just have the tool thingy and like have the video below"; Dec 2: today's notebook, "feature fine
-  tuning, pruning etc"). The rows come from _data/tools.yml, in four groups; each tool's recording is
-  img/tools/<clip>.* (and -dark.*), made with _tools/record-tools-notebook.py from the real Studio. tools.js plays each
-  while it's on screen (recording.js).
+  tuning, pruning etc"; Dec 3: "use the design skill and redesign the tools page", in the photo look). The band: the
+  title, the lead and the small print over the mountains, then the notebook's contents, its four groups with their
+  tools, each a link down to it. Then a group to a section on the page itself (no islands: Ryan, Dec 3, "remove the
+  floating islands for these"), its tools in it. The rows come
+  from _data/tools.yml; each tool's recording is img/tools/<clip>.* (and -dark.*), made with
+  _tools/record-tools-notebook.py from the real Studio. tools.js plays each while it's on screen (recording.js).
 {%- endcomment %}
 <main id="main" class="tl-main">
-  <div class="ov-wrap">
-    <div class="tl-intro">
-      <h1 class="ov-display">Tools</h1>
-      <p class="ov-lead">Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.</p>
-      <p class="tl-note">Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.</p>
-    </div>
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <div class="tl-intro">
+        <h1 class="ph-band-title">Tools</h1>
+        <p class="ov-lead ph-band-lead">Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.</p>
+        <p class="tl-note">Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.</p>
+      </div>
+      <nav class="tl-index" aria-label="Every tool">
 {%- for group in site.data.tools %}
-    <section class="tl-group cat-{{ group.id }}" aria-labelledby="tl-{{ group.id }}">
-      <h2 class="tl-group-name" id="tl-{{ group.id }}"><span class="hm-dot" aria-hidden="true"></span>{{ group.name }}</h2>
+        <div class="tl-index-group">
+          <a class="tl-index-name" href="#{{ group.id }}">{{ group.name }}</a>
+          <ul>
+{%- for tool in group.tools %}
+            <li><a href="#{{ tool.clip }}">{{ tool.name }}</a>{% if tool.new %} <span class="tl-new">New</span>{% endif %}</li>
+{%- endfor %}
+          </ul>
+        </div>
+{%- endfor %}
+      </nav>
+    </div>
+  </div>
+  <div class="ph-body tl-body">
+{%- for group in site.data.tools %}
+  <section class="ov-wrap tl-group" id="{{ group.id }}" aria-labelledby="tl-{{ group.id }}">
+      <h2 class="tl-group-name" id="tl-{{ group.id }}">{{ group.name }}</h2>
       <ul class="tl-list" aria-labelledby="tl-{{ group.id }}">
 {%- for tool in group.tools %}
         <li class="tl-tool" id="{{ tool.clip }}">
@@ -46,7 +67,7 @@ js: [/recording.js, /tools.js]
         </li>
 {%- endfor %}
       </ul>
-    </section>
+  </section>
 {%- endfor %}
   </div>
 </main>

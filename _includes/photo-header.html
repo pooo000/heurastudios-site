@@ -3,17 +3,18 @@
   new corantic site look", the redesign canvas's header): the logo, the sections, Log in and Book a demo in one line over
   the hero's photograph, in the ink, with no capsule, scrolling away with the page. The same links as header.html, and
   the sections show at the same widths: all four from 870px, Asteria's alone down to 550px ("Asteria" under 620px),
-  none on a phone. Styles: photo.css.
+  none on a phone; the one you're on is marked (front matter: current), and underlined. Since Dec 3, 2026 the Tools
+  page, the blog and the legal pages have it too. Styles: photo.css.
 {%- endcomment -%}
 <a class="ov-skip" href="#main">Skip to content</a>
 <header class="ph-top">
   <div class="ov-wrap ph-top-row">
     {% include logo.html %}
     <nav class="ph-nav" aria-label="Sections">
-      <a href="/tools/">Tools</a>
-      <a href="/datasets/">Datasets</a>
-      <a href="/blog/">Blog</a>
-      <a href="/asteria/" aria-label="Asteria waitlist"><span>Asteria<span class="ph-nav-more"> waitlist</span></span></a>
+      <a href="/tools/"{% if page.current == 'tools' %} aria-current="page"{% endif %}>Tools</a>
+      <a href="/datasets/"{% if page.current == 'datasets' %} aria-current="page"{% endif %}>Datasets</a>
+      <a href="/blog/"{% if page.current == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/asteria/"{% if page.current == 'asteria' %} aria-current="page"{% endif %} aria-label="Asteria waitlist"><span>Asteria<span class="ph-nav-more"> waitlist</span></span></a>
     </nav>
     <div class="ph-top-acts">
       <a class="ph-top-login" href="{{ site.app_url }}/login">Log in</a>

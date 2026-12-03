@@ -1,12 +1,23 @@
 ---
 layout: blog
 ---
-<article>
-  <h1>{{ page.title | escape }}</h1>
-  <p class="bl-byline"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.author %}, by {{ page.author | escape }}{% endif %}</p>
-  {% if page.report %}<p class="bl-get"><a class="bl-download" href="{{ page.report }}">Download the full report (PDF)</a></p>{% endif %}
-  <div class="bl-post">
-{{ content }}
+{%- comment -%}
+  A post: its title, the date and who wrote it, and its report to download (if it has one) in the band over the
+  mountains; then the post, in one reading column on the page itself, and the way back.
+{%- endcomment %}
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <h1 class="ph-band-title bl-title" id="bl-title">{{ page.title | escape }}</h1>
+      <p class="bl-byline"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.author %}, by {{ page.author | escape }}{% endif %}</p>
+      {% if page.report %}<p class="bl-get"><a class="ov-btn bl-download" href="{{ page.report }}">Download the full report (PDF)</a></p>{% endif %}
+    </div>
   </div>
-  <p class="bl-end">{% if page.report %}<a class="bl-download" href="{{ page.report }}">Download the full report (PDF)</a>{% endif %}<a class="bl-back" href="/blog/">All posts</a></p>
-</article>
+  <div class="ph-body">
+  <article class="ov-wrap bl-article" aria-labelledby="bl-title">
+    <div class="bl-post">
+{{ content }}
+    </div>
+    <p class="bl-end">{% if page.report %}<a class="bl-download" href="{{ page.report }}">Download the full report (PDF)</a>{% endif %}<a class="bl-back" href="/blog/">All posts</a></p>
+  </article>
+  </div>

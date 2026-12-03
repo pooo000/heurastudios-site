@@ -16,19 +16,19 @@
 //   one block is one, as narrow as its column was), the header's capsule floats over it with no strip, and the footer
 //   is an island too. Phones and tablets keep the page as it was, with no picture.
 // - "for the privacy policy ... add like the pipeline lines as deco", then "make the terms like that too": each legal
-//   page's title is a node on a pipeline, wires running in from the left and out past the right, never over the words
-//   (on a computer they run to its island's edges). And ("make the bottom privacy and terms and blog thing into the
+//   page's title was a node on a pipeline, wires running in from the left and out past the right (until Dec 3, 2026,
+//   when the legal pages took the photo look). And ("make the bottom privacy and terms and blog thing into the
 //   pipelines themselves") the footer is a pipeline: its sections are nodes on the Studio's dark canvas, wired in order.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch, readPng } = require('./helpers');
 
-// (the home page has the photo look since Dec 2, 2026: its photograph is the hero's, its islands sit on the grey and its
-// footer is its own; photo.test.js)
-const PAGES = ['/tools/', '/datasets/', '/waitlist/', '/privacy/', '/terms/'];
-const LEGAL = ['/privacy/', '/terms/'];
+// (the pages in the photo look have their own photograph, header and footer, photo.test.js: the home page since Dec 2,
+// 2026, the Tools page, the blog and the legal pages since Dec 3. These are the ones that keep the margins.)
+const PAGES = ['/datasets/', '/waitlist/', '/asteria/', '/openai-fine-tuning/'];
+const PHOTO = ['/', '/tools/', '/blog/', '/blog/sleep-training/', '/privacy/', '/terms/', '/terms/2026-11-18/'];
 const COLUMN = 1184;   // what .ov-wrap leaves for the words and panels on a wide screen: 1280px less 48px each side
-const ISLAND = 1280;   // an island at its widest (a reading page's: 880)
+const ISLAND = 1280;   // an island at its widest
 const PAGE = { light: 255, dark: 0 };     // the page's own color, a channel
 const EDGE = { light: 228, dark: 38 };    // the page's rule (#e4e4e4, #262626): the capsule's outline; in dark, an island's
 
@@ -128,7 +128,7 @@ test('on a computer the words sit on islands: the page’s color, rounded, the p
   const width = 1600, r = 32;   // (an island's corners at this width)
   for (const scheme of ['light', 'dark']) {
     const color = [PAGE[scheme], PAGE[scheme], PAGE[scheme]].join();
-    for (const [path, wide] of [['/tools/', ISLAND], ['/datasets/', ISLAND], ['/privacy/', 880]]) {
+    for (const [path, wide] of [['/datasets/', ISLAND], ['/waitlist/', ISLAND]]) {
       const { page, close } = await bare(path, width, scheme, 1000, 'main > * *');
       const isle = await island(page);
       const at = `${path} (${scheme})`;
@@ -161,7 +161,7 @@ test('in dark the backdrop is dimmed: under half as bright as in light', async (
   const width = 1600, margin = (width - COLUMN) / 2;
   const bright = {};
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await bare('/tools/', width, scheme);
+    const { page, close } = await bare('/datasets/', width, scheme);
     bright[scheme] = mean(await band(page, { x: 0, y: 120, width: margin - 60, height: 360 }), 0, margin - 61);
     await close();
   }
@@ -187,7 +187,7 @@ test('the backdrop is the mountains, on every page and every visit, the only pic
   }
   // a 2560 x 1440 photograph, asked for by the head on a computer, before the styles do
   const page = await ctx.newPage();
-  await page.goto(server.url + '/tools/');
+  await page.goto(server.url + '/datasets/');
   const preload = page.locator('link[rel="preload"][as="image"]');
   assert.equal(await preload.getAttribute('href'), '/img/backdrops/mountains.webp');
   assert.equal(await preload.getAttribute('media'), '(min-width: 1024px)');
@@ -225,7 +225,7 @@ test('a phone or a tablet (under 1024px) gets no picture and no islands, and fet
 test('on a computer the header’s capsule floats on the picture, no strip beside or above it, outlined; the footer is an island of the Studio’s dark canvas', async () => {
   const width = 1600;
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await bare('/tools/', width, scheme);
+    const { page, close } = await bare('/datasets/', width, scheme);
     const header = await page.locator('header.ov-top').boundingBox();
     const capsule = await page.locator('.ov-top-row').boundingBox();
     const clip = { x: 0, y: 0, width, height: Math.round(header.y + header.height) };
@@ -283,7 +283,7 @@ test('on a computer the header’s capsule floats on the picture, no strip besid
 test('on a computer, pulled down past its top, the page shows the picture above it, all the way across', async () => {
   for (const width of [1600, 1024]) {
     for (const scheme of ['light', 'dark']) {
-      const { page, close } = await bare('/tools/', width, scheme);
+      const { page, close } = await bare('/datasets/', width, scheme);
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ov-top'), '::before').content), 'none',
         `${width} ${scheme}: no strip above the header`);
       await page.evaluate(() => { for (const el of document.body.children) if (el.tagName !== 'SCRIPT') el.style.translate = '0 150px'; });
@@ -309,7 +309,7 @@ test('pulled up past its end: on a phone or a tablet more footer, not the page c
   for (const [width, height] of [[1600, 1000], [1280, 900], [1024, 768], [768, 1024], [390, 844]]) {
     const computer = width >= 1024;
     for (const scheme of ['light', 'dark']) {
-      const { page, close } = await bare('/tools/', width, scheme, height);
+      const { page, close } = await bare('/datasets/', width, scheme, height);
       const end = await page.evaluate(() => {
         scrollTo(0, document.documentElement.scrollHeight);
         const root = document.documentElement, foot = document.querySelector('.ov-foot');
@@ -334,7 +334,7 @@ test('pulled up past its end: on a phone or a tablet more footer, not the page c
 
 test('the picture stays still while the page scrolls: only the column moves', async () => {
   const width = 1600, margin = (width - COLUMN) / 2;
-  const { page, close } = await bare('/tools/', width);
+  const { page, close } = await bare('/datasets/', width);
   const clip = { x: 0, y: 120, width: margin - 60, height: 300 };
   const before = await band(page, clip);
   await page.evaluate(() => scrollTo(0, 310));
@@ -347,46 +347,6 @@ test('the picture stays still while the page scrolls: only the column moves', as
   }
   assert.equal(moved, 0, 'the margin looks the same after scrolling 310px');
   await close();
-});
-
-// pixels in columns x0 to x1 (both in) far from a color: a wire's, not the canvas's, its dots' or the sheet's edge
-function wire(shot, x0, x1, from) {
-  let n = 0;
-  for (let y = 0; y < shot.height; y++) {
-    for (let x = x0; x <= x1; x++) if (shot.rgb(x, y).some(v => Math.abs(v - from) > 100)) n++;
-  }
-  return n;
-}
-
-// A node's wires: in from the left edge x0 to ports left of box, out of one right of it to the right edge x1, nothing
-// between (box: the node's words, hidden), and nothing past the edges
-function wired(shot, box, x0, x1, from, at) {
-  const left = Math.floor(box.x) - 9, right = Math.ceil(box.x + box.width) + 8;
-  assert.ok(wire(shot, x0, left, from) > 0, `${at}: wires on the left`);
-  assert.ok(wire(shot, right, x1, from) > 0, `${at}: wires on the right`);
-  assert.ok(wire(shot, x0, x0 + 2, from) > 0, `${at}: in from the left edge (${x0})`);
-  assert.ok(wire(shot, x1 - 2, x1, from) > 0, `${at}: out to the right edge (${x1})`);
-  assert.equal(farthest(shot, left + 9, right - 8, from), 0, `${at}: nothing over the words`);
-  if (x0 > 2) assert.equal(wire(shot, 0, x0 - 3, from) + wire(shot, x1 + 3, shot.width - 1, from), 0, `${at}: nothing past the edges`);
-}
-
-test('the Privacy Policy and the Terms: wires run in to the title and out, never over the words; on a computer from its island’s left edge to its right edge', async () => {
-  for (const path of LEGAL) {
-    for (const scheme of ['light', 'dark']) {
-      for (const width of [1600, 1180]) {
-        const ctx = await browser.newContext({ viewport: { width, height: 1000 }, colorScheme: scheme, reducedMotion: 'reduce' });
-        const page = await ctx.newPage();
-        await page.goto(server.url + path);
-        await page.addStyleTag({ content: '.lg-title h1, .lg-main section { visibility: hidden !important; } body::before { background: none !important; }' });
-        const title = await page.locator('.lg-title').boundingBox();
-        const isle = await page.locator('main > .lg-wrap').boundingBox();
-        const middle = Math.round(title.y + title.height / 2);
-        const shot = await band(page, { x: 0, y: middle - 80, width, height: 160 });
-        wired(shot, title, Math.round(isle.x), Math.round(isle.x + isle.width) - 1, PAGE[scheme], `${path} at ${width}px (${scheme})`);
-        await ctx.close();
-      }
-    }
-  }
 });
 
 // The footer's nodes, their ports and the wires' ends, on the screen
@@ -463,7 +423,7 @@ test('the footer’s nodes are wired across too: a port feeds several, and a wir
   for (const width of [1600, 1100, 900]) {
     const ctx = await browser.newContext({ viewport: { width, height: 1000 } });
     const page = await ctx.newPage();
-    await page.goto(server.url + '/tools/');
+    await page.goto(server.url + '/datasets/');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const f = await footerPipe(page);
     const at = `${width}px`;
@@ -493,12 +453,12 @@ test('the footer’s nodes are wired across too: a port feeds several, and a wir
 test('the footer’s links are still a heading and its links in each node, and the wires are drawn, not read', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   const page = await ctx.newPage();
-  await page.goto(server.url + '/terms/');
+  await page.goto(server.url + '/datasets/');
   const foot = page.locator('footer');
   assert.deepEqual(await foot.getByRole('heading', { level: 2 }).allTextContents(), ['Product', 'Legal', 'Contact', 'QOL suggestions']);
   assert.deepEqual(await foot.getByRole('navigation').evaluateAll(ns => ns.map(n => n.getAttribute('aria-labelledby'))),
     ['ov-foot-product', 'ov-foot-legal']);
-  assert.equal(await foot.getByRole('link', { name: 'Terms of Service' }).getAttribute('aria-current'), 'page');
+  assert.equal(await foot.getByRole('link', { name: 'Datasets', exact: true }).getAttribute('aria-current'), 'page');
   assert.equal(await foot.locator('.ov-wire, .ov-edge, .ov-port, .ov-tile').evaluateAll(
     els => els.filter(e => e.getAttribute('aria-hidden') !== 'true').length), 0, 'decoration is hidden from screen readers');
   await ctx.close();
@@ -508,7 +468,7 @@ test('on a phone the footer’s nodes stack, a wire down from each one to the ne
   for (const width of [390, 768]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto(server.url + '/tools/');
+    await page.goto(server.url + '/datasets/');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const f = await footerPipe(page);
     const at = `${width}px`;
@@ -529,17 +489,14 @@ test('on a phone the footer’s nodes stack, a wire down from each one to the ne
   }
 });
 
-test('no title wires where there is no room (under 1100px), none on the other pages; nothing scrolls sideways', async () => {
-  // (the drawing itself: the box the wires meet is a line, 0px tall)
-  const shown = async (page, sel) => page.locator(sel).first().isVisible();
+test('nothing scrolls sideways, on any page at any width; and no title wires anywhere (they went with the photo look)', async () => {
   for (const width of [390, 1024, 1100, 1280, 1600, 2560]) {
-    for (const path of [...PAGES, '/', '/blog/']) {
+    for (const path of [...PAGES, ...PHOTO]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(server.url + path);
       const at = `${path} at ${width}px`;
-      if (LEGAL.includes(path)) assert.equal(await shown(page, '.lg-title .ov-wires-in'), width >= 1100, `${at}: the title's`);
-      else assert.equal(await page.locator('main .ov-wires').count(), 0, `${at}: no title wires`);
+      assert.equal(await page.locator('.ov-wires').count(), 0, `${at}: no title wires`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${at}: sideways`);
       await ctx.close();
     }

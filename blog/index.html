@@ -1,17 +1,27 @@
 ---
 layout: blog
+look: photo
 title: Blog
 description: Model reports and notes from the Heura Studios team.
 current: blog
 css: [/blog.css]
 ---
-<h1>Blog</h1>
-<p class="bl-lead">Model reports and notes from the Heura Studios team.</p>
-{% if site.posts.size > 0 %}<ul class="bl-list">
-{% for post in site.posts %}  <li>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
-    <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
-    <p class="bl-summary">{{ post.description | escape }}</p>
-    {% if post.report %}<a class="bl-report" href="{{ post.report }}">Report (PDF)</a>{% endif %}
-  </li>
-{% endfor %}</ul>{% else %}<p class="bl-empty">No posts yet.</p>{% endif %}
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <h1 class="ph-band-title">Blog</h1>
+      <p class="ph-band-lead bl-lead">Model reports and notes from the Heura Studios team.</p>
+    </div>
+  </div>
+  <div class="ph-body">
+  <section class="ov-wrap bl-posts" aria-label="Posts">
+{% if site.posts.size > 0 %}    <ul class="bl-list">
+{% for post in site.posts %}      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+        <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+        <p class="bl-summary">{{ post.description | escape }}</p>
+        {% if post.report %}<a class="bl-report" href="{{ post.report }}">Report (PDF)</a>{% endif %}
+      </li>
+{% endfor %}    </ul>{% else %}    <p class="bl-empty">No posts yet.</p>{% endif %}
+  </section>
+  </div>

@@ -4,9 +4,10 @@
 // Chromium bounces as a Mac's trackpad does with ElasticOverscroll on: a finger dragged on past an end pulls the page
 // on with it, and it springs back when the finger lifts. What the pull uncovers: on a phone or a tablet, past the top
 // the page's own color, past the end the footer's dark canvas, all the way across, never the page's color under the
-// dark footer; on a computer, the picture that's the background of it all, as it is behind the islands. (The home page
-// has the photo look since Dec 2, 2026, with nothing fixed behind it: past its top the photograph's veiled sky, past its
-// end the footer's near black, on every screen.)
+// dark footer; on a computer, the picture that's the background of it all, as it is behind the islands. (The pages in
+// the photo look, the home page since Dec 2, 2026 and the Tools page, the blog and the legal pages since Dec 3, have
+// nothing fixed behind them: past the top the photograph's veiled sky, past the end the footer's near black, on every
+// screen.)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -88,7 +89,7 @@ test('pulled on past its end: on a phone or a tablet, more footer all the way ac
   for (const [width, height] of [[1600, 1000], [1280, 900], [768, 1024], [390, 844]]) {
     const computer = width >= 1024;
     for (const scheme of ['light', 'dark']) {
-      const { shot, moved, alone } = await pull('/tools/', width, height, scheme, 'end');
+      const { shot, moved, alone } = await pull('/datasets/', width, height, scheme, 'end');
       const at = `${width} ${scheme}`;
       assert.ok(moved >= 10, `${at}: the page bounced (${moved}px; Chromium's ElasticOverscroll)`);
       for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
@@ -103,7 +104,7 @@ test('pulled on past its top: on a phone or a tablet, the page’s own color; on
   for (const [width, height] of [[1600, 1000], [1024, 768], [390, 844]]) {
     const computer = width >= 1024;
     for (const scheme of ['light', 'dark']) {
-      const { shot, moved, alone } = await pull('/tools/', width, height, scheme, 'top');
+      const { shot, moved, alone } = await pull('/datasets/', width, height, scheme, 'top');
       const at = `${width} ${scheme}`;
       assert.ok(moved >= 10, `${at}: the page bounced (${moved}px; Chromium's ElasticOverscroll)`);
       for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
@@ -114,14 +115,17 @@ test('pulled on past its top: on a phone or a tablet, the page’s own color; on
   }
 });
 
-// The home page (the photo look): nothing is fixed behind it, so a pull uncovers the root's color, which follows the page:
-// in its upper half the photograph's sky as its veil leaves it, in its lower half the footer's near black.
+// The photo look (the home page, and since Dec 3 the Tools page, the blog and the legal pages): nothing is fixed behind
+// it, so a pull uncovers the root's color, which follows the page: in its upper half the photograph's sky as its veil
+// leaves it, in its lower half the footer's near black.
 const SKY = { light: { wide: 221, narrow: 236 }, dark: { wide: 81, narrow: 81 } };   // a channel (photo.css)
-test('the home page pulled on past its end: the footer’s near black, all the way across, on every screen', async () => {
-  for (const [width, height] of [[1600, 1000], [1280, 900], [768, 1024], [390, 844]]) {
+const PHOTO = [['/', [[1600, 1000], [1280, 900], [768, 1024], [390, 844]]], ['/tools/', [[1440, 900], [390, 844]]],
+  ['/privacy/', [[1280, 900]]]];
+test('the photo look pulled on past its end: the footer’s near black, all the way across, on every screen', async () => {
+  for (const [path, sizes] of PHOTO) for (const [width, height] of sizes) {
     for (const scheme of ['light', 'dark']) {
-      const { shot, moved } = await pull('/', width, height, scheme, 'end');
-      const at = `${width} ${scheme}`;
+      const { shot, moved } = await pull(path, width, height, scheme, 'end');
+      const at = `${path} ${width} ${scheme}`;
       assert.ok(moved >= 10, `${at}: the page bounced (${moved}px)`);
       for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
         assert.ok(all(shot, x, height - moved + 2, height - 1, FOOT), `${at}: the footer's near black under the page at x ${x}`);
@@ -130,11 +134,12 @@ test('the home page pulled on past its end: the footer’s near black, all the w
   }
 });
 
-test('the home page pulled on past its top: the photograph’s sky, as its veil leaves it, all the way across', async () => {
-  for (const [width, height] of [[1600, 1000], [1024, 768], [768, 1024], [390, 844]]) {
+test('the photo look pulled on past its top: the photograph’s sky, as its veil leaves it, all the way across', async () => {
+  for (const [path, sizes] of [['/', [[1600, 1000], [1024, 768], [768, 1024], [390, 844]]], ['/tools/', [[1440, 900], [390, 844]]],
+    ['/blog/', [[1280, 900]]]]) for (const [width, height] of sizes) {
     for (const scheme of ['light', 'dark']) {
-      const { shot, moved } = await pull('/', width, height, scheme, 'top');
-      const at = `${width} ${scheme}`, sky = SKY[scheme][width > 860 ? 'wide' : 'narrow'];
+      const { shot, moved } = await pull(path, width, height, scheme, 'top');
+      const at = `${path} ${width} ${scheme}`, sky = SKY[scheme][width > 860 ? 'wide' : 'narrow'];
       assert.ok(moved >= 10, `${at}: the page bounced (${moved}px)`);
       for (const x of [2, 30, Math.round(width / 2), width - 31, width - 3]) {
         assert.ok(all(shot, x, 0, moved - 3, sky), `${at}: the sky above the page at x ${x}`);

@@ -1,27 +1,57 @@
-/* The Tools page (/tools/): today's notebook in four groups, each tool a card: its schematic icon on a plain hairline
-   tile, its name, what it takes and gives, and its recording under that. Two cards to a row on a wide screen, one on a
-   phone. Black and white: a group's dot is the ink. */
+/* The Tools page (/tools/), in the photo look (Dec 3, 2026, Ryan: "use the design skill and redesign the tools page"):
+   the band over the mountains (photo.css) with the title, the lead and the small print, and the notebook's contents
+   under them: its four groups, Write, Check, Train and Ship, each with its tools, frosted over the photograph. Then a
+   group to a section on the page itself (no islands: "remove the floating islands for these"), a hairline over each but
+   the first, its tools two to a row and unboxed: the tile and the name, what it takes and gives, and its recording.
+   Black and white; the recordings are the only color. */
 
-.tl-main { padding: clamp(32px, 4vw, 64px) 0 clamp(88px, 10vw, 144px); }   /* the title as close under the header as the home page's (Nov 14) */
-.tl-intro .ov-lead { margin-top: 20px; }
-/* the recordings' small print: what they show and that the runs are simulated */
-.tl-note { max-width: 62ch; margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.tl-main { --col: 1280px; }
 
-.tl-group { margin-top: clamp(56px, 7vw, 96px); }
-.tl-group-name {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
-  font-family: var(--serif); font-size: clamp(26px, .8vw + 21px, 32px); font-weight: 400; line-height: 1.15; letter-spacing: -.01em;
+/* ---- the band's words. The small print in the ink (the graphite doesn't read over the mountains), quieter by size */
+.tl-note { max-width: 62ch; margin-top: 18px; font-size: 13px; line-height: 1.6; color: var(--ink); }
+
+/* the contents: the four groups side by side, as the notebook runs, each a link to its section with its tools under it;
+   a hairline under each group's name. Two and two on a tablet; on a phone the four names alone, a frosted pill each */
+.tl-index {
+  --index-rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px;
+  margin-top: clamp(32px, 4vw, 48px); padding: 22px 28px 20px; border-radius: 20px;
+  background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font-size: 14px; line-height: 1.45;
 }
-.hm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.tl-index-name {
+  display: flex; align-items: center; min-height: 36px; border-bottom: 1px solid var(--index-rule);
+  font-size: 15px; letter-spacing: -.02em;
+}
+.tl-index ul { display: grid; margin-top: 6px; }
+.tl-index li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.tl-index li a { display: inline-flex; align-items: center; min-height: 30px; }
+.tl-index .tl-new { font-size: 11px; line-height: 1.5; }
+@media (max-width: 899px) { .tl-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .tl-index { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tl-index ul { display: none; }
+  .tl-index-name {
+    position: relative; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+    background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px;
+  }
+  .tl-index-name::before { content: ""; position: absolute; inset: -2px 0; }   /* (44px to tap) */
+}
 
-.tl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+/* ---- the groups: a hairline over each but the first */
+.tl-group { scroll-margin-top: 24px; }
+.tl-group + .tl-group { margin-top: clamp(64px, 8vw, 112px); }
+.tl-group + .tl-group .tl-group-name { padding-top: clamp(28px, 3.4vw, 44px); border-top: 1px solid var(--line); }
+.tl-group-name { font-size: clamp(26px, .8vw + 21px, 32px); line-height: 1.15; letter-spacing: -.03em; }
+
+/* its tools, two to a row on a computer, one on a phone or a tablet, unboxed: the group's hairline and its name hold them */
+.tl-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(24px, 3.4vw, 48px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
 @media (max-width: 899px) { .tl-list { grid-template-columns: minmax(0, 1fr); } }
-.tl-tool {
-  display: grid; grid-template-rows: auto 1fr auto; padding: clamp(18px, 2.2vw, 28px);
-  border: 1px solid var(--edge); border-radius: clamp(16px, 1.8vw, 24px); background: var(--panel);
-  scroll-margin-top: calc(var(--header) + 24px);   /* (a link to #grounding lands under the header) */
-}
-.tl-name { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+.tl-tool { display: grid; grid-template-rows: auto 1fr auto; scroll-margin-top: 24px; }   /* (/tools/#pruning lands 24px down) */
+.tl-name { display: flex; align-items: center; gap: 12px; font-size: 19px; line-height: 1.3; letter-spacing: -.02em; }
 .hm-tile {
   display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px;
   border: 1px solid var(--rule); background: var(--page); color: var(--ink);
@@ -29,20 +59,21 @@
 .hm-tile svg { display: block; }
 /* a tool that's just come: a small ink tag after its name */
 .tl-new {
-  padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 12px; font-weight: 400;
+  padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 12px;
   line-height: 1.6; letter-spacing: 0;
 }
+/* what it takes and gives: the labels quiet, the words in the ink */
 .tl-io { display: grid; gap: 6px; margin-top: 16px; }
 .tl-io > div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); column-gap: 8px; }
-.tl-io dt { padding-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
-.tl-io dd { font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.tl-io dt { padding-top: 2px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.tl-io dd { font-size: 15px; line-height: 1.5; text-wrap: pretty; }
 
-/* its recording: the Studio at 640 x 480, in a thin frame; its first frame for the appearance in use is the frame's
+/* its recording: the Studio at 640 x 480, in a hairline frame; its first frame for the appearance in use is the frame's
    background until the video has one of its own (--poster, --poster-dark: set on each) */
 .tl-film { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 20px; }
 .tl-frame {
   grid-column: 1 / -1; position: relative; overflow: hidden; aspect-ratio: 640 / 480;
-  border-radius: clamp(8px, 1vw, 12px); box-shadow: 0 0 0 1px var(--ring);
+  border-radius: 12px; box-shadow: 0 0 0 1px var(--ring);
   background: var(--page) var(--poster) center / cover no-repeat;
 }
 :root[data-theme="dark"] .tl-frame { background-image: var(--poster-dark); }

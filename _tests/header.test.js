@@ -81,9 +81,10 @@ for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/privacy/', '/terms
 
 // Ryan, Nov 14: a redesign of the top; he chose "the one thats on the side" (option B): the header is a capsule floating
 // 12px under the top of the screen, outlined in the page's line color and fully round, the section you're on in the
-// ink and the others quieter. (Not the home page since Dec 2: its header is the photo look's, photo.test.js.)
+// ink and the others quieter. (Not the pages in the photo look, whose header is its own, photo.test.js and
+// band.test.js: the home page since Dec 2, the Tools page, the blog and the legal pages since Dec 3.)
 test('the header is a capsule: outlined, fully round, floating under the top; the section you are on in the ink', async () => {
-  for (const [width, path] of [[390, '/waitlist/'], [1024, '/tools/'], [1280, '/datasets/'], [1600, '/blog/']]) {
+  for (const [width, path] of [[390, '/waitlist/'], [1024, '/asteria/'], [1280, '/datasets/'], [1600, '/openai-fine-tuning/']]) {
     const { page, close } = await open(path, { viewport: { width, height: 800 } });
     const look = await page.evaluate(() => {
       const top = document.querySelector('.ov-top'), row = document.querySelector('.ov-top-row');

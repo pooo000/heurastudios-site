@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- comment -%}
+  The Privacy Policy and the Terms of Service, and each one's earlier versions (/privacy/2026-10-15/ and so on), in the
+  photo look since Dec 3, 2026 (Ryan: "use the design skill and redesign ... legal pages"): the title over the
+  mountains with what the page covers (its description) or, on an earlier version, the note saying which version it is;
+  then the document on the page itself: its own twelve numbered sections as its contents, beside the words and
+  staying in view on a wide screen, folded at the top under that. The contents are read from the page's <h2 id="...">
+  headings. Front matter: heading (the title), note (an earlier version's, HTML). Styles: legal.css.
+{%- endcomment -%}
+{%- capture toc -%}
+{%- assign parts = content | split: '<h2 id="' %}
+        <ol class="lg-toc-list">
+{%- for part in parts offset: 1 -%}
+{%- assign id = part | split: '"' | first -%}
+{%- assign title = part | split: '</h2>' | first | split: '">' | last -%}
+{%- assign number = title | split: '. ' | first -%}
+{%- assign name = title | remove_first: number | remove_first: '. ' %}
+          <li><a href="#{{ id }}"><span class="lg-toc-n">{{ number }}</span>{{ name }}</a></li>
+{%- endfor %}
+        </ol>
+{%- endcapture %}
+<main id="main" class="lg-main">
+  <div class="ph-band">
+    <div class="ph-photo" aria-hidden="true"></div>
+    <div class="ov-wrap ph-band-in">
+      <h1 class="ph-band-title lg-title" id="lg-title">{{ page.heading }}</h1>
+{%- if page.note %}
+      <p class="lg-note">{{ page.note }}</p>
+{%- else %}
+      <p class="ph-band-lead lg-lead">{{ page.description }}</p>
+{%- endif %}
+    </div>
+  </div>
+  <div class="ph-body">
+  <article class="ov-wrap lg-doc" aria-labelledby="lg-title">
+    <div class="lg-side">
+      <nav class="lg-toc" aria-label="Contents">{{ toc }}
+      </nav>
+    </div>
+    <details class="lg-fold">
+      <summary>Contents</summary>
+      <nav aria-label="Contents">{{ toc }}
+      </nav>
+    </details>
+    <div class="lg-text">
+{{ content }}
+    </div>
+  </article>
+  </div>
+</main>

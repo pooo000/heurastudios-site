@@ -12,7 +12,7 @@ kramdown:
   hard_wrap: false
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post, css: [/blog.css] }
+    values: { layout: post, look: photo, css: [/blog.css] }
 
 # Not published (folders starting with _ never are)
 exclude: [docs, README.md, package.json, package-lock.json, Gemfile, Gemfile.lock, node_modules, vendor]

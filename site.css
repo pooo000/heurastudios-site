@@ -101,8 +101,9 @@ button, input { font: inherit; color: inherit; }
    it was one of seven per visit, the ocean and five skies the others, since Nov 14). It covers the screen and stays
    still while the page scrolls over it: fixed, under everything. In dark it's dimmed.
    Phones and tablets (under 1024px) keep the page as it was, its own color from edge to edge, and never download a
-   picture. (--canvas shows while it loads.) The home page is the exception since Dec 2, 2026: its photograph is its
-   hero's and its islands sit on the grey (photo.css, the photo look). */
+   picture. (--canvas shows while it loads.) The pages in the photo look are the exception (photo.css): the home page
+   since Dec 2, 2026, the Tools page, the blog and the legal pages since Dec 3. Their photograph is their top's, and
+   their islands sit on the grey. */
 :root {
   --isle-w: 1280px;                         /* an island at its widest: as wide as the column's sheet was */
   --isle-side: clamp(12px, 2.2vw, 32px);    /* the picture beside an island, at least */
@@ -127,23 +128,13 @@ button, input { font: inherit; color: inherit; }
     margin: var(--isle-gap) auto 0; padding: var(--isle-pad);
     border-radius: var(--isle-r); background: var(--page);
     box-shadow: 0 0 0 1px var(--isle-edge), var(--isle-shadow);
-    overflow-x: clip;   /* (what's drawn past an island's sides, the legal titles' wires, stops at its edge) */
+    overflow-x: clip;   /* (what's drawn past an island's sides stops at its edge) */
   }
-  main > :is(.lg-wrap, .bl-wrap) { --isle-w: 880px; }   /* a reading page's island: as narrow as its column was */
   main > :is(section, .hm-top) .ov-wrap { max-width: none; padding: 0; }   /* (the island holds the words in) */
 }
 @media (min-width: 1024px) and (prefers-color-scheme: dark) {   /* (dark with no script: the system's setting) */
   :root:not([data-theme="light"]) body::before { filter: brightness(.45); }
 }
-
-/* the pipeline's wires (decoration, _includes/wires.html, beside the legal pages' titles): the box they sit in as a
-   node, three ports in on its left and one out on its right, level with --wires-at in it. They run on past the screen's edges, so whatever turns them
-   on clips its overflow (overflow-x: clip); they're off unless something does. */
-.ov-wires { display: none; position: absolute; left: 0; right: 0; top: var(--wires-at, 50%); height: 0; pointer-events: none; color: var(--ink); }
-.ov-wires svg { position: absolute; top: -80px; width: 1600px; height: 160px; }
-.ov-wires-in { right: calc(100% + 16px); }
-.ov-wires-out { left: calc(100% + 16px); }
-.ov-wires circle { fill: currentColor; stroke: var(--page); stroke-width: 2; }
 
 /* ---- type */
 /* --serif and --sans are both Roboto Mono; the names are kept so headings and body can diverge later. A monospace

@@ -1,47 +1,76 @@
-/* The Privacy Policy (/privacy/) and the Terms of Service (/terms/): one column of reading text, and the pipeline's
-   wires beside each title. Their October 15, 2026 versions keep their own pages (/privacy/2026-10-15/,
-   /terms/2026-10-15/), each with a note under the title (.lg-note) saying which version it is.
-   Builds on site.css: the tokens (light and dark), the header and the footer. The words are the same as the Heura
-   Studio app's /privacy and /terms pages. */
+/* The Privacy Policy (/privacy/) and the Terms of Service (/terms/), and each one's earlier versions (their pages:
+   /privacy/2026-10-15/ and so on), in the photo look (Dec 3, 2026, Ryan: "use the design skill and redesign the tools
+   page and blog page and legal pages"; _layouts/legal.html). The band over the mountains (photo.css) with the title and
+   what the page covers, or an earlier version's note, frosted. Then the document on the page itself (no islands: Ryan,
+   Dec 3, "remove the floating islands for these"): on a wide screen (1100px and up) its contents in a column beside
+   the words, staying in view as they scroll, and under that folded at the top; the words in one column, 68 characters
+   at most. Every word in Roboto Mono Light. The words are
+   the same as the Heura Studios app's /privacy and /terms pages. */
 
-.lg-main { padding: clamp(32px, 4vw, 64px) 0 clamp(64px, 8vw, 112px); }   /* the title as close under the header as the home page's (Nov 14) */
-.lg-wrap { max-width: 880px; }
-.lg-main h1 {
-  margin-bottom: 8px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 3vw + 22px, 64px);
-  line-height: 1.03; letter-spacing: -.02em; text-wrap: balance;
-}
-.lg-main h2 {
-  margin: 48px 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, .8vw + 21px, 32px);
-  line-height: 1.15; letter-spacing: -.01em;
-}
-.lg-main p { max-width: 68ch; margin-bottom: 14px; }
-.lg-main ul, .lg-main ol { display: grid; gap: 8px; max-width: 68ch; margin: 0 0 16px; padding-left: 22px; }
-.lg-main ul { list-style: disc; }
-.lg-main ol { list-style: decimal; }
-.lg-main li::marker { color: var(--ink-2); }
-.lg-main strong { font-weight: 700; }
-.lg-main a { text-decoration: underline; text-underline-offset: 3px; }
-.lg-main .lg-note {   /* an earlier version's page: which version it is, and a link to the current one */
-  max-width: 68ch; margin: 8px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px;
-  color: var(--ink-2);
-}
+.lg-main { --col: 880px; }
+@media (min-width: 1100px) { .lg-main { --col: 1080px; } }
 
-/* Each page's title as a node on a pipeline (decoration, _includes/wires.html): wires run in from the canvas to
-   ports left of the column and out from one right of it, on past the screen's edges, level with the title's middle.
-   Never over the words; only on screens 1100px and wider, where the narrow column leaves room beside it. */
-.lg-title { position: relative; }
+/* ---- the band: the title a size under the Tools page's (it's four words, in two lines), what it covers under it */
+.lg-title { font-size: clamp(36px, 3.4vw + 14px, 64px); line-height: 1.04; }
+.lg-lead { max-width: 34ch; }
+/* an earlier version's page: which version it is, and a link to the current one; frosted, over the photograph */
+.lg-note {
+  max-width: 64ch; margin-top: 24px; padding: 14px 18px; border-radius: 14px;
+  background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-size: 14px; line-height: 1.6;
+}
+.lg-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- the document: the contents, then the words */
+.lg-doc { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; max-width: var(--col); }
+.lg-side { display: none; }
 @media (min-width: 1100px) {
-  .lg-main { overflow-x: hidden; overflow-x: clip; }   /* (the wires run on past the screen's edges) */
-  .lg-title .ov-wires { display: block; }
+  .lg-doc { grid-template-columns: 216px minmax(0, 1fr); column-gap: clamp(40px, 4vw, 64px); }
+  .lg-side { display: block; align-self: stretch; }
+  .lg-fold { display: none; }
 }
 
-.legal-table { width: 100%; margin: 8px 0 20px; border-collapse: collapse; font-size: 15px; }
-.legal-table th {
-  padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left;
-  color: var(--ink-2); font-size: 14px; font-weight: 400;
+/* the contents: the documents' own numbered sections, each a link to its heading; quiet, the ink on hover */
+.lg-toc { position: sticky; top: 32px; }
+.lg-toc-list { display: grid; font-size: 13px; line-height: 1.45; }
+.lg-toc-list a { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); padding: 5px 0; color: var(--ink-2); }
+@media (hover: hover) { .lg-toc-list a:hover { color: var(--ink); } }
+.lg-toc-n { font-variant-numeric: tabular-nums; }
+/* under 1100px: Contents, folded, at the top of the document */
+.lg-fold { margin-bottom: 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lg-fold summary {
+  display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer;
+  list-style: none; font-size: 14px;
 }
-.legal-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.legal-table td:first-child { width: 28%; font-weight: 700; }
+.lg-fold summary::-webkit-details-marker { display: none; }
+.lg-fold summary::after { content: "+"; font-size: 18px; line-height: 1; }
+.lg-fold[open] summary::after { content: "\2212"; }
+.lg-fold .lg-toc-list { padding-bottom: 14px; font-size: 14px; }
+.lg-fold .lg-toc-list a { padding: 8px 0; }
+
+/* ---- the words */
+.lg-text { font-size: 15px; line-height: 1.7; }
+.lg-text section + section { margin-top: clamp(40px, 5vw, 56px); }
+.lg-text h2 {
+  margin-bottom: 14px; font-size: clamp(22px, .8vw + 17px, 28px); line-height: 1.2; letter-spacing: -.03em;
+  scroll-margin-top: 24px;   /* (a link from the contents lands it 24px under the top) */
+}
+.lg-text p { max-width: 68ch; margin-bottom: 14px; }
+.lg-text ul, .lg-text ol { display: grid; gap: 8px; max-width: 68ch; margin: 0 0 16px; padding-left: 22px; }
+.lg-text ul { list-style: disc; }
+.lg-text ol { list-style: decimal; }
+.lg-text li::marker { color: var(--ink-2); }
+.lg-text strong { font-weight: 400; }
+.lg-text a { text-decoration: underline; text-underline-offset: 3px; }
+.lg-text section > :last-child { margin-bottom: 0; }
+
+.legal-table { width: 100%; margin: 8px 0 20px; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+.legal-table th {
+  padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); text-align: left; vertical-align: bottom;
+  color: var(--ink-2); font-size: 13px; font-weight: inherit;
+}
+.legal-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.legal-table td:first-child { width: 28%; font-weight: 400; }
 .legal-table td:last-child { width: 20%; color: var(--ink-2); }
 
 /* phones: each row of the table becomes a small block, its cells labelled */
@@ -51,4 +80,8 @@
   .legal-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .legal-table td, .legal-table td:first-child, .legal-table td:last-child { width: auto; padding: 2px 0; border: 0; }
   .legal-table td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--ink-2); }
+}
+
+@media print {
+  .ph-top, .ph-foot, .ph-photo, .lg-side, .lg-fold { display: none; }
 }

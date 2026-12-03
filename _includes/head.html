@@ -6,7 +6,8 @@
     css, js                extra stylesheets / scripts after site.css / site.js (and form.js and qol.js, on every page)
     reveal                 true if the page uses [data-reveal] scroll animations (sets html.ov-motion)
     look                   photo: the redesign's header and footer over the mountains photograph (photo.css; the home
-                           page, since Dec 2, 2026). Left out: the capsule header and the pipeline footer.
+                           page since Dec 2, 2026, the Tools page, the blog and the legal pages since Dec 3). Left
+                           out: the capsule header and the pipeline footer.
 {%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,8 +24,8 @@
 <link rel="preload" as="image" type="image/webp" href="/img/backdrops/mountains.webp" media="(min-width: 1024px)">
 {%- if page.look == 'photo' %}
 {%- comment -%}
-  The photo look (the home page): the mountains are the hero's backdrop on every screen, so a phone or a tablet gets
-  them too, as a smaller copy (1280 x 720) that fits its screen.
+  The photo look: the mountains are behind the top of the page (the home's hero, another page's band) on every
+  screen, so a phone or a tablet gets them too, as a smaller copy (1280 x 720) that fits its screen.
 {%- endcomment %}
 <link rel="preload" as="image" type="image/webp" href="/img/backdrops/mountains-1280.webp" media="(max-width: 1023px)">
 {%- endif %}
@@ -78,8 +79,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {%- comment -%}
-  Roboto Mono 300 is the photo look's weight (the home page, Dec 2, 2026: the redesign set every word in Light); a
-  browser only fetches a weight a page uses, so the other pages load what they did.
+  Roboto Mono 300 is the photo look's weight (Dec 2, 2026: the redesign set every word in Light); a browser only
+  fetches a weight a page uses, so the other pages load what they did.
 {%- endcomment %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,700;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="/site.css">

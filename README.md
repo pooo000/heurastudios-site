@@ -23,10 +23,11 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_layouts/default.html` | The page shell every page uses: `<head>`, header, page content, footer |
 | `_includes/head.html` | Everything in `<head>`: meta and link-preview tags, the theme script, fonts, CSS and JS |
 | `_includes/header.html`, `footer.html`, `logo.html` | The shared header (the sections, then Log in, the app's, and Book a demo, the booking page), footer (with the QOL suggestions box at its bottom) and logo |
-| `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (Dec 2, 2026, the home page's): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and hero, its sections as islands on the grey, and every word in Roboto Mono Light. See "The photo look" below |
-| `_layouts/blog.html`, `post.html` | Blog wrapper and a single post |
+| `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (the home page's since Dec 2, 2026; the Tools page's, the blog's and the legal pages' since Dec 3): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and its top (the home's hero, another page's band), and every word in Roboto Mono Light. See "The photo look" below |
+| `_layouts/blog.html`, `post.html` | Blog wrapper and a single post (its band: the title, the date and author, the report) |
+| `_layouts/legal.html` | The legal pages' layout (every version): the band with the title and what the page covers (or an earlier version's `note:`), then the document with its contents, read from its numbered `<h2 id>` sections |
 | `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
-| `tools/index.html` + `tools.css` + `tools.js` | Tools page: the notebook's tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
+| `tools/index.html` + `tools.css` + `tools.js` | Tools page: the band with the notebook's contents (every group and tool, a link each), then the tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
 | `openai-fine-tuning/` (`index.html`, `migrate.css`, `migrate.js`) | The OpenAI migration page: OpenAI's fine-tuning dates, a converter that turns an OpenAI fine-tuning file (JSONL) into the Studio's question,answer CSV in the browser (nothing is uploaded), and the steps to train it. The Studio's limits in `migrate.js` are the app's (`studio/projects.py`) |
@@ -35,7 +36,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_data/datasets.json` | The sets on the Datasets page, made from the app's library by `_tools/make-datasets.py` (don't edit by hand) |
 | `_data/datasets_page.yml` | The Datasets page's featured row and each topic's icon |
 | `recording.js` | Plays a screen recording while it's on screen, in the files for the current appearance (home and Tools) |
-| `privacy/`, `terms/` + `legal.css` | Privacy Policy and Terms of Service |
+| `privacy/`, `terms/` + `legal.css` | Privacy Policy and Terms of Service, and their earlier versions' pages (`privacy/2026-10-15/` and so on); `_layouts/legal.html` lays them out |
 | `waitlist/` | The old waitlist page (kept for old links) |
 | `blog/index.html`, `_posts/`, `blog.css` | Blog list and posts (Markdown) |
 | `site.css`, `site.js` | Shared by every page: color tokens, base styles, header, footer, the Appearance switch, the canvas in the side margins and the sheet under the column (screens 1360px and wider) |
@@ -125,13 +126,17 @@ Manage deployments > Edit > Version: New version. The `/exec` URL stays the same
 If the front matter is broken (a missing `---`, or a title containing a colon but no quotes), GitHub emails the
 error and the site keeps its last good version. Fix the file and commit again.
 
-## The photo look (the home page)
+## The photo look (the home page, the Tools page, the blog, the legal pages)
 
 Since Dec 2, 2026 the home page has the look of the "Corantic redesign" canvas (claude.ai, Main.dc.html), as Heura
 Studios (Ryan: "rebuild the new heurastudios landing site based on the new corantic site look", then "change the
-header just to training agents without machine learning specialist"). `look: photo` in a page's front matter turns it on: `_layouts/default.html` marks the root
-(`html.ov-photo`) and puts `_includes/photo-header.html` and `photo-footer.html` in place of the shared header and
-footer, and `_includes/head.html` adds `photo.css` and preloads a phone-sized copy of the photograph.
+header just to training agents without machine learning specialist"); since Dec 3 the Tools page, the blog and its
+posts, and the legal pages have it too (Ryan: "use the design skill and redesign the tools page and blog page and
+legal pages", then "remove the floating islands for these"). `look: photo` in a page's front matter turns it on (posts
+get it from `_config.yml`'s defaults): `_layouts/default.html` marks the root (`html.ov-photo`) and puts
+`_includes/photo-header.html` and `photo-footer.html` in place of the shared header and footer, and
+`_includes/head.html` adds `photo.css` and preloads a phone-sized copy of the photograph. The header and the footer
+underline the page you're on (front matter `current`).
 
 - **The hero:** the mountains photograph (`img/backdrops/mountains.webp`; under 1024px `mountains-1280.webp`, 1280 x
   720) from the top of the page to 260px above the hero's foot, fading out, under a veil (light, thicker on phones; dark
@@ -146,10 +151,24 @@ footer, and `_includes/head.html` adds `photo.css` and preloads a phone-sized co
   copyright and the Appearance setting.
 - **Past the ends** (the browser's bounce): the root's color is the photograph's veiled sky at the top and the footer's
   near black in the page's lower half.
-- **Type:** Roboto Mono Light (300) for every word; an error and a "sent" at 400.
+- **Type:** Roboto Mono Light (300) for every word; an error and a "sent" at 400 (and a legal page's bold words and
+  its table's first column). The blog's own words are DM Sans 400 and 700, its titles over the photograph included.
+- **The band** (every photo-look page but the home page): the photograph behind the header and the page's title,
+  fading out at the band's foot (`.ph-band` in `photo.css`), its veil a little whiter than the hero's on a computer,
+  so the small print reads over the forest. The band's words line up with the column under it: a page sets `--col` on
+  its `<main>` (Tools 1280px, the blog 880px, the legal pages 1080px from 1100px wide, else 880px). Under the band no
+  islands: the page's own color from edge to edge, the content in a plain `.ph-body`.
+  - **Tools:** under the title the notebook's contents, frosted: Write, Check, Train and Ship side by side, each a
+    link to its section with its tools under it (two and two on a tablet, the four names alone on a phone). Then a
+    group to a section, a hairline over each but the first, its tools two to a row, unboxed.
+  - **Blog:** the list on the page (the date in its own column), a post's text in an 880px column, about 75 letters
+    a line; a report to download is a frosted button in the band and a link at the end.
+  - **Legal:** the title and the page's description (an earlier version's note instead, frosted); the document's
+    twelve numbered sections as its contents, beside the words and staying in view from 1100px, folded at the top
+    under that. The pipeline wires that ran beside the titles (Nov 2026) went with the old look.
 
-`_tests/photo.test.js` checks the look; `home.test.js` the hero's words, buttons, legibility on the photograph and the
-recording.
+`_tests/photo.test.js` checks the look; `band.test.js` the other pages' band, its legibility and that there are no
+islands under it; `home.test.js` the hero's words, buttons, legibility on the photograph and the recording.
 
 ## Media and icons
 
@@ -175,12 +194,10 @@ recording.
   Arche. (corantic.com's, the new name's preview, came from a copy with the name changed.) Pruning's small model is
   the stand-in's, as the page's small print says the runs are simulated. The old pipeline Studio's tools (Grounding to
   Playground, Oct 29) were made with `_tools/record-tools.py`; their clips are in the history.
-- **Side margins and the sheet** (every page but the home page): on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
+- **Side margins and the sheet** (the pages not in the photo look): on screens 1360px and wider, the Studio's canvas (its grey and dot grid) fills the
   margins and stays still while the page scrolls (`body::before` in `site.css`, fixed), and the column is a sheet
   on it, the page's color with an edge (`main::before`). The header covers only the column, as the sheet's top
   (`.ov-top::before`), so beside it the canvas runs up to the top of the screen.
-- **Pipeline wires** (`_includes/wires.html`): decoration that makes a box a node on a pipeline, wires running in
-  from the screen's left edge and out past its right edge, beside each legal page's title (from 1100px, `legal.css`).
 - **The footer is a pipeline** (`_includes/footer.html`, styled in `site.css`): its sections are Studio nodes on
   the Studio's dark canvas, wired in order and across. Wires that pass a node run under or over it (`.ov-lane`);
   the nodes sit at fixed heights, so moving one means moving its wires' ends too. On a phone the nodes stack.

@@ -1,8 +1,10 @@
 // The Tools page (Ryan, Oct 29, 2026: "make tools a seperate page", "have every single feature have a video demo
 // thingy", then "dont put how to use. like just have the tool thingy and like have the video below"; Dec 2: today's
-// notebook instead of the old pipeline's tools, "feature fine tuning, pruning etc"). The notebook's tools in four
-// groups, each with what it takes and what it gives and, below that, its recording, made from the real Studio
-// (_tools/record-tools-notebook.py): light and dark, playing while it's on screen.
+// notebook instead of the old pipeline's tools, "feature fine tuning, pruning etc"; Dec 3: "use the design skill and
+// redesign the tools page", in the photo look, then "remove the floating islands for these"). The notebook's tools in
+// four groups, each with what it takes and what it gives and, below that, its recording, made from the real Studio
+// (_tools/record-tools-notebook.py): light and dark, playing while it's on screen. Over the mountains, under the title,
+// the notebook's contents: the four groups with their tools, each a link down to it.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -83,21 +85,60 @@ test('Tools is a page of its own: the heading, the lead, the small print, and ev
       assert.equal(await item.locator('.tl-new').count(), NEW.includes(name) ? 1 : 0, `${name}: new`);
     }
   }
-  // every tile is the same plain tile with a hairline edge, and every group's dot is the ink
+  // every tile is the same plain tile with a hairline edge; no boxes round the tools, no dots by the groups' names
   const tiles = await page.locator('.tl-tool .hm-tile').evaluateAll(ts => ts.map(t => {
     const cs = getComputedStyle(t);
     return { bg: cs.backgroundColor, edge: cs.borderTopWidth };
   }));
   assert.equal(new Set(tiles.map(t => t.bg)).size, 1, 'one plain tile for every tool');
   assert.ok(tiles.every(t => t.edge === '1px'), 'a hairline edge');
-  const dots = await page.locator('.tl-group .hm-dot').evaluateAll(ds => ds.map(d => getComputedStyle(d).backgroundColor));
-  const ink = await page.locator('main h2').first().evaluate(h => getComputedStyle(h).color);
-  assert.ok(dots.length === TOOLS.length && dots.every(d => d === ink), `ink dots: ${dots}`);
+  const boxes = await page.locator('.tl-tool, .tl-group').evaluateAll(es => es.map(e => {
+    const cs = getComputedStyle(e);
+    return [cs.backgroundColor, cs.borderTopLeftRadius, cs.boxShadow];
+  }));
+  assert.ok(boxes.every(([bg, r, shadow]) => bg === 'rgba(0, 0, 0, 0)' && r === '0px' && shadow === 'none'), `unboxed: ${boxes}`);
+  assert.equal(await page.locator('.hm-dot').count(), 0, 'no dots');
   // no Soon (Interviews works now), and no how-to: the tool, then its recording
   const words = await page.locator('main').innerText();
   assert.doesNotMatch(words, /\bSoon\b|How to|How it works|Step \d/i);
   assert.deepEqual(errors, []);
   await close();
+});
+
+// The notebook's contents, over the mountains under the title: the four groups side by side, each a link to its section
+// with its tools under it, each a link to its tool; two and two on a tablet; on a phone the four groups' names alone.
+test('the contents: every group and every tool, in order, each a link to it; on a phone the groups alone', async () => {
+  const { page, close } = await open();
+  const nav = page.getByRole('navigation', { name: 'Every tool' });
+  const groups = await nav.locator('.tl-index-name').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
+  assert.deepEqual(groups, TOOLS.map(([group]) => [group, `#${group.toLowerCase()}`]));
+  for (const [group] of TOOLS) {
+    assert.equal(await page.locator(`section#${group.toLowerCase()}`).getByRole('heading', { level: 2 }).innerText(), group);
+  }
+  const tools = await nav.locator('li a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
+  assert.deepEqual(tools, ALL.map(([name, clip]) => [name, `#${clip}`]));
+  assert.deepEqual(await nav.locator('.tl-new').evaluateAll(ns => ns.map(n => n.closest('li').querySelector('a').textContent)), NEW);
+  // in the band, over the photograph; the four side by side on a computer
+  const at = await page.evaluate(() => {
+    const r = s => document.querySelector(s).getBoundingClientRect();
+    return { nav: r('.tl-index'), band: r('.ph-band'), first: r('.tl-index-group:first-child'), last: r('.tl-index-group:last-child') };
+  });
+  assert.ok(at.nav.bottom <= at.band.bottom && at.nav.top >= at.band.top, 'in the band');
+  assert.ok(Math.abs(at.first.top - at.last.top) < 1 && at.last.left > at.first.right, 'side by side');
+  // a group's link lands on its section, a tool's on the tool
+  await nav.getByRole('link', { name: 'Pruning', exact: true }).click();
+  await page.waitForFunction(() => Math.abs(document.getElementById('pruning').getBoundingClientRect().top - 24) < 2);
+  await close();
+  for (const [width, shown] of [[768, 14], [390, 0]]) {
+    const small = await open({ viewport: { width, height: 900 } });
+    const names = await small.page.locator('.tl-index-name').evaluateAll(as => as.filter(a => a.getBoundingClientRect().width > 0).length);
+    const links = await small.page.locator('.tl-index li a').evaluateAll(as => as.filter(a => a.getBoundingClientRect().width > 0).length);
+    assert.deepEqual([names, links], [4, shown], `${width}px`);
+    const taps = await small.page.locator('.tl-index-name').evaluateAll(as => as.map(a => a.getBoundingClientRect().height));
+    assert.ok(width > 600 || taps.every(h => h >= 40), `${width}px: the groups' names to tap (${taps})`);
+    assert.ok(await small.page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${width}px: nothing sideways`);
+    await small.close();
+  }
 });
 
 test('each tool has its recording under it: light and dark, named for screen readers, and the files are all there', async () => {

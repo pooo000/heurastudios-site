@@ -2,9 +2,9 @@
 // suggestions and send them to contact@heurastudios.com"): a node of its own under the footer's row, on wires of its
 // own, with the suggestion (it grows as it's typed), an email (optional) and Send. It posts to the forms' Apps Script
 // (kind=suggestion), stood in for here; the script keeps it on the sheet's Suggestions tab and emails it to
-// contact@heurastudios.com (_backend/test checks that half). On the home page since Dec 2, 2026 (the photo look, from the
-// redesign canvas) it's the same form in one row of the footer: what it's for over the suggestion, which it labels,
-// the email beside it, then Send; no node and no wires.
+// contact@heurastudios.com (_backend/test checks that half). In the photo look (from the redesign canvas: the home page
+// since Dec 2, 2026, the Tools page, the blog and the legal pages since Dec 3) it's the same form in one row of the
+// footer: what it's for over the suggestion, which it labels, the email beside it, then Send; no node and no wires.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch, readPng } = require('./helpers');
@@ -12,6 +12,7 @@ const { startServer, launch, readPng } = require('./helpers');
 const SCRIPT = 'https://script.google.com/macros/s/AKfycbzZfe89ETbdFbdA9Yvv-BJn_RDsXYpnbazX_mfaa4_vJPWOwQsnIa13JanuQATVI6C8/exec';
 const PAGES = ['/', '/tools/', '/datasets/', '/openai-fine-tuning/', '/asteria/', '/waitlist/', '/privacy/', '/terms/',
   '/blog/', '/blog/what-teams-train/'];
+const PHOTO = ['/', '/tools/', '/privacy/', '/terms/', '/blog/', '/blog/what-teams-train/'];   // (the photo look's footer)
 
 let server, browser;
 test.before(async () => { server = await startServer(); browser = await launch(); });
@@ -59,7 +60,7 @@ test('every page has the QOL suggestions box at the bottom of its footer, postin
     const { page, errors, close } = await open(path);
     const at = path;
     assert.equal(await box(page).count(), 1, at);
-    if (path === '/') {   // the photo look's row: its line labels the suggestion, and there's no heading
+    if (PHOTO.includes(path)) {   // the photo look's row: its line labels the suggestion, and there's no heading
       assert.equal(await box(page).getByRole('heading').count(), 0, at);
       assert.equal(await box(page).getByLabel(HOME_LINE, { exact: true }).evaluate(t => t.id), 'ov-qol-text', at);
     } else {
@@ -97,7 +98,7 @@ test('sending a suggestion posts it with the email and the page it was sent from
   await send(page);
   const done = box(page).locator('#ov-qol-done');
   await done.waitFor();
-  assert.equal(await done.locator('.ov-qol-done-title').innerText(), 'Suggestion sent');
+  assert.equal(await done.locator('.ov-qol-done-title, .ph-qol-done-title').innerText(), 'Suggestion sent');
   assert.equal(await done.locator('#ov-qol-done-text').innerText(),
     'Thanks. The team reads every one, and writes to ann@acme.co if it has a question.');
   assert.equal(await focused(page), 'ov-qol-done', 'focus moves to what happened');
@@ -257,7 +258,7 @@ async function qolPipe(page) {
 
 test('on a computer it sits under the row, only as wide as its form needs, wired in from the left edge and out past the right, level with its name', async () => {
   for (const width of [1600, 1100, 900]) {
-    const { page, close } = await open('/terms/', { viewport: { width, height: 1000 } });
+    const { page, close } = await open('/datasets/', { viewport: { width, height: 1000 } });
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const q = await qolPipe(page);
     const at = `${width}px`;
@@ -287,7 +288,7 @@ test('on a computer it sits under the row, only as wide as its form needs, wired
 
 test('on a phone it’s the last node of the stack, a wire down into it from Contact, its fields one under another', async () => {
   for (const width of [320, 390, 768]) {
-    const { page, close } = await open('/terms/', { viewport: { width, height: 900 } });
+    const { page, close } = await open('/datasets/', { viewport: { width, height: 900 } });
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const q = await qolPipe(page);
     const at = `${width}px`;
@@ -311,7 +312,7 @@ test('on a phone it’s the last node of the stack, a wire down into it from Con
 
 for (const scheme of ['light', 'dark']) {
   test(`its words read at 4.5:1 or more and its fields’ edges at 3:1, on the footer’s dark canvas (${scheme})`, async () => {
-    const { page, close } = await open('/terms/', { colorScheme: scheme });
+    const { page, close } = await open('/datasets/', { colorScheme: scheme });
     const colors = await page.evaluate(() => {
       const node = document.querySelector('.ov-node.is-qol'), bg = getComputedStyle(node).backgroundColor;
       const css = (sel, prop = 'color') => getComputedStyle(node.querySelector(sel))[prop];
