@@ -40,6 +40,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `waitlist/` | The old waitlist page (kept for old links) |
 | `blog/index.html`, `_posts/`, `blog.css` | Blog list and posts (Markdown) |
 | `site.css`, `site.js` | Shared by every page: color tokens, base styles, header, footer, the Appearance switch, the canvas in the side margins and the sheet under the column (screens 1360px and wider) |
+| `scroll.js` + `lenis-1.3.27.min.js` | The heavy scroll, on every page (Dec 3, 2026, Ryan: "add the heavy scroll effect for the entire site"): on a computer the wheel and the trackpad move the page with weight, gliding on and easing to rest in about two-thirds of a second (Lenis 1.3.27, MIT: npm's `dist/lenis.min.js` as it ships, without its source map line; `lerp` 0.07 is the weight). Keys, the scrollbar, links, find in page, touch, a box that scrolls on its own and an open dialog keep the browser's own scroll. Off on phones and with Reduce Motion. `_tests/scroll.test.js` |
 | `form.js` | Shared form logic for every form: the inquiry form, the waitlists and the footer's QOL suggestions (validation, posting, error and success messages). Loaded on every page, from `_includes/head.html` |
 | `qol.js` | The footer's QOL suggestions box, on every page: its form (through `form.js`) and the suggestion growing as it's typed |
 | `_backend/` | The Apps Script behind the forms: `core.js` (logic, tested in Node) and `Code.gs` (Google wiring) |
