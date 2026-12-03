@@ -150,6 +150,13 @@
   .ph-acts > .ph-btn .ph-arrow { display: none; }
 }
 
+/* Trusted by (Ryan, Dec 3, 2026: "put trusted by engineering teams at intel"): under the buttons, the line, then the
+   names in a row, in the ink; a name at 24px (large type), a company's name in plain text, in the page's own type */
+.ph-trust { margin-top: 28px; font-size: 13px; line-height: 1.6; }
+.ph-trust-label { display: block; }
+.ph-trust-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin-top: 4px; }
+.ph-trust-name { font-size: 24px; line-height: 1.3; letter-spacing: -.03em; }
+
 /* ---- the band (Dec 3, 2026, Ryan: "use the design skill and redesign the tools page and blog page and legal pages"):
    the top of the Tools page, the blog and the legal pages, as the hero is the home page's. The photograph behind the
    header and the page's title, fading out at its foot; the words left, on the edge the text under them starts on.
