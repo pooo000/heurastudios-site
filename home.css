@@ -34,6 +34,28 @@
   .hm-toggle { grid-row: 3; grid-column: 1; justify-self: start; margin-top: 12px; }
 }
 
+/* Trusted by (Ryan, Dec 4, 2026: "insert it here in this empty space but like make it like the third image"): between
+   the recording and Specifications, on what the islands sit on (the grey on a computer, the page's color on a phone),
+   not an island: the line, small, in the secondary ink, then the companies' logos in a row, 34px tall, centred, with
+   at least the height of Intel's "n" (~23px) clear around each. A logo as its company sent it on a light page, reversed
+   to white on a dark one (the theme's own switch: data-theme, else the system's). */
+.hm-trust { padding: clamp(40px, 5vw, 72px) 0 clamp(16px, 2.5vw, 32px); text-align: center; }
+.hm-trust-label { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.hm-trust-names {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 28px clamp(36px, 6vw, 72px); margin-top: 28px;
+}
+.hm-trust-logo { display: block; width: auto; height: 34px; }
+.hm-trust-logo.hm-on-dark { display: none; }
+:root[data-theme="dark"] .hm-trust-logo.hm-on-light { display: none; }
+:root[data-theme="dark"] .hm-trust-logo.hm-on-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hm-trust-logo.hm-on-light { display: none; }
+  :root:not([data-theme="light"]) .hm-trust-logo.hm-on-dark { display: block; }
+}
+/* on a phone or a tablet the sections aren't islands: Specifications a little nearer, the strip being space enough */
+@media (max-width: 1023px) { .hm-trust + .ov-section { margin-top: clamp(56px, 9vw, 96px); } }
+
 /* the specifications: one row per part, its name and exactly what it is */
 .hm-specs > div {
   display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); column-gap: 24px;

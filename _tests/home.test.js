@@ -3,6 +3,7 @@
 // look, as Heura Studios: the mountains photograph behind a header of its own and the hero (a New pill for the latest
 // post, the headline it's had since Nov 16, Book a demo and Start training), the recording of one run
 // in Heura Studios floating over the lake with a Pause button (on a phone, a recording of the Studio at a phone's size),
+// since Dec 4 "Trusted by engineering teams at" and Intel's logo under it,
 // Specifications and the inquiry form as islands on the grey (Ryan, Nov 18: "if you want to ask a question, you don't
 // have to email the founder itself ... you just inquire"), and a footer near black over the photograph. Every word in
 // Roboto Mono Light. Quiet on purpose: the recording is the one thing that moves, and it stops with Pause, with Reduce
@@ -152,6 +153,85 @@ test('the hero’s Book a demo and Start training: side by side under the headli
     }
     assert.equal(await page.locator('.ph-acts .ph-arrow').isVisible(), width >= 360, `${where}: the arrow`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${where}: nothing scrolls sideways`);
+    await close();
+  }
+});
+
+// Trusted by (Ryan, Dec 4, 2026: "insert it here in this empty space but like make it like the third image", the third
+// a row of companies' logos under a small line): between the recording and Specifications, on what the islands sit on,
+// not an island. "Trusted by engineering teams at" small in the secondary ink (the type's checked here, its contrast in
+// the secondary text test), then the logos in a row, centred, no links. Intel's: the file Intel sent (Dec 4), 34px
+// tall, in its own proportions, with at least the height of its "n" clear above it; as sent on a light page, reversed
+// to white on a dark one, whether the system's or the Appearance setting's.
+test('Trusted by engineering teams at: Intel’s logo between the recording and Specifications, centred, like a row of logos', async () => {
+  const RATIO = 258 / 102;   // img/trusted/intel.webp and intel-white.webp
+  for (const scheme of ['light', 'dark']) {
+    for (const width of [320, 360, 390, 414, 768, 1024, 1280, 1600]) {
+      const { page, close } = await open('/', { viewport: { width, height: 860 }, colorScheme: scheme });
+      await page.evaluate(() => document.fonts.ready);
+      const where = `${scheme} ${width}px`;
+      await page.locator('.hm-trust').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => [...document.querySelectorAll('.hm-trust-logo')]
+        .some(i => getComputedStyle(i).display !== 'none' && i.complete && i.naturalWidth > 0));
+      const got = await page.evaluate(() => {
+        const strip = document.querySelectorAll('main > .hm-trust');
+        const el = strip[0];
+        const range = document.createRange();
+        range.selectNodeContents(el.querySelector('.hm-trust-label'));
+        const cs = getComputedStyle(el.querySelector('.hm-trust-label'));
+        return {
+          count: strip.length,
+          before: el.previousElementSibling.className, after: el.nextElementSibling.id,
+          label: el.querySelector('.hm-trust-label').textContent.trim(),
+          labelBoxes: [...range.getClientRects()].filter(q => q.width > 1).map(q => q.toJSON()),
+          labelStyle: { family: cs.fontFamily, weight: cs.fontWeight, size: parseFloat(cs.fontSize), color: cs.color },
+          caption: getComputedStyle(document.querySelector('.hm-caption')).color,
+          list: el.querySelector('ul').getAttribute('aria-labelledby'),
+          links: el.querySelectorAll('a').length,
+          items: [...el.querySelectorAll('.hm-trust-names > li')].map(li => [...li.querySelectorAll('img')]
+            .filter(i => getComputedStyle(i).display !== 'none')
+            .map(i => ({ alt: i.alt, src: new URL(i.src).pathname, loaded: i.complete && i.naturalWidth > 0, box: i.getBoundingClientRect().toJSON() }))),
+          film: document.querySelector('.hm-film').getBoundingClientRect().toJSON(),
+          specs: document.querySelector('#specs').getBoundingClientRect().toJSON(),
+          isle: { bg: getComputedStyle(el).backgroundColor, radius: getComputedStyle(el).borderTopLeftRadius },
+          sideways: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      assert.equal(got.count, 1, where);
+      assert.deepEqual([got.before, got.after], ['ph-hero', 'specs'], `${where}: after the hero, before Specifications`);
+      assert.equal(got.label, 'Trusted by engineering teams at', where);
+      assert.equal(got.labelBoxes.length, 1, `${where}: the line on one line`);
+      assert.match(got.labelStyle.family, /^"?Roboto Mono/, `${where}: the page's own type`);
+      assert.equal(got.labelStyle.weight, '300', `${where}: Light`);
+      assert.equal(got.labelStyle.size, 13, where);
+      assert.equal(got.labelStyle.color, got.caption, `${where}: the line in the secondary ink, as the caption`);
+      assert.equal(got.list, 'hm-trust-label', `${where}: the logos are the line's list`);
+      assert.equal(got.links, 0, `${where}: no links`);
+      assert.equal(got.items.length, 1, `${where}: one company`);
+      assert.equal(got.items[0].length, 1, `${where}: one logo shown for it`);
+      const logo = got.items[0][0];
+      const file = scheme === 'dark' ? '/img/trusted/intel-white.webp' : '/img/trusted/intel.webp';
+      assert.deepEqual([logo.alt, logo.src, logo.loaded], ['Intel', file, true], `${where}: Intel's logo, ${scheme === 'dark' ? 'reversed to white' : 'as sent'}`);
+      assert.ok(Math.abs(logo.box.height - 34) < 0.5, `${where}: 34px tall (${logo.box.height})`);
+      assert.ok(Math.abs(logo.box.width / logo.box.height - RATIO) < 0.02, `${where}: its own proportions`);
+      const label = got.labelBoxes[0];
+      assert.ok(got.film.bottom + 40 <= label.top, `${where}: under the recording, with room`);
+      assert.ok(label.bottom + 23 <= logo.box.top, `${where}: the height of Intel's "n" clear over the logo`);
+      assert.ok(logo.box.bottom + 40 <= got.specs.top, `${where}: over Specifications, with room`);
+      for (const [what, r] of [['the line', label], ['the logo', logo.box]]) {
+        assert.ok(Math.abs(r.left + r.width / 2 - width / 2) <= 1.5, `${where}: ${what} centred`);
+      }
+      assert.deepEqual([got.isle.bg, got.isle.radius], ['rgba(0, 0, 0, 0)', '0px'], `${where}: not an island`);
+      assert.equal(got.sideways, false, `${where}: nothing scrolls sideways`);
+      await close();
+    }
+  }
+  // the Appearance setting, against the system's: Dark on a light system shows the white logo, Light on a dark one the logo as sent
+  for (const [system, theme, file] of [['light', 'dark', '/img/trusted/intel-white.webp'], ['dark', 'light', '/img/trusted/intel.webp']]) {
+    const { page, close } = await open('/', { viewport: { width: 1280, height: 860 }, colorScheme: system });
+    await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+    const shown = await page.locator('.hm-trust-logo').evaluateAll(is => is.filter(i => getComputedStyle(i).display !== 'none').map(i => new URL(i.src).pathname));
+    assert.deepEqual(shown, [file], `${theme} chosen on a ${system} system`);
     await close();
   }
 });
@@ -638,7 +718,7 @@ for (const width of [1280, 834, 375]) {
 for (const scheme of ['light', 'dark']) {
   test(`secondary text reads at 4.5:1 or more (${scheme})`, async () => {
     const { page, close } = await open('/', { colorScheme: scheme });
-    const pairs = await page.evaluate(() => ['.hm-caption', '.hm-specs dd', '.hm-fine'].map(sel => {
+    const pairs = await page.evaluate(() => ['.hm-caption', '.hm-trust-label', '.hm-specs dd', '.hm-fine'].map(sel => {
       const el = document.querySelector(sel);
       let bg = 'rgba(0, 0, 0, 0)';
       for (let e = el; e && /rgba\(.*, 0\)$/.test(bg); e = e.parentElement) bg = getComputedStyle(e).backgroundColor;

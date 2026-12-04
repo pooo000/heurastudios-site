@@ -26,7 +26,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (the home page's since Dec 2, 2026; the Tools page's, the blog's and the legal pages' since Dec 3): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and its top (the home's hero, another page's band), and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post (its band: the title, the date and author, the report) |
 | `_layouts/legal.html` | The legal pages' layout (every version): the band with the title and what the page covers (or an earlier version's `note:`), then the document with its contents, read from its numbered `<h2 id>` sections |
-| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
+| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, Trusted by, specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: the band with the notebook's contents (every group and tool, a link each), then the tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -146,6 +146,18 @@ underline the page you're on (front matter `current`).
   `index.html` for a new one), the headline in two lines ("Training agents without", "Machine Learning specialists"),
   Book a demo and Start training, and the recording, floating over the lake.
 - **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
+- **Trusted by** (Dec 4, 2026, Ryan: "insert it here in this empty space but like make it like the third image", the
+  third a row of companies' logos under a small line): between the recording and Specifications, on what the islands
+  sit on, not an island (`.hm-trust` in `index.html` and `home.css`). "Trusted by engineering teams at" (13px, the
+  secondary ink), then the logos in a row, 34px tall, centred, no links. Intel's is the file Intel sent with its
+  written OK (Dec 4, to Leo; Ryan passed it on), made into `img/trusted/intel.webp` (as sent, for light pages) and
+  `intel-white.webp` (reversed to white, for dark pages, which Intel's guidelines allow) by `_tools/trusted-logo.py`:
+  cropped and lifted off its white, nothing else changed, the ® kept. At least the height of its "n" (~23px) stays
+  clear around it. Add a company as another `<li class="hm-trust-name">` with its two `img`s (`hm-on-light`,
+  `hm-on-dark`) and its name as their `alt`, only with the artwork that company sent with its written permission (not a
+  copy redrawn or found online), following the conditions it came with. `home.test.js` checks the place, the line, the
+  logo (file, size, proportions, clear space, light and dark, the Appearance setting) and the centring; the secondary
+  text test, the line's contrast.
 - **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
   phone or a tablet they're as on every page.
 - **The footer:** full width, near black over the same photograph, always dark: the logo and its line, Product, Legal
