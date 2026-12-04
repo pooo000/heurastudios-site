@@ -7,6 +7,16 @@
   var toggle = document.querySelector('.hm-toggle');
   if (video && toggle && video.canPlayType && window.ovRecording) ovRecording(video, toggle);
 
+  // ---- Examples: each loop plays as the recording does (on screen, its own Pause and Play, Reduce Motion)
+  var examples = document.querySelectorAll('.hm-ex');
+  for (var i = 0; i < examples.length; i++) {
+    var loop = examples[i].querySelector('.hm-ex-video');
+    var button = examples[i].querySelector('.hm-ex-toggle');
+    if (loop && button && loop.canPlayType && window.ovRecording) {
+      ovRecording(loop, button, { play: button.getAttribute('data-play'), pause: button.getAttribute('data-pause') });
+    }
+  }
+
   // ---- Inquiries (the shared form logic is in form.js)
 
   var form = document.getElementById('hm-form');

@@ -5,9 +5,9 @@
 // in Heura Studios floating over the lake with a Pause button (on a phone, a recording of the Studio at a phone's size),
 // Specifications and the inquiry form as islands on the grey (Ryan, Nov 18: "if you want to ask a question, you don't
 // have to email the founder itself ... you just inquire"), and a footer near black over the photograph. Every word in
-// Roboto Mono Light. Quiet on purpose: the recording is the one thing that moves, and it stops with Pause, with Reduce
-// Motion, and off screen. No text under 11px, no "we". (photo.test.js: the photograph, the islands on the grey, the
-// footer.)
+// Roboto Mono Light. Quiet on purpose: the recording (and, since Dec 4, the two Examples' loops: examples.test.js) are
+// the only things that move, and each stops with Pause, with Reduce Motion, and off screen. No text under 11px, no
+// "we". (photo.test.js: the photograph, the islands on the grey, the footer.)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launch, readPng } = require('./helpers');

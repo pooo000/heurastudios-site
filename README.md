@@ -26,7 +26,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (the home page's since Dec 2, 2026; the Tools page's, the blog's and the legal pages' since Dec 3): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and its top (the home's hero, another page's band), and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post (its band: the title, the date and author, the report) |
 | `_layouts/legal.html` | The legal pages' layout (every version): the band with the title and what the page covers (or an earlier version's `note:`), then the document with its contents, read from its numbered `<h2 id>` sections |
-| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
+| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, Examples (the FPV drone and the robot arm), specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: the band with the notebook's contents (every group and tool, a link each), then the tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -45,7 +45,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `qol.js` | The footer's QOL suggestions box, on every page: its form (through `form.js`) and the suggestion growing as it's typed |
 | `_backend/` | The Apps Script behind the forms: `core.js` (logic, tested in Node) and `Code.gs` (Google wiring) |
 | `_tests/` | Playwright page tests (run against the Jekyll build) |
-| `_tools/` | Python scripts that make the screen recordings, the logo/icon files and the Datasets page's data |
+| `_tools/` | Python scripts that make the screen recordings, the logo/icon files and the Datasets page's data; `arm-example/`, the simulator behind the home page's robot arm example |
 | `img/`, `reports/` | Images, recordings, report PDFs |
 | `_config.yml` | Site config, including `app_url` (the app, where Log in and Start training go), `demo_url` (the Cal.com booking page behind every Book a demo) and `form_endpoint` (the Apps Script URL) |
 
@@ -146,6 +146,12 @@ underline the page you're on (front matter `current`).
   `index.html` for a new one), the headline in two lines ("Training agents without", "Machine Learning specialists"),
   Book a demo and Start training, and the recording, floating over the lake.
 - **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
+- **Examples** (Dec 4, 2026), the first island: two machines running models trained in Heura Studios, both in a
+  simulator. Each is a silent loop repainted black (`img/examples/<name>*`), what it is, three numbers and a Pause of
+  its own; `recording.js` plays them as it plays the recording. On a phone, the left half of each loop (the camera and
+  its boxes) at 4:3, from its own `-phone` files. The FPV drone's loop is 16 s of exam circuit 13000 from its post's
+  video (`img/blog/arche-pilot-flight.mp4`, from 5 s), linking to the post; the robot arm's is 21 s of its exam run
+  3001, and `_tools/arm-example/README.md` says how it was made, with every number on the page.
 - **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
   phone or a tablet they're as on every page.
 - **The footer:** full width, near black over the same photograph, always dark: the logo and its line, Product, Legal
@@ -175,7 +181,8 @@ underline the page you're on (front matter `current`).
     form and the sample chat below. Sections under a band take `.ph-sec`: a hairline over each but the first.
 
 `_tests/photo.test.js` checks the look; `band.test.js` the other pages' band, its legibility and that there are no
-islands under it; `home.test.js` the hero's words, buttons, legibility on the photograph and the recording.
+islands under it; `home.test.js` the hero's words, buttons, legibility on the photograph and the recording;
+`examples.test.js` the Examples.
 
 ## Media and icons
 

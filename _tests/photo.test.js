@@ -146,7 +146,7 @@ test('on a computer the sections are islands on the grey, not on a photograph: r
       const b = e.getBoundingClientRect(); return { x: b.x, y: b.y + scrollY, w: b.width, h: b.height, radius: getComputedStyle(e).borderTopLeftRadius };
     }));
     const at = scheme;
-    assert.equal(isles.length, 2, `${at}: Specifications and Inquiries`);
+    assert.equal(isles.length, 3, `${at}: Examples, Specifications and Inquiries`);
     for (const isle of isles) {
       assert.ok(Math.abs(isle.w - 1280) < 1 && Math.abs(isle.x - (width - 1280) / 2) < 1, `${at}: 1280px wide, in the middle (${isle.x}, ${isle.w})`);
       assert.equal(isle.radius, `${r}px`, `${at}: rounded`);

@@ -1,0 +1,250 @@
+{
+ "eyes_v1": {
+  "pictures": 1132,
+  "train": {
+   "loss": 9.1722,
+   "losses": [
+    17.2096,
+    11.4793,
+    10.4939,
+    9.7537,
+    9.3272,
+    9.1722
+   ],
+   "steps": 1698,
+   "stopped": false,
+   "train_s": 2026.7
+  },
+  "test": {
+   "pictures": 282,
+   "passed": 269,
+   "drawn": 644,
+   "found": 648,
+   "hit": 638,
+   "belt_drawn": 489,
+   "belt_hit": 489,
+   "wrong_color": 1,
+   "recall": 0.9907,
+   "precision": 0.9846,
+   "belt_recall": 1.0,
+   "eval_s": 22.0
+  },
+  "pack_speed_random_input": {
+   "torch_ms": 82.8,
+   "onnx_ms": 98.1
+  },
+  "runtime_speed_test_frames": {
+   "frames": 200,
+   "median_ms": 84.3,
+   "p90_ms": 101.8,
+   "cores": 2
+  }
+ },
+ "exam": [
+  {
+   "seed": 3001,
+   "eyes": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3001,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0,
+    "eyes_ms_median": 91.2,
+    "eyes_ms_p90": 167.9,
+    "looks": 998,
+    "wall_s": 584.5
+   },
+   "reference": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3001,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0
+   }
+  },
+  {
+   "seed": 3002,
+   "eyes": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3002,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0,
+    "eyes_ms_median": 176.4,
+    "eyes_ms_p90": 225.8,
+    "looks": 998,
+    "wall_s": 720.5
+   },
+   "reference": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3002,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0
+   }
+  },
+  {
+   "seed": 3003,
+   "eyes": {
+    "parts": 18,
+    "right": 18,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3003,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0,
+    "eyes_ms_median": 197.0,
+    "eyes_ms_p90": 234.3,
+    "looks": 998,
+    "wall_s": 912.8
+   },
+   "reference": {
+    "parts": 18,
+    "right": 18,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3003,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0
+   }
+  },
+  {
+   "seed": 3004,
+   "eyes": {
+    "parts": 16,
+    "right": 16,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3004,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0,
+    "eyes_ms_median": 94.3,
+    "eyes_ms_p90": 173.3,
+    "looks": 998,
+    "wall_s": 524.7
+   },
+   "reference": {
+    "parts": 16,
+    "right": 16,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3004,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0
+   }
+  },
+  {
+   "seed": 3005,
+   "eyes": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3005,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0,
+    "eyes_ms_median": 116.8,
+    "eyes_ms_p90": 222.5,
+    "looks": 998,
+    "wall_s": 715.3
+   },
+   "reference": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3005,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 18,
+    "misses": 0
+   }
+  },
+  {
+   "seed": 3006,
+   "eyes": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3006,
+    "source": "eyes",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0,
+    "eyes_ms_median": 199.9,
+    "eyes_ms_p90": 239.4,
+    "looks": 998,
+    "wall_s": 979.2
+   },
+   "reference": {
+    "parts": 17,
+    "right": 17,
+    "wrong": 0,
+    "missed": 0,
+    "dropped": 0,
+    "other": 0,
+    "seed": 3006,
+    "source": "reference",
+    "belt": 0.2,
+    "picks": 19,
+    "misses": 0
+   }
+  }
+ ],
+ "video": {
+  "seed": 3001,
+  "from_s": 37.0,
+  "to_s": 58.0,
+  "frames": 631,
+  "same_events_as_exam_run": true
+ }
+}
