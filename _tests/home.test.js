@@ -1,8 +1,7 @@
 // The home page (Oct 24, 2026: the post-training positioning). Since Dec 2, 2026 (Ryan: "rebuild the new heurastudios
 // landing site based on the new corantic site look", then "keep the training agents without"), the redesign canvas's
 // look, as Heura Studios: the mountains photograph behind a header of its own and the hero (a New pill for the latest
-// post, the headline it's had since Nov 16, Book a demo and Start training, and since Dec 3 under them "Trusted by
-// engineering teams at Intel"), the recording of one run
+// post, the headline it's had since Nov 16, Book a demo and Start training), the recording of one run
 // in Heura Studios floating over the lake with a Pause button (on a phone, a recording of the Studio at a phone's size),
 // Specifications and the inquiry form as islands on the grey (Ryan, Nov 18: "if you want to ask a question, you don't
 // have to email the founder itself ... you just inquire"), and a footer near black over the photograph. Every word in
@@ -72,8 +71,7 @@ test('the hero: the New pill, the headline on its own, Book a demo and Start tra
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('h1 br').count(), 1, 'two lines');
   assert.deepEqual(await page.locator('.ph-hero-in > *').evaluateAll(es => es.map(e => e.className.split(' ')[0])),
-    ['ph-pill', 'ph-title', 'ph-acts', 'ph-trust', 'hm-film'],
-    'nothing else: no name over it, no line under the headline; under the buttons, Trusted by (Dec 3)');
+    ['ph-pill', 'ph-title', 'ph-acts', 'hm-film'], 'nothing else: no name over it, no line under it');
   assert.doesNotMatch(await page.locator('.ph-hero').innerText(), /Meet Heura Studios/);
   const pill = page.locator('.ph-hero a.ph-pill');
   assert.equal((await pill.innerText()).replace(/\s+/g, ' ').trim(), 'New Arche flies an FPV drone at 120 km/h');
@@ -158,55 +156,6 @@ test('the hero’s Book a demo and Start training: side by side under the headli
   }
 });
 
-// Trusted by (Ryan, Dec 3, 2026: "put trusted by engineering teams at intel"): under the buttons and over the recording,
-// one sentence, "Trusted by engineering teams at Intel": the line, then the names in a row, centred, each on one line.
-// A name is plain text in the page's own type and ink (Roboto Mono Light), not a link and not a picture.
-test('Trusted by engineering teams at Intel: under the buttons, over the recording, centred, in the page’s own type', async () => {
-  for (const width of [320, 360, 375, 390, 414, 768, 1024, 1280, 1600]) {
-    const { page, close } = await open('/', { viewport: { width, height: 860 } });
-    await page.evaluate(() => document.fonts.ready);
-    const where = `${width}px`;
-    const trust = page.locator('.ph-hero-in > p.ph-trust');
-    assert.equal(await trust.count(), 1, where);
-    assert.equal((await trust.textContent()).replace(/\s+/g, ' ').trim(), 'Trusted by engineering teams at Intel', where);
-    assert.deepEqual(await trust.locator('.ph-trust-name').allTextContents(), ['Intel'], where);
-    assert.equal(await trust.locator('a, img, svg, picture').count(), 0, `${where}: words only, no link`);
-    const got = await page.evaluate(() => {
-      const box = s => document.querySelector(s).getBoundingClientRect().toJSON();
-      const text = el => {   // the words' own boxes, line by line
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return [...range.getClientRects()].filter(q => q.width > 1).map(q => q.toJSON());
-      };
-      const style = s => {
-        const cs = getComputedStyle(document.querySelector(s));
-        return { family: cs.fontFamily, weight: cs.fontWeight, size: parseFloat(cs.fontSize), color: cs.color };
-      };
-      return {
-        acts: box('.ph-acts'), film: box('.hm-film'), label: text(document.querySelector('.ph-trust-label')),
-        names: [...document.querySelectorAll('.ph-trust-name')].map(text),
-        style: { label: style('.ph-trust-label'), name: style('.ph-trust-name'), title: style('.ph-title') },
-        sideways: document.documentElement.scrollWidth > innerWidth,
-      };
-    });
-    assert.equal(got.label.length, 1, `${where}: the line on one line`);
-    for (const n of got.names) assert.equal(n.length, 1, `${where}: a name on one line`);
-    const [label, name] = [got.label[0], got.names[0][0]];
-    assert.ok(got.acts.bottom <= label.top && label.bottom <= name.top + 0.5 && name.bottom <= got.film.top,
-      `${where}: the buttons, the line, the name, then the recording`);
-    for (const [what, r] of [['the line', label], ['the name', name]]) {
-      assert.ok(Math.abs(r.left + r.width / 2 - width / 2) <= 1.5, `${where}: ${what} centred`);
-    }
-    assert.match(got.style.label.family, /^"?Roboto Mono/, `${where}: the page's own type`);
-    assert.equal(got.style.name.family, got.style.label.family, `${where}: the name in the page's type too`);
-    assert.deepEqual([got.style.label.weight, got.style.name.weight], ['300', '300'], `${where}: Light`);
-    assert.deepEqual([got.style.label.color, got.style.name.color], [got.style.title.color, got.style.title.color], `${where}: the ink`);
-    assert.deepEqual([got.style.label.size, got.style.name.size], [13, 24], where);
-    assert.equal(got.sideways, false, `${where}: nothing scrolls sideways`);
-    await close();
-  }
-});
-
 // The words over the photograph: the pill, the headline, the header's, centred or in their row; and readable on
 // it, measured against the photograph itself (its pixels, with the words hidden; the pill's and Start training's frosted
 // fill stays, as the words sit on it): 4.5:1, or 3:1 for large type (24px, or 18.66px bold). Light: the ink on the light
@@ -220,7 +169,7 @@ for (const scheme of ['light', 'dark']) {
         const img = new Image(); img.src = m[1]; await img.decode();
         await document.fonts.ready;
       });
-      const words = await page.evaluate(() => [...document.querySelectorAll('.ph-top a, .ph-hero-in > .ph-pill, .ph-title, .ph-acts > .ph-btn-glass, .ph-trust-label, .ph-trust-name')]
+      const words = await page.evaluate(() => [...document.querySelectorAll('.ph-top a, .ph-hero-in > .ph-pill, .ph-title, .ph-acts > .ph-btn-glass')]
         .filter(el => el.getBoundingClientRect().width > 0 && !el.matches('.ov-btn-primary'))
         .map(el => {
           const range = document.createRange();
@@ -230,10 +179,9 @@ for (const scheme of ['light', 'dark']) {
           return { what: el.textContent.trim().slice(0, 24), color: s.color, size: parseFloat(s.fontSize), weight: Number(s.fontWeight),
             boxes: r.map(q => ({ x: Math.max(0, Math.floor(q.x)), y: Math.max(0, Math.floor(q.y)), w: Math.ceil(q.width), h: Math.ceil(q.height) })) };
         }));
-      assert.ok(words.length >= 6, `${width}: words found`);
-      assert.ok(words.some(w => w.what === 'Intel'), `${width}: Trusted by's name measured`);
+      assert.ok(words.length >= 4, `${width}: words found`);
       // the photograph alone behind them
-      await page.addStyleTag({ content: '.ph-top *, .ph-hero-in > :not(.hm-film), .ph-acts > *, .ph-trust * { color: transparent !important; } .ph-pill-tag, .ph-arrow { visibility: hidden !important; } .ph-top svg { visibility: hidden !important; }' });
+      await page.addStyleTag({ content: '.ph-top *, .ph-hero-in > :not(.hm-film), .ph-acts > * { color: transparent !important; } .ph-pill-tag, .ph-arrow { visibility: hidden !important; } .ph-top svg { visibility: hidden !important; }' });
       await page.waitForTimeout(150);
       const shot = readPng(await page.screenshot());
       for (const w of words) {
@@ -674,7 +622,7 @@ for (const width of [1280, 834, 375]) {
       };
       const acts = document.querySelector('.ph-acts').children;
       return {
-        middles: ['.ph-pill', '.ph-title', '.ph-trust-name'].map(s => mid(document.querySelector(s)))
+        middles: ['.ph-pill', '.ph-title'].map(s => mid(document.querySelector(s)))
           .concat((acts[0].getBoundingClientRect().left + acts[acts.length - 1].getBoundingClientRect().right) / 2),
         lines: ['.ph-pill', '.ph-title'].map(s => getComputedStyle(document.querySelector(s).parentElement).textAlign),
         heads: [...document.querySelectorAll('main section h2:not(.ov-sr)')].map(left),

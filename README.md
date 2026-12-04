@@ -26,7 +26,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (the home page's since Dec 2, 2026; the Tools page's, the blog's and the legal pages' since Dec 3): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and its top (the home's hero, another page's band), and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post (its band: the title, the date and author, the report) |
 | `_layouts/legal.html` | The legal pages' layout (every version): the band with the title and what the page covers (or an earlier version's `note:`), then the document with its contents, read from its numbered `<h2 id>` sections |
-| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training, Trusted by), the screen recording, specs, the inquiry form |
+| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: the band with the notebook's contents (every group and tool, a link each), then the tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -144,14 +144,7 @@ underline the page you're on (front matter `current`).
   720) from the top of the page to 260px above the hero's foot, fading out, under a veil (light, thicker on phones; dark
   in dark). The header sits on it (not sticky), then the New pill (the latest post: update its words and link in
   `index.html` for a new one), the headline in two lines ("Training agents without", "Machine Learning specialists"),
-  Book a demo and Start training, Trusted by (below), and the recording, floating over the lake.
-- **Trusted by** (Dec 3, 2026, Ryan: "put trusted by engineering teams at intel"): under the buttons, one sentence,
-  "Trusted by engineering teams at Intel": the line (13px), then the names in a row (24px, large type), centred, in
-  the page's own type and ink (`.ph-trust` in `index.html` and `photo.css`). Add a company as another
-  `<span class="ph-trust-name">` in `.ph-trust-names`. A name is plain text. To show a company's logo in its place, use
-  the artwork the company sent with its written permission (not a copy redrawn or found online), with the company's
-  name as its `alt`, and follow the conditions that came with it (a trademark symbol, an acknowledgement line, size,
-  clear space, colours). `home.test.js` checks the words, the order, the centring and that they read on the photograph.
+  Book a demo and Start training, and the recording, floating over the lake.
 - **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
 - **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
   phone or a tablet they're as on every page.
