@@ -68,6 +68,77 @@ js: [/recording.js, /home.js]
     </div>
   </div>
 
+  {%- comment -%}
+    Examples (Ryan, Dec 4, 2026: "go with examples and insert the fpv drone stuff and do another example with a
+    robotic arm that identifies like moving objects and sorts different colors of like a factory item just run it on
+    a sim"): machines running models trained in Heura Studios, both in a simulator. Each is a silent loop repainted
+    black (the drone post's look; the models saw the normal render), with what it is and three numbers under it. The
+    drone's loop is 16 s of exam circuit 13000 from the post's video; the arm's is 21 s of its own exam run 3001 (how
+    it was made, and every number: _tools/arm-example/README.md). home.js plays them as it plays the recording: on
+    screen, Pause and Play, Reduce Motion. On a phone, the left half of each (the camera and its boxes) at 4:3.
+  {%- endcomment %}
+  <section class="ov-section hm-examples" id="examples" aria-labelledby="hm-examples-title">
+    <div class="ov-wrap">
+      <div class="ov-head">
+        <h2 id="hm-examples-title" class="ov-h2">Examples</h2>
+        <p class="ov-section-lead">Two machines running models trained in Heura Studios, both in a simulator.</p>
+      </div>
+      <div class="hm-ex-list">
+        <article class="hm-ex" id="example-drone" aria-labelledby="hm-ex-drone">
+          <div class="hm-ex-frame">
+            <video class="hm-ex-video" width="1680" height="720" muted loop playsinline controls preload="none"
+              data-light="/img/examples/fpv-drone" data-dark="/img/examples/fpv-drone"
+              data-phone-light="/img/examples/fpv-drone-phone" data-phone-dark="/img/examples/fpv-drone-phone"
+              aria-label="A first-person stretch of a racing circuit at about 120 km/h, repainted black. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown.">
+              <source src="/img/examples/fpv-drone-phone.mp4" type="video/mp4" media="(max-width: 599px)">
+              <source src="/img/examples/fpv-drone-phone.webm" type="video/webm" media="(max-width: 599px)">
+              <source src="/img/examples/fpv-drone.mp4" type="video/mp4">
+              <source src="/img/examples/fpv-drone.webm" type="video/webm">
+            </video>
+          </div>
+          <div class="hm-ex-body">
+            <div class="hm-ex-words">
+              <h3 id="hm-ex-drone" class="hm-ex-title">FPV drone</h3>
+              <p class="hm-ex-line">A Boxes model spots every pillar, block and arch. Arche, 2B, calls the line and the speed after one fine-tune, and a safety planner checks each call.</p>
+              <a class="hm-ex-link" href="/blog/arche-in-hardware-fpv-drones/">Read how it flies<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <dl class="hm-ex-stats">
+              <div><dt>set speed</dt><dd>120 km/h</dd></div>
+              <div><dt>laps finished on circuits it had never flown</dt><dd>6 of 10</dd></div>
+              <div><dt>to fine-tune Arche on one GPU</dt><dd>14.5 min</dd></div>
+            </dl>
+            <button class="hm-ex-toggle" type="button" data-play="Play the drone video" data-pause="Pause the drone video" hidden>Pause</button>
+          </div>
+        </article>
+        <article class="hm-ex" id="example-arm" aria-labelledby="hm-ex-arm">
+          <div class="hm-ex-frame">
+            <video class="hm-ex-video" width="1680" height="720" muted loop playsinline controls preload="none"
+              data-light="/img/examples/robot-arm" data-dark="/img/examples/robot-arm"
+              data-phone-light="/img/examples/robot-arm-phone" data-phone-dark="/img/examples/robot-arm-phone"
+              aria-label="A simulated sorting cell, repainted black. Left: the camera over a conveyor belt, each part in a box of its colour with its label and score, and a bar showing the belt’s speed, the parts sorted and what the arm is doing. Right: the whole cell, a robot arm lifting parts off the belt with a suction cup into a red, a green and a blue bin, each bin’s count above it.">
+              <source src="/img/examples/robot-arm-phone.mp4" type="video/mp4" media="(max-width: 599px)">
+              <source src="/img/examples/robot-arm-phone.webm" type="video/webm" media="(max-width: 599px)">
+              <source src="/img/examples/robot-arm.mp4" type="video/mp4">
+              <source src="/img/examples/robot-arm.webm" type="video/webm">
+            </video>
+          </div>
+          <div class="hm-ex-body">
+            <div class="hm-ex-words">
+              <h3 id="hm-ex-arm" class="hm-ex-title">Robot arm</h3>
+              <p class="hm-ex-line">Its eyes are a Boxes model trained on frames from the simulator. It finds each part riding the belt and calls it red, green or blue; plain code meets the part with a suction cup and drops it in its bin.</p>
+            </div>
+            <dl class="hm-ex-stats">
+              <div><dt>parts in the right bin over 6 runs it had never seen</dt><dd>102 of 102</dd></div>
+              <div><dt>for the eyes to look once, on 2 CPU cores</dt><dd>84 ms</dd></div>
+              <div><dt>to train the eyes on those 2 cores, no GPU</dt><dd>34 min</dd></div>
+            </dl>
+            <button class="hm-ex-toggle" type="button" data-play="Play the robot arm video" data-pause="Pause the robot arm video" hidden>Pause</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="ov-section" id="specs" aria-labelledby="hm-specs-title">
     <div class="ov-wrap ov-split">
       <div class="ov-head">

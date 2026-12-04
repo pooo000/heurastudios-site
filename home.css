@@ -53,8 +53,67 @@
   :root:not([data-theme="light"]) .hm-trust-logo.hm-on-light { display: none; }
   :root:not([data-theme="light"]) .hm-trust-logo.hm-on-dark { display: block; }
 }
-/* on a phone or a tablet the sections aren't islands: Specifications a little nearer, the strip being space enough */
+/* on a phone or a tablet the sections aren't islands: the next one (Examples) a little nearer, the strip being space enough */
 @media (max-width: 1023px) { .hm-trust + .ov-section { margin-top: clamp(56px, 9vw, 96px); } }
+
+/* Examples (Dec 4, 2026): two machines running models trained in Heura Studios, in a simulator. Each a silent loop
+   repainted black (the drone post's look), what it is beside three numbers under it, and Pause at the end of the row.
+   The frame shows the loop's first frame until the video has one of its own; on a phone, the left half of each loop
+   (the camera and its boxes) at 4:3. */
+.hm-ex-list { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: clamp(32px, 3vw, 48px); }
+.hm-ex { scroll-margin-top: 32px; }
+.hm-ex-frame {
+  position: relative; overflow: hidden; aspect-ratio: 1680 / 720; border-radius: 14px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .06);
+  background: #000 center / cover no-repeat;
+}
+#example-drone .hm-ex-frame { background-image: url("/img/examples/fpv-drone.webp"); }
+#example-arm .hm-ex-frame { background-image: url("/img/examples/robot-arm.webp"); }
+.hm-ex-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-ex-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; column-gap: clamp(24px, 3.5vw, 56px);
+  align-items: start; margin-top: 24px;
+}
+.hm-ex-title { font-size: 22px; font-weight: 300; line-height: 1.3; }
+.hm-ex-line { margin-top: 10px; max-width: 52ch; font-size: 15px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.hm-ex-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px;
+  font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.hm-ex-link .ph-arrow { width: 16px; height: 16px; flex: none; }
+@media (hover: hover) { .hm-ex-link:hover { text-decoration-thickness: 2px; } }
+.hm-ex-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.hm-ex-stats > div {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+.hm-ex-stats dd { font-size: 24px; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hm-ex-stats dt { font-size: 13px; font-weight: 300; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.hm-ex-toggle {
+  position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 300; line-height: 1; cursor: pointer;
+}
+.hm-ex-toggle::before { content: ""; position: absolute; inset: -4px 0; }   /* 44px to tap */
+.hm-ex-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hm-ex-toggle[hidden] { display: none; }
+/* a tablet or a small computer: the words and Pause in a row, the numbers under them */
+@media (max-width: 1023px) {
+  .hm-ex-body { grid-template-columns: minmax(0, 1fr) auto; }
+  .hm-ex-stats { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+}
+/* a phone: the camera half of each loop at 4:3, everything in one column, Pause last */
+@media (max-width: 599px) {
+  .hm-ex-frame { aspect-ratio: 960 / 720; border-radius: 12px; }
+  #example-drone .hm-ex-frame { background-image: url("/img/examples/fpv-drone-phone.webp"); }
+  #example-arm .hm-ex-frame { background-image: url("/img/examples/robot-arm-phone.webp"); }
+  .hm-ex-body { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  .hm-ex-stats { grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-top: 20px; }
+  .hm-ex-stats > div { flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .hm-ex-stats dd { font-size: 20px; }
+  .hm-ex-stats dt { max-width: 24ch; text-align: right; }
+  .hm-ex-toggle { grid-row: 3; justify-self: start; margin-top: 16px; }
+}
 
 /* the specifications: one row per part, its name and exactly what it is */
 .hm-specs > div {
