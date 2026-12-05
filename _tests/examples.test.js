@@ -48,13 +48,20 @@ test('Examples sit between the hero and Specifications: the drone and the arm, e
   }
   assert.deepEqual(await page.locator('#example-drone .hm-ex-stats > div').evaluateAll(ds => ds.map(d => d.querySelector('dd').innerText)),
     ['120 km/h', '6 of 10', '14.5 min']);
-  // the drone's story is its post
+  // each machine's story is its post: the drone's
   const link = page.locator('#example-drone .hm-ex-link');
   assert.equal(await link.innerText(), 'Read how it flies');
   assert.equal(await link.getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
   const post = await page.request.get(server.url + '/blog/arche-in-hardware-fpv-drones/');
   assert.equal(post.status(), 200);
   assert.match(await post.text(), /Arche in Hardware: FPV drones/);
+  // and the arm's, its own post (Dec 5)
+  const armLink = page.locator('#example-arm .hm-ex-link');
+  assert.equal(await armLink.innerText(), 'Read how it sorts');
+  assert.equal(await armLink.getAttribute('href'), '/blog/boxes-in-hardware-robot-arms/');
+  const armPost = await page.request.get(server.url + '/blog/boxes-in-hardware-robot-arms/');
+  assert.equal(armPost.status(), 200);
+  assert.match(await armPost.text(), /Boxes in Hardware: robot arms/);
   const html = await page.content();
   assert.doesNotMatch(html, /ARM_(LINE|STAT)/, 'nothing left to fill in');
   assert.deepEqual(errors, []);

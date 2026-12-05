@@ -163,7 +163,8 @@ underline the page you're on (front matter `current`).
   its own; `recording.js` plays them as it plays the recording. On a phone, the left half of each loop (the camera and
   its boxes) at 4:3, from its own `-phone` files. The FPV drone's loop is 16 s of exam circuit 13000 from its post's
   video (`img/blog/arche-pilot-flight.mp4`, from 5 s), linking to the post; the robot arm's is 21 s of its exam run
-  3001, and `_tools/arm-example/README.md` says how it was made, with every number on the page.
+  3001, linking to its own post ("Boxes in Hardware: robot arms", Dec 5), and `_tools/arm-example/README.md` says how
+  it was made, with every number on the page and in the post.
 - **Under the hero:** on a computer the sections are islands on the grey (`--canvas`), not on a fixed photograph; on a
   phone or a tablet they're as on every page.
 - **The footer:** full width, near black over the same photograph, always dark: the logo and its line, Product, Legal

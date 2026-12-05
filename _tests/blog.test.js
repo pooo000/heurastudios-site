@@ -39,6 +39,16 @@ const ARCHE = '/blog/arche-in-hardware-fpv-drones/';
 const ARCHE_TITLE = 'Arche in Hardware: FPV drones';
 const ARCHE_SUMMARY = 'Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read.';
 
+// the arm post (Ryan, Dec 5, 2026: "make another blog for this one. make it kinda same style with the process of boxing
+// and machining movement etc"): the home page's robot arm example, its eyes a Boxes model and the rest plain code
+const ARM = '/blog/boxes-in-hardware-robot-arms/';
+const ARM_TITLE = 'Boxes in Hardware: robot arms';
+const ARM_SUMMARY = 'A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a ' +
+  'simulated robot arm, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the arm put 102 ' +
+  'of 102 parts in the right bin.';
+const ARM_IMAGES = ['/img/blog/arm-hs-boxes-tab.jpg', '/img/blog/arm-hs-boxes-grid.jpg', '/img/blog/arm-hs-boxes-editor.jpg',
+  '/img/blog/arm-pick-time.png', '/img/blog/arm-cell-map.jpg', '/img/blog/arm-eyes-loss.png', '/img/blog/arm-exam.png'];
+
 async function open(p, options = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, ...options });
   const page = await ctx.newPage();
@@ -55,34 +65,34 @@ test('the blog lists the posts, newest first, each with its date, summary and re
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Blog');
   assert.equal(await page.locator('.bl-lead').textContent(), 'Model reports and notes from the Heura Studios team.');
   const hrefs = await page.locator('.bl-list > li h2 a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  assert.deepEqual(hrefs, [ARCHE, TEAMS, SLEEP, SMB, POST]);
-  for (const [n, href, title, summary] of [[0, ARCHE, ARCHE_TITLE, ARCHE_SUMMARY]]) {
+  assert.deepEqual(hrefs, [ARM, ARCHE, TEAMS, SLEEP, SMB, POST]);
+  for (const [n, href, title, summary, day] of [[0, ARM, ARM_TITLE, ARM_SUMMARY, 5], [1, ARCHE, ARCHE_TITLE, ARCHE_SUMMARY, 1]]) {
     const item = page.locator('.bl-list > li').nth(n);
-    assert.equal(await item.locator('time').textContent(), 'December 1, 2026');
-    assert.equal(await item.locator('time').getAttribute('datetime'), '2026-12-01');
+    assert.equal(await item.locator('time').textContent(), `December ${day}, 2026`);
+    assert.equal(await item.locator('time').getAttribute('datetime'), `2026-12-0${day}`);
     assert.equal(await item.getByRole('link', { name: title }).getAttribute('href'), href);
     assert.equal(await item.locator('.bl-summary').textContent(), summary);
     assert.equal(await item.locator('.bl-report').count(), 0, 'no report to download');
   }
-  const newest = page.locator('.bl-list > li').nth(1);
+  const newest = page.locator('.bl-list > li').nth(2);
   assert.equal(await newest.locator('time').textContent(), 'November 18, 2026');
   assert.equal(await newest.locator('time').getAttribute('datetime'), '2026-11-18');
   assert.equal(await newest.getByRole('link', { name: TEAMS_TITLE }).getAttribute('href'), TEAMS);
   assert.equal(await newest.locator('.bl-summary').textContent(), TEAMS_SUMMARY);
   assert.equal(await newest.locator('.bl-report').count(), 0, 'no report to download');
-  const sleep = page.locator('.bl-list > li').nth(2);
+  const sleep = page.locator('.bl-list > li').nth(3);
   assert.equal(await sleep.locator('time').textContent(), 'November 8, 2026');
   assert.equal(await sleep.locator('time').getAttribute('datetime'), '2026-11-08');
   assert.equal(await sleep.getByRole('link', { name: SLEEP_TITLE }).getAttribute('href'), SLEEP);
   assert.equal(await sleep.locator('.bl-summary').textContent(), SLEEP_SUMMARY);
   assert.equal(await sleep.locator('.bl-report').count(), 0, 'no report to download');
-  const first = page.locator('.bl-list > li').nth(3);
+  const first = page.locator('.bl-list > li').nth(4);
   assert.equal(await first.locator('time').textContent(), 'October 15, 2026');
   assert.equal(await first.locator('time').getAttribute('datetime'), '2026-10-15');
   assert.equal(await first.getByRole('link', { name: SMB_TITLE }).getAttribute('href'), SMB);
   assert.equal(await first.locator('.bl-summary').textContent(), SMB_SUMMARY);
   assert.equal(await first.locator('.bl-report').count(), 0, 'a post without a report has no report link');
-  const second = page.locator('.bl-list > li').nth(4);
+  const second = page.locator('.bl-list > li').nth(5);
   assert.equal(await second.locator('time').textContent(), 'October 14, 2026');
   assert.equal(await second.locator('time').getAttribute('datetime'), '2026-10-14');
   const link = second.getByRole('link', { name: TITLE });
@@ -291,6 +301,58 @@ test('the teams post: eight jobs, each with its script, data, tests and where it
   await close();
 });
 
+test('the arm post: its title, byline, the loop, the Boxes tab, the machine movement, the specs, the limits and the way in', async () => {
+  const { page, errors, status, close } = await open(ARM);
+  assert.equal(status, 200);
+  assert.equal(await page.title(), `${ARM_TITLE} – Heura Studios`);
+  assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), ARM_TITLE);
+  assert.equal(await page.locator('.bl-byline').innerText(), 'December 5, 2026, by Ryan');
+  assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), ARM_SUMMARY);
+  assert.deepEqual(await page.locator('.bl-post h2').allTextContents(), ['The Boxes feature: how the arm sees',
+    'Machine movement: from a box to the bin', 'The specs', 'What we learned on the way', 'Why a CPU is the point',
+    'Limits', 'Train your own']);
+  assert.deepEqual(await page.locator('.bl-post h3').evaluateAll(hs => hs.filter(h => !h.closest('.bl-studio')).map(h => h.textContent)),
+    ['By the numbers', 'The cell', 'The eyes', 'Results']);
+  // the loop, as on the home page: silent, looping, the .mp4 first for iPhones, a poster until it plays
+  const video = page.locator('.bl-post video');
+  assert.equal(await video.count(), 1);
+  assert.deepEqual(await video.evaluate(v => [v.autoplay, v.muted, v.loop, v.playsInline, v.getAttribute('poster')]),
+    [true, true, true, true, '/img/examples/robot-arm.webp']);
+  assert.deepEqual(await video.locator('source').evaluateAll(ss => ss.map(s => [s.type, s.getAttribute('src')])),
+    [['video/mp4', '/img/examples/robot-arm.mp4'], ['video/webm', '/img/examples/robot-arm.webm']]);
+  assert.ok((await video.getAttribute('aria-label')).length > 80, 'the loop described');
+  await page.waitForFunction(() => document.querySelector('.bl-post video').currentTime > 0);
+  // every picture: there, the size it says, and what it shows in words
+  const imgs = await page.locator('.bl-post img').evaluateAll(is => is.map(i => [new URL(i.src).pathname, i.getAttribute('alt'),
+    +i.getAttribute('width'), +i.getAttribute('height')]));
+  assert.deepEqual(imgs.map(i => i[0]), ARM_IMAGES);
+  for (const [src, alt, w, h] of imgs) {
+    assert.ok(alt && alt.length > 40, `${src}: every picture says what it shows`);
+    await page.locator(`.bl-post img[src="${src}"]`).scrollIntoViewIfNeeded();
+    const natural = await page.locator(`.bl-post img[src="${src}"]`).evaluate(async i => { await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
+    assert.deepEqual(natural, [w, h], `${src}: as big as it says`);
+  }
+  // the machine movement, step by step, and the numbers
+  assert.equal(await page.locator('.bl-post ol > li').count(), 7, 'from a box to the bin, in seven steps');
+  const tiles = await page.locator('.bl-stats > div').evaluateAll(ds => ds.map(d => d.querySelector('b').textContent));
+  assert.deepEqual(tiles, ['102 of 102', '0', '3.75M', '1,132', '34 min', '99.1%', '84 ms', '15.4 MB', '3.4 s']);
+  const card = page.getByRole('group', { name: 'The eyes’ run, laid out like the Boxes tab in Heura Studios' });
+  assert.deepEqual(await card.locator('h3').allTextContents(), ['Tests', 'Training', 'Serving']);
+  const exam = page.locator('table.bl-compact');
+  assert.deepEqual(await exam.locator('tr').last().locator('td').allTextContents(), ['All 6', '102', '102', '0', '0', '102']);
+  // where it comes from, and the way in
+  assert.equal(await page.getByRole('link', { name: 'Arche in Hardware' }).getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
+  assert.equal(await page.locator('.bl-post').getByRole('link', { name: 'Start training' }).getAttribute('href'),
+    'https://app.heurastudios.com/signup');
+  // the house words: Arche, never Heura Arche; no Kaggle; honest about the arm and the speed
+  const words = await page.locator('.bl-post').innerText();
+  assert.doesNotMatch(words, /Heura Arche|Kaggle/);
+  assert.match(words, /The arm is plain code/);
+  assert.match(words, /isn’t real time on two cores/);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
 test('the report PDF is served as it is', async () => {
   const res = await fetch(server.url + PDF);
   assert.equal(res.status, 200);
@@ -339,7 +401,7 @@ test('the blog has Log in, Book a demo and Start training, like every other page
 
 test('the blog fits a phone, in light and dark', async () => {
   for (const colorScheme of ['light', 'dark']) {
-    for (const p of ['/blog/', POST, SMB, SLEEP, TEAMS]) {
+    for (const p of ['/blog/', POST, SMB, SLEEP, TEAMS, ARM]) {
       const { page, close } = await open(p, { viewport: { width: 375, height: 800 }, colorScheme });
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(wide <= 0, `${p} (${colorScheme}) scrolls sideways by ${wide}px`);

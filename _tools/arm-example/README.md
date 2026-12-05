@@ -6,7 +6,7 @@ sim". He picked eyes from Heura Studios with plain code for the arm (over Arche 
 
 ## What it is
 
-A sorting cell in PyBullet: a KUKA iiwa (pybullet_data's) with a suction cup beside a conveyor belt at 0.20 m/s. Parts
+A sorting cell in PyBullet: a KUKA iiwa (pybullet_data's) with a suction cup beside a conveyor belt set to 0.20 m/s. Parts
 of three colors (red, green, blue) and three shapes (cube, puck, block) ride the belt, 2.4 to 4 seconds apart. One
 camera looks down the belt from above its near side.
 
@@ -19,6 +19,12 @@ camera looks down the belt from above its near side.
   first, meets it on the moving belt, comes down until the cup's vacuum holds (the sim's contact, as a vacuum sensor
   would tell it), and drops it in the bin of the color the eyes called.
 - **The reference** is the same arm told exactly where every part is and what color it is (`control.Truth`).
+- **The belt is set to 0.20 m/s; the parts ride at about 0.18.** `cell.py` carries a part by setting its speed to the
+  belt's at every step, and friction with the (still) belt body takes about 0.02 m/s back within the step: measured
+  0.182 m/s from the parts' true positions (Dec 5). The eyes' tracker reads 0.181. The post tells it as a lesson.
+- **The arm can be outrun.** A pick takes about 3.4 s; with a part every 2.4 to 4 s, two close together can beat it. The
+  reference on seeds 201-203 (not the exam's): 47 of 50 in the right bin at 0.20 m/s (3 off the end); 52 of 67 at
+  0.25 m/s with a part every 1.8 to 3 s. The exam's 6 runs had no part get away, for the eyes or the reference.
 
 ## The numbers
 
@@ -55,3 +61,22 @@ font: `npm pack @fontsource/roboto-mono@5.3.0` unpacked into `fonts/` here. Then
     bash encode.sh vid3001 0 630 ../../img/examples/robot-arm
 
 `run.py` runs the reference alone (3 runs, about 10 s each).
+
+## The post (Dec 5): "Boxes in Hardware: robot arms"
+
+`_posts/2026-12-05-boxes-in-hardware-robot-arms.md`, in the drone post's shape. Its pictures:
+
+- `charts.py`: `img/blog/arm-eyes-loss.png` (the loss of each epoch, from `models/eyes-v1/report.json`),
+  `arm-pick-time.png` (one pick's median stages over the exam's 111 picks, from the arm's log in `exam.py`'s output)
+  and `arm-exam.png` (parts in the right bin, run by run). Roboto Mono from the fontsource package, made into `.ttf`
+  files with fontTools (matplotlib can't read `.woff`).
+- `cellmap.py`: `img/blog/arm-cell-map.jpg`, the cell from above; what the camera sees is its picture's edges taken
+  onto the belt's plane with `eyes.to_world`.
+- The Studio screenshots (`arm-hs-boxes-tab.jpg`, `-grid.jpg`, `-editor.jpg`): a throwaway Heura Studios from the app
+  repo's `live` (`6952357`), `HEURA_STUDIO_DIR=/tmp/hs-arm python3 web.py --fake-engine --port 8010`, a local account
+  through `POST /api/studio/signup`, a model "Robot arm eyes", and the real Import a dataset with a YOLO zip of 121
+  frames (training runs 1009 and the first 50 of 1010; 325 boxes): 97 examples and 24 tests. Dark mode, 1440 x 900 at
+  1.25x. A Boxes run started there on those 97 got 2 of 24 test frames fully right after its first round of 8 epochs
+  and was stopped in its second: 97 frames of small parts are too few for the Studio's strict frame test, and the post
+  shows only the import, as the drone post did.
+- In every number the post states, the source is above: `models/eyes-v1/report.json`, `results.json`, the exam's log.

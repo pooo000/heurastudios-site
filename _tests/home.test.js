@@ -75,8 +75,9 @@ test('the hero: the New pill, the headline on its own, Book a demo and Start tra
     ['ph-pill', 'ph-title', 'ph-acts', 'hm-film'], 'nothing else: no name over it, no line under it');
   assert.doesNotMatch(await page.locator('.ph-hero').innerText(), /Meet Heura Studios/);
   const pill = page.locator('.ph-hero a.ph-pill');
-  assert.equal((await pill.innerText()).replace(/\s+/g, ' ').trim(), 'New Arche flies an FPV drone at 120 km/h');
-  assert.equal(await pill.getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
+  // (the latest post: the robot arm's since Dec 5, the drone's before)
+  assert.equal((await pill.innerText()).replace(/\s+/g, ' ').trim(), 'New A robot arm sorts 102 of 102 parts');
+  assert.equal(await pill.getAttribute('href'), '/blog/boxes-in-hardware-robot-arms/');
   assert.deepEqual(await page.locator('.ph-acts > a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href'), a.classList.contains('ov-btn-primary')])),
     [['Book a demo', DEMO, true], ['Start training', 'https://app.heurastudios.com/signup', false]]);
   const [pb, h1, acts] = await Promise.all(['.ph-pill', 'h1', '.ph-acts'].map(s => page.locator(s).boundingBox()));
