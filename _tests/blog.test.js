@@ -40,12 +40,13 @@ const ARCHE_TITLE = 'Arche in Hardware: FPV drones';
 const ARCHE_SUMMARY = 'Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read.';
 
 // the arm post (Ryan, Dec 5, 2026: "make another blog for this one. make it kinda same style with the process of boxing
-// and machining movement etc"): the home page's robot arm example, its eyes a Boxes model and the rest plain code
-const ARM = '/blog/boxes-in-hardware-robot-arms/';
-const ARM_TITLE = 'Boxes in Hardware: robot arms';
+// and machining movement etc"; his title: "arche in hardware: industrial cobots"): the home page's robot arm example,
+// its eyes a Boxes model and the rest plain code (no Arche in the cell: the post says so)
+const ARM = '/blog/arche-in-hardware-industrial-cobots/';
+const ARM_TITLE = 'Arche in Hardware: industrial cobots';
 const ARM_SUMMARY = 'A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a ' +
-  'simulated robot arm, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the arm put 102 ' +
-  'of 102 parts in the right bin.';
+  'simulated industrial cobot, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the cobot ' +
+  'put 102 of 102 parts in the right bin.';
 const ARM_IMAGES = ['/img/blog/arm-hs-boxes-tab.jpg', '/img/blog/arm-hs-boxes-grid.jpg', '/img/blog/arm-hs-boxes-editor.jpg',
   '/img/blog/arm-pick-time.png', '/img/blog/arm-cell-map.jpg', '/img/blog/arm-eyes-loss.png', '/img/blog/arm-exam.png'];
 
@@ -341,13 +342,14 @@ test('the arm post: its title, byline, the loop, the Boxes tab, the machine move
   const exam = page.locator('table.bl-compact');
   assert.deepEqual(await exam.locator('tr').last().locator('td').allTextContents(), ['All 6', '102', '102', '0', '0', '102']);
   // where it comes from, and the way in
-  assert.equal(await page.getByRole('link', { name: 'Arche in Hardware' }).getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
+  assert.equal(await page.getByRole('link', { name: 'the first Arche in Hardware' }).getAttribute('href'), '/blog/arche-in-hardware-fpv-drones/');
   assert.equal(await page.locator('.bl-post').getByRole('link', { name: 'Start training' }).getAttribute('href'),
     'https://app.heurastudios.com/signup');
   // the house words: Arche, never Heura Arche; no Kaggle; honest about the arm and the speed
   const words = await page.locator('.bl-post').innerText();
   assert.doesNotMatch(words, /Heura Arche|Kaggle/);
   assert.match(words, /The arm is plain code/);
+  assert.match(words, /there’s no Arche in this cell/);
   assert.match(words, /isn’t real time on two cores/);
   assert.deepEqual(errors, []);
   await close();

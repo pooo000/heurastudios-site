@@ -138,7 +138,7 @@ test('and on the blog as Jekyll builds it, its own words in DM Sans, a post’s 
   const built = await startServer(buildSite());
   try {
     for (const p of ['/blog/', '/blog/heura-eval-004/', '/blog/sleep-training/', '/blog/what-teams-train/',
-      '/blog/arche-in-hardware-fpv-drones/', '/blog/boxes-in-hardware-robot-arms/']) {
+      '/blog/arche-in-hardware-fpv-drones/', '/blog/arche-in-hardware-industrial-cobots/']) {
       await checkWords(built.url, p, PHOTO);
     }
     const words = await checkWords(built.url, '/blog/why-heura-studios-fits-small-business/', PHOTO);

@@ -1,11 +1,11 @@
 ---
-title: "Boxes in Hardware: robot arms"
-description: "A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a simulated robot arm, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the arm put 102 of 102 parts in the right bin."
+title: "Arche in Hardware: industrial cobots"
+description: "A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a simulated industrial cobot, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the cobot put 102 of 102 parts in the right bin."
 author: Ryan
 date: 2026-12-05 15:00:00 -0800
 ---
 
-Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, a Boxes model trained in 34 minutes on two CPU cores is the only eyes of a simulated robot arm, sorting parts by color off a moving belt.
+Heura Studios trains a model for the one context you need it in, from reading a data set to steering a robot. Here, a Boxes model trained in 34 minutes on two CPU cores is the only eyes of a simulated industrial cobot, sorting parts by color off a moving belt.
 
 <figure>
 <video class="bl-wide" poster="/img/examples/robot-arm.webp" width="1680" height="720" autoplay muted loop playsinline preload="auto" aria-label="A simulated sorting cell repainted black. On the left, the camera over a conveyor belt: each part in a box of its colour with its label and score, a white robot arm coming down on the parts with a suction cup, and a bar at the bottom showing the belt’s speed, the parts sorted and what the arm is doing. On the right, the whole cell from the far end of the belt: the arm lifting parts into a red, a green and a blue bin, each bin’s count above it.">
@@ -15,7 +15,7 @@ Heura Studios trains a model for the one context you need it in, from reading a 
 <figcaption>21 seconds of exam run 3001, a run the eyes had never seen: six parts taken off the moving belt and dropped in the bin of the color the eyes called, 15 sorted and 15 right by the end. Left: the camera over the belt, with the boxes the eyes drew at their latest look and what the arm is doing at the bottom. The video is repainted black for clarity; the eyes saw the normal render. Right: the whole cell, each bin’s count over it, and a ring around the part the arm is going for, where the eyes put it.</figcaption>
 </figure>
 
-The drone in [Arche in Hardware](/blog/arche-in-hardware-fpv-drones/) had two trained parts: a Boxes model that saw, and Arche, which called the line. This post is about the first of those on its own. There’s no Arche in this cell. The Boxes model is the only part of it that learned anything, and everything else is plain code. If a small detector, trained on a CPU from frames nobody boxed by hand, can run a sorting line, the Boxes tab is a way into machines all by itself.
+The drone in [the first Arche in Hardware](/blog/arche-in-hardware-fpv-drones/) had two trained parts: a Boxes model that saw, and Arche, which called the line. This post is about the first of those on its own: there’s no Arche in this cell. The Boxes model is the only part of it that learned anything, and everything else is plain code. If a small detector, trained on a CPU from frames nobody boxed by hand, can run a sorting line, the Boxes tab is a way into machines all by itself.
 
 Three parts run the cell: a Boxes model sees, plain code turns its boxes into parts on the belt and picks the next one, and the arm’s controller moves its seven joints and the suction cup.
 
@@ -82,7 +82,7 @@ A robot arm knows nothing about the parts. All it can do is set its seven joints
 
 Everything runs in [PyBullet](https://pybullet.org), an open-source physics simulator.
 
-- **Arm:** a KUKA LBR iiwa, 7 joints, PyBullet’s own model of it, with a suction cup on its flange.
+- **Arm:** a KUKA LBR iiwa, a 7-joint collaborative robot (a cobot, built to work beside people), PyBullet’s own model of it, with a suction cup on its flange.
 - **Physics:** 240 steps a second.
 - **Belt:** 2.6 m long, 40 cm wide and 30 cm off the floor, set to 0.20 m/s. The parts ride it at about 0.18: more on that below.
 - **Parts:** cubes 5 cm a side, pucks 6.4 cm across and blocks 7.2 × 4.8 × 3.6 cm, each red, green or blue, each a little different in shade. A new one every 2.4 to 4 seconds, anywhere within 11 cm of the belt’s middle, turned any way.

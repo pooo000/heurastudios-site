@@ -62,9 +62,11 @@ font: `npm pack @fontsource/roboto-mono@5.3.0` unpacked into `fonts/` here. Then
 
 `run.py` runs the reference alone (3 runs, about 10 s each).
 
-## The post (Dec 5): "Boxes in Hardware: robot arms"
+## The post (Dec 5): "Arche in Hardware: industrial cobots"
 
-`_posts/2026-12-05-boxes-in-hardware-robot-arms.md`, in the drone post's shape. Its pictures:
+`_posts/2026-12-05-arche-in-hardware-industrial-cobots.md`, in the drone post's shape. The title is Ryan's (it was
+"Boxes in Hardware: robot arms"); there's no Arche in the cell, and the post says so near the top and in its limits.
+Its pictures:
 
 - `charts.py`: `img/blog/arm-eyes-loss.png` (the loss of each epoch, from `models/eyes-v1/report.json`),
   `arm-pick-time.png` (one pick's median stages over the exam's 111 picks, from the arm's log in `exam.py`'s output)

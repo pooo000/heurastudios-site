@@ -58,10 +58,10 @@ test('Examples sit between the hero and Specifications: the drone and the arm, e
   // and the arm's, its own post (Dec 5)
   const armLink = page.locator('#example-arm .hm-ex-link');
   assert.equal(await armLink.innerText(), 'Read how it sorts');
-  assert.equal(await armLink.getAttribute('href'), '/blog/boxes-in-hardware-robot-arms/');
-  const armPost = await page.request.get(server.url + '/blog/boxes-in-hardware-robot-arms/');
+  assert.equal(await armLink.getAttribute('href'), '/blog/arche-in-hardware-industrial-cobots/');
+  const armPost = await page.request.get(server.url + '/blog/arche-in-hardware-industrial-cobots/');
   assert.equal(armPost.status(), 200);
-  assert.match(await armPost.text(), /Boxes in Hardware: robot arms/);
+  assert.match(await armPost.text(), /Arche in Hardware: industrial cobots/);
   const html = await page.content();
   assert.doesNotMatch(html, /ARM_(LINE|STAT)/, 'nothing left to fill in');
   assert.deepEqual(errors, []);
