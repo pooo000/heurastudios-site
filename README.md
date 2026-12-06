@@ -145,7 +145,10 @@ underline the page you're on (front matter `current`).
   in dark). The header sits on it (not sticky), then the New pill (the latest post: update its words and link in
   `index.html` for a new one), the headline in two lines ("Training agents without", "Machine Learning specialists"),
   Book a demo and Start training, and the recording, floating over the lake.
-- **The recording** is the Studio's dark one (Rosé Pine) on light and dark pages alike, in a frame of its base color.
+- **The recording** is the Studio's dark one (GitHub Dark High Contrast since Dec 5, 2026; Rosé Pine before) on light
+  and dark pages alike, in a frame of its page color (`#0a0c10`, `.hm-frame` in `home.css`; `home.test.js` holds the
+  frame to the first frames' own corners, so a new dark look needs both changed). On a dark page, where the recording
+  is as dark as the page under it, the frame is edged with the Studio's own hairline (`#525964`).
 - **Trusted by** (Dec 4, 2026, Ryan: "insert it here in this empty space but like make it like the third image", the
   third a row of companies' logos under a small line): between the recording and Specifications, on what the islands
   sit on, not an island (`.hm-trust` in `index.html` and `home.css`). "Trusted by engineering teams at" (13px, the
@@ -209,16 +212,21 @@ islands under it; `home.test.js` the hero's words, buttons, legibility on the ph
   on a phone). To re-record: `python3 _tools/record-notebook.py <app checkout> img` with `--dark`, `--phone` and
   `--phone --dark` (about 5 minutes each). Needs ffmpeg and Playwright for Python. The Studio runs with stand-ins for
   Heura Arche (it answers as its brief says) and its trainer (seconds a run, and a LoRA a real one's size); the
-  caption says they're simulated. Last recorded Nov 18, 2026, from the app's `live` (48e2b71): Rosé Pine Dawn in
-  light, Rosé Pine in dark.
+  caption says they're simulated. The dark files (the ones the home page plays) were last recorded Dec 6, 2026, from
+  the app's `live` (08e34c7), in the dark look it has since Dec 5, GitHub Dark High Contrast (Ryan: "can you do new
+  recordings for heurastudios, like the dark version? cuz we changed the actual color of it"); the pointer is that
+  look's purple there. The light files, which no page plays, are still Nov 18's, from `live` 48e2b71 (Rosé Pine Dawn).
 - **Tool recordings** (`img/tools/<clip>*`): one short clip per tool on the Tools page (since Dec 2, 2026 the
   notebook's tools, from script.md to Pruning), light and dark (`<clip>-dark.*`): `.mp4` (H.264), `.webm` (VP9) and
   the first frame (`.webp`). Each is a 4:3 piece of the real Studio (the page at 1280 x 800, drawn at 2x) at full size.
   Made with `_tools/record-tools-notebook.py`, which runs the app with the docs site's harness
   (heurastudios-docs `scripts/screens`: stand-ins for the trainer and the model, Fernbrook's demo notebooks) and plays
-  one scene a tool, slowed down and sped back up like the home page's recording; its docstring says how. The clips
-  here were recorded Dec 2 from the app's `pruning-dec1` (live c17bf63 plus Pruning) as it is: Heura Studios, Heura
-  Arche. (corantic.com's, the new name's preview, came from a copy with the name changed.) Pruning's small model is
+  one scene a tool, slowed down and sped back up like the home page's recording; its docstring says how. The light
+  clips were recorded Dec 2 from the app's `pruning-dec1` (live c17bf63 plus Pruning) as it is: Heura Studios, Heura
+  Arche. The dark clips were recorded again Dec 6 from `live` (08e34c7), in GitHub Dark High Contrast, the app's dark
+  look since Dec 5: they also show what the app gained in those days (the Pruning size picked from the app's own
+  list, the Output section's shorter Pruning link), which the light clips don't yet.
+  (corantic.com's, the new name's preview, came from a copy with the name changed.) Pruning's small model is
   the stand-in's, as the page's small print says the runs are simulated. The old pipeline Studio's tools (Grounding to
   Playground, Oct 29) were made with `_tools/record-tools.py`; their clips are in the history.
 - **The old look** (`look: classic`, no page uses it since Dec 3, 2026): side margins with the fixed photograph and

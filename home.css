@@ -3,13 +3,21 @@
 /* The hero itself (the photograph, the header over it, the words and the buttons) is the photo look's: photo.css. */
 
 /* the recording: a run in Heura Studios, floating over the photograph's lake (the redesign canvas, Dec 2, 2026), in the
-   Studio's dark appearance (Rosé Pine) on light and dark pages alike, in a frame of its base color, #191724 */
+   Studio's dark appearance (GitHub Dark High Contrast since Dec 5, 2026; Rosé Pine before) on light and dark pages
+   alike, in a frame of its page color, #0a0c10 */
 .hm-film { margin: clamp(48px, 7vw, 88px) auto 0; max-width: 1180px; text-align: left; }
 .hm-frame {
   position: relative; overflow: hidden; aspect-ratio: 1440 / 900; border-radius: 14px;
   box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 40px 90px -30px rgb(0 0 0 / .55);
   /* the recording's first frame, until the video has one of its own */
-  background: #191724 url("/img/notebook-run-dark.webp") center / cover no-repeat;
+  background: #0a0c10 url("/img/notebook-run-dark.webp") center / cover no-repeat;
+}
+/* on a dark page the recording is as dark as the page under it (#0a0c10 on #0c0c0c), so its frame is edged with the
+   Studio's own hairline, the color of the lines inside the recording (the theme's own switch: data-theme, else the
+   system's); on a light page the soft edge above and the shadow are enough */
+:root[data-theme="dark"] .hm-frame { box-shadow: 0 0 0 1px #525964, 0 40px 90px -30px rgb(0 0 0 / .55); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hm-frame { box-shadow: 0 0 0 1px #525964, 0 40px 90px -30px rgb(0 0 0 / .55); }
 }
 .hm-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* on a phone, the Studio recorded at a phone's size (390 x 600), and its own first frame */

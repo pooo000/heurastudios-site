@@ -20,7 +20,7 @@ Every number on screen is the Studio's own, worked out from those answers and th
 usage: python3 _tools/record-notebook.py APP_DIR OUT_DIR [--dark] [--phone]   (needs ffmpeg, and Playwright for Python)
   APP_DIR: a checkout of the app (started from it with a fresh, throwaway studio_data)
   OUT_DIR: gets notebook-run[-phone][-dark].mp4, .webm and a poster (.webp, the first frame)
-  --dark: the browser set to dark (the Studio follows it: Rosé Pine Dawn in light, Rosé Pine in dark)
+  --dark: the browser set to dark (the Studio follows it: Rosé Pine Dawn in light, GitHub Dark High Contrast in dark)
   --phone: the Studio at a phone's size (390 x 600, drawn at 3x), with taps and a fingertip in place of the pointer
 """
 import argparse
@@ -218,10 +218,10 @@ def call(method, path, body=None, cookie=None):
         return r.headers, json.loads(r.read() or b"{}")
 
 
-# Rosé Pine's iris (the Studio's own color for focus and what's current), Dawn's in light; a light rim and a soft
-# shadow keep it crisp on either
+# the Studio's own purple, the tone it calls iris: Rosé Pine Dawn's in light, GitHub Dark High Contrast's in dark (since
+# Dec 5, 2026; Rosé Pine's #c4a7e7 before). A rim in the look's text color and a soft shadow keep it crisp on either
 TINT = {"light": {"fill": "#907aa9", "rim": "#fffaf3", "shadow": "rgba(87,82,121,.42)", "ring": "144,122,169"},
-        "dark": {"fill": "#c4a7e7", "rim": "#e0def4", "shadow": "rgba(0,0,0,.6)", "ring": "196,167,231"}}[THEME]
+        "dark": {"fill": "#cb9eff", "rim": "#f0f3f6", "shadow": "rgba(0,0,0,.7)", "ring": "203,158,255"}}[THEME]
 
 # the page as the recording wants it: the caret doesn't blink (played slowed down, a blink would flicker in the video)
 PAGE = """
@@ -307,8 +307,12 @@ FINGER = """
     document.documentElement.append(d);
     window.__finger = {
       down(px, py) {
-        d.style.transform = `translate(${px}px,${py}px)`;
-        d.animate([{ opacity: 0, scale: .7 }, { opacity: 1, scale: 1 }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+        // it grows where the finger lands: the scale is in the transform, after the move (the `scale` property grows
+        // from the page's corner, so the disc slid in from there for a tenth of a second, until Dec 6, 2026)
+        const here = `translate(${px}px,${py}px)`;
+        d.style.transform = here;
+        d.animate([{ opacity: 0, transform: here + ' scale(.7)' }, { opacity: 1, transform: here + ' scale(1)' }],
+                  { duration: 120, easing: 'ease-out', fill: 'forwards' });
         const r = document.createElement('div');
         r.setAttribute('aria-hidden', 'true');
         r.style.cssText = `position:fixed;left:${px - 30}px;top:${py - 30}px;width:60px;height:60px;border-radius:50%%;`

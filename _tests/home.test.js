@@ -354,9 +354,10 @@ test('the recording rests off screen and plays again when it comes back', async 
   await close();
 });
 
-// The recording is the Studio in its dark appearance (Rosé Pine) on light and dark pages alike (Dec 2, the redesign
-// canvas's: it floats over the photograph in a frame of its base color), so changing the appearance changes nothing
-// about it: no reload, no other files.
+// The recording is the Studio in its dark appearance on light and dark pages alike (Dec 2, the redesign canvas's: it
+// floats over the photograph in a frame of the Studio's page color), so changing the appearance changes nothing about
+// it: no reload, no other files. The Studio's dark is GitHub Dark High Contrast since Dec 5 (Ryan, Dec 5: "can you do
+// new recordings for heurastudios, like the dark version? cuz we changed the actual color of it"); Rosé Pine before.
 test('it plays the dark recording on a light page and a dark one, and changing the appearance leaves it be', async () => {
   for (const scheme of ['light', 'dark']) {
     const { page, close } = await open('/', { colorScheme: scheme });
@@ -397,11 +398,52 @@ for (const scheme of ['light', 'dark']) {
     assert.ok(fetched.length > 0);
     for (const path of fetched) assert.match(path, /^\/img\/notebook-run-dark\./, `${scheme}: fetched ${path}`);
     assert.match(await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundImage), /\/notebook-run-dark\.webp/);
-    assert.equal(await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundColor), 'rgb(25, 23, 36)', 'the frame is Rosé Pine’s base');
+    assert.equal(await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundColor), 'rgb(10, 12, 16)', 'the frame is the Studio’s dark page color, GitHub Dark High Contrast’s canvas');
     assert.equal(await page.evaluate(() => window.loads), 0, 'no load(): the files never change');
     await ctx.close();
   });
 }
+
+// The frame's color is the recording's own: the Studio's page color in the look the files were recorded in, so the
+// frame doesn't flash another color before the first frame is there, and a recording from an older dark look (Rosé
+// Pine's #191724, until Dec 6) can't sit in the new look's frame, or the other way round.
+test('the frame is the color of the recording’s own page: the four corners of both first frames', async () => {
+  const { page, close } = await open('/');
+  const frame = (await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundColor)).match(/\d+/g).map(Number);
+  for (const file of ['/img/notebook-run-dark.webp', '/img/notebook-run-phone-dark.webp']) {
+    const corners = await page.evaluate(async src => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const at = (x, y) => Array.from(g.getImageData(x, y, 1, 1).data).slice(0, 3);
+      return [at(6, 6), at(c.width - 7, 6), at(6, c.height - 7), at(c.width - 7, c.height - 7)];
+    }, file);
+    for (const px of corners) {
+      assert.ok(px.every((v, i) => Math.abs(v - frame[i]) <= 3), `${file}: a corner is rgb(${px}), the frame rgb(${frame})`);
+    }
+  }
+  await close();
+});
+
+// On a dark page the recording is as dark as the page under it (the Studio's #0a0c10 on the site's #0c0c0c; Rosé
+// Pine's purple stood out by itself), so there the frame is edged with the Studio's own hairline, #525964, the color
+// of the lines inside the recording. On a light page its soft dark edge and the shadow are enough, as before. It
+// follows the Appearance setting.
+test('on a dark page the frame is edged with the Studio’s hairline, on a light page with its soft one', async () => {
+  const soft = 'rgba(0, 0, 0, 0.25)', hairline = 'rgb(82, 89, 100)';
+  const ring = page => page.locator('.hm-frame').evaluate(f => getComputedStyle(f).boxShadow);
+  for (const [scheme, edge, other, otherEdge] of [['light', soft, 'Dark', hairline], ['dark', hairline, 'Light', soft]]) {
+    const { page, close } = await open('/', { colorScheme: scheme });
+    assert.ok((await ring(page)).startsWith(`${edge} 0px 0px 0px 1px`), `${scheme}: ${await ring(page)}`);
+    await page.getByRole('radiogroup', { name: 'Appearance' }).getByRole('radio', { name: other }).check();
+    assert.ok((await ring(page)).startsWith(`${otherEdge} 0px 0px 0px 1px`), `${scheme}, set to ${other}: ${await ring(page)}`);
+    await close();
+  }
+});
 
 // Ryan, Oct 24, 13:54: "like even the iphone thing too". On a phone the desktop recording was a stamp: phones get a
 // recording of the Studio at a phone's size (taps, drawn at 3x), in a frame of its shape. The .mp4 comes

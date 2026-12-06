@@ -77,7 +77,7 @@ VIEW, SCALE, SLOW, FPS = (1280, 800), 2, 4.0, 30
 OUT = Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
 STATE = Path(a.state)
 TINT = {"light": {"fill": "#907aa9", "rim": "#fffaf3", "shadow": "rgba(87,82,121,.42)", "ring": "144,122,169"},
-        "dark": {"fill": "#c4a7e7", "rim": "#e0def4", "shadow": "rgba(0,0,0,.6)", "ring": "196,167,231"}}[a.theme]
+        "dark": {"fill": "#cb9eff", "rim": "#f0f3f6", "shadow": "rgba(0,0,0,.7)", "ring": "203,158,255"}}[a.theme]
 src = (SITE / '_tools' / 'record-notebook.py').read_text()   # (its page and pointer scripts)
 PAGE = re.search(r'PAGE = """(.*?)"""', src, re.S).group(1)
 CURSOR = re.search(r'CURSOR = """(.*?)""" % \{"tint": json.dumps\(TINT\)\}', src, re.S).group(1) % {"tint": json.dumps(TINT)}
@@ -348,9 +348,13 @@ def s_base(s):
 
 def s_pruning(s):
     s.wait(500)
-    sel = s.page.locator("#pruning-size")
-    s.glide(*s.at(sel), 800); s.wait(300)
-    sel.select_option(index=2); s.wait(1000)
+    # the size, from the app's own list (since Dec 5, 2026; the browser's menu before): it slides out under its button
+    s.click(s.page.locator("#pruning-size")); s.wait(700)
+    sizes = s.page.locator(".pick-list .pick-item")
+    if sizes.count():
+        s.click(sizes.nth(min(2, sizes.count() - 1))); s.wait(900)
+    else:   # (an app from before the list)
+        s.page.locator("#pruning-size").select_option(index=2); s.wait(1000)
     s.click(s.page.get_by_text("Its answers to the tests").first)
     s.wait(2600)
 
@@ -362,7 +366,8 @@ def s_engines(s):
 
 def s_downloads(s):
     out = s.page.locator(".nb-section[data-section=output]").first
-    for text in ("Download LoRA", "Download the runtime", "Pruning: a small copy to run on its own"):
+    # (the last is "Pruning" since Dec 5, 2026; "Pruning: a small copy to run on its own" before)
+    for text in ("Download LoRA", "Download the runtime", re.compile(r"^Pruning")):
         s.glide(*s.at(out.get_by_text(text).first), 900)
         s.wait(1100)
     s.wait(800)
