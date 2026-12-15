@@ -38,6 +38,16 @@
   }
   d.setAttribute('data-theme', theme);
   d.classList.add('ov-js');
+  // The language (i18n.js): ?lang=zh or ?lang=en in the link, else the saved choice. In Chinese the page stays hidden
+  // until i18n.js has translated it, so English never flashes; if that script never runs, it shows after 2.5 seconds.
+  var lang = /[?&]lang=(zh|en)\b/.exec(location.search);
+  try { if (lang) localStorage.setItem('ov-lang', lang[1]); lang = lang ? lang[1] : localStorage.getItem('ov-lang'); } catch (e) { lang = lang && lang[1]; }
+  if (lang === 'zh') {
+    d.setAttribute('data-lang', 'zh');
+    d.setAttribute('lang', 'zh-Hans');
+    d.classList.add('ov-i18n-wait');
+    setTimeout(function () { d.classList.remove('ov-i18n-wait'); }, 2500);
+  }
 {%- if page.reveal %}
   if (w.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in w) {
     d.classList.add('ov-motion');
@@ -90,6 +100,9 @@
 {%- for href in page.css %}
 <link rel="stylesheet" href="{{ href }}">
 {%- endfor %}
+{%- comment -%} The language switch: the Chinese dictionary (_data/zh.yml), then i18n.js, first so it sees what the others add. {%- endcomment %}
+<script src="/i18n-zh.js" defer></script>
+<script src="/i18n.js" defer></script>
 <script src="/site.js" defer></script>
 {%- comment -%} The heavy scroll, on every page (scroll.js, with Lenis: lenis-1.3.27.min.js). {%- endcomment %}
 <script src="/lenis-1.3.27.min.js" defer></script>

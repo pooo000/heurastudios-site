@@ -428,8 +428,9 @@ function published(dir, rel = '') {
 test('building the site copies every asset as it is (the pages are built from the layout)', () => {
   const files = published(site);
   assert.ok(files.includes('index.html') && files.includes(path.join('privacy', 'index.html')));
-  // (sitemap.xml is the one file besides the pages that the build writes: the pages and posts, listed by Jekyll)
-  for (const f of files.filter(f => !f.endsWith('.html') && f !== 'sitemap.xml')) {
+  // (besides the pages, the build writes sitemap.xml, the pages and posts listed by Jekyll, and i18n-zh.js, the Chinese
+  // dictionary made from _data/zh.yml)
+  for (const f of files.filter(f => !f.endsWith('.html') && f !== 'sitemap.xml' && f !== 'i18n-zh.js')) {
     assert.ok(fs.readFileSync(path.join(site, f)).equals(fs.readFileSync(path.join(ROOT, f))), `${f} changed in the build`);
   }
 });

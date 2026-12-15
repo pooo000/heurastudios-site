@@ -12,13 +12,16 @@
   var shown = document.getElementById('ds-shown');
   var none = document.getElementById('ds-none');
   var chips = all('.ds-chip');
+  // A card's words are read when searching, so they're in the page's language at the time (i18n.js can switch it to
+  // Chinese); data-words keeps the English title, description and topic, so English words find it in either language.
   var topics = all('.ds-topic').map(function (section) {
-    var name = section.querySelector('.ds-topic-name').textContent;
+    var name = section.querySelector('.ds-topic-name');
     return {
       id: section.getAttribute('data-topic'), node: section,
       cards: all('.ds-card', section).map(function (card) {
-        var words = [card.textContent, card.getAttribute('data-words') || '', name].join(' ');
-        return { node: card, text: words.toLowerCase().replace(/\s+/g, ' ') };
+        return { node: card, get text() {
+          return [card.textContent, card.getAttribute('data-words') || '', name.textContent].join(' ').toLowerCase().replace(/\s+/g, ' ');
+        } };
       }),
     };
   });

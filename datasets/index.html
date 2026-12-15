@@ -59,7 +59,7 @@ js: [/datasets.js]
         <li class="ds-card is-featured">
           <p class="ds-card-topic"><span class="ds-tile" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" focusable="false"><use href="#ds-i-{{ d.topic }}"/></svg></span>{{ d.topic_name | escape }}</p>
           <h3 class="ds-card-title"><a class="ds-open" href="#{{ d.slug }}" aria-haspopup="dialog">{{ d.title | escape }}</a></h3>
-          <dl class="ds-peek">
+          <dl class="ds-peek" data-i18n="off">
             <div><dt>question</dt><dd>{{ d.teaser.q | escape }}</dd></div>
             <div><dt>answer</dt><dd>{{ d.teaser.a | escape }}</dd></div>
           </dl>
@@ -106,7 +106,7 @@ js: [/datasets.js]
       <ul class="ds-grid" aria-labelledby="ds-t-{{ t.id }}">
 {%- assign sets = lib.datasets | where: "topic", t.id %}
 {%- for d in sets %}
-        <li class="ds-card" data-slug="{{ d.slug }}" data-words="{{ d.source.name | escape }}">
+        <li class="ds-card" data-slug="{{ d.slug }}" data-words="{{ d.source.name | escape }} {{ d.title | escape }} {{ d.description | escape }} {{ d.topic_name | escape }}">
           <h3 class="ds-card-title"><a class="ds-open" href="#{{ d.slug }}" aria-haspopup="dialog">{{ d.title | escape }}</a></h3>
           <p class="ds-card-desc">{{ d.description | escape }}</p>
           <div class="ds-card-foot"><p class="ds-tags"><span class="ds-tag">{{ d.rows_label }} examples</span><span class="ds-tag">{{ d.source.license | escape }}</span></p><span class="ds-more" aria-hidden="true">Preview{{ arrow }}</span></div>
@@ -150,7 +150,7 @@ js: [/datasets.js]
       <p class="ds-tags"><span class="ds-tag">{{ d.rows_label }} examples</span><span class="ds-tag">{{ d.size_label }} CSV</span><span class="ds-tag">{{ d.source.license | escape }}</span></p>
 
       <h3 class="ds-p-sub">A few of its rows</h3>
-      <div class="ds-rows-box">
+      <div class="ds-rows-box" data-i18n="off">
       <table class="ds-rows">
         <thead><tr><th class="ds-n" scope="col">row</th><th scope="col">question</th><th scope="col">answer</th></tr></thead>
 {%- for s in d.samples %}
@@ -173,15 +173,15 @@ js: [/datasets.js]
       </table>
       </div>
 {%- if d.note != "" %}
-      <p class="ds-fine">{{ d.note }}</p>
+      <p class="ds-fine" data-i18n="off">{{ d.note }}</p>
 {%- endif %}
 
       <h3 class="ds-p-sub">How the rows were picked</h3>
-      <p class="ds-p-text">{{ d.how | escape }}</p>
+      <p class="ds-p-text" data-i18n="off">{{ d.how | escape }}</p>
 
       <h3 class="ds-p-sub">Source and license</h3>
-      <p class="ds-p-text">{% if d.source.url != "" %}<a href="{{ d.source.url | escape }}">{{ d.source.name | escape }}</a>{% else %}{{ d.source.name | escape }}{% endif %} · {% if d.source.license_url != "" %}<a href="{{ d.source.license_url | escape }}">{{ d.source.license | escape }}</a>{% else %}{{ d.source.license | escape }}{% endif %}</p>
-      <p class="ds-fine">{{ d.source.attribution | escape }}</p>
+      <p class="ds-p-text" data-i18n="off">{% if d.source.url != "" %}<a href="{{ d.source.url | escape }}">{{ d.source.name | escape }}</a>{% else %}{{ d.source.name | escape }}{% endif %} · {% if d.source.license_url != "" %}<a href="{{ d.source.license_url | escape }}">{{ d.source.license | escape }}</a>{% else %}{{ d.source.license | escape }}{% endif %}</p>
+      <p class="ds-fine" data-i18n="off">{{ d.source.attribution | escape }}</p>
 
       <div class="ds-p-foot">
         <p>In Heura Studios, add it to a model in one step, or download its CSV.</p>

@@ -1,0 +1,746 @@
+# Simplified Chinese for heurastudios.com (i18n.js; Dec 14, 2026). English text on the left, Chinese on the right.
+# text: any piece of text, matched with its spaces collapsed. html: a sentence with a link, bold or code in it,
+# matched on its inner HTML. patterns: text with a number or an email in it ($1 is what the brackets caught).
+# Anything missing here stays in English on the Chinese site, so a new English sentence needs a line here.
+text:
+  Post-training for AI-native companies – Heura Studios: 为 AI 原生公司做后训练 – Heura Studios
+  Tools – Heura Studios: 工具 – Heura Studios
+  Datasets – Heura Studios: 数据集 – Heura Studios
+  Heura Asteria waitlist – Heura Studios: Heura Asteria 候补名单 – Heura Studios
+  Moving off OpenAI fine-tuning – Heura Studios: 从 OpenAI 微调迁移 – Heura Studios
+  Blog – Heura Studios: 博客 – Heura Studios
+  Join the waitlist – Heura Studios: 加入候补名单 – Heura Studios
+  Privacy Policy – Heura Studios: 隐私政策 – Heura Studios
+  Terms of Service – Heura Studios: 服务条款 – Heura Studios
+  Skip to content: 跳到正文
+  Tools: 工具
+  Datasets: 数据集
+  Blog: 博客
+  Log in: 登录
+  Book a demo: 预约演示
+  Start training: 开始训练
+  Training agents without Machine Learning specialists.: 无需机器学习专家，也能训练智能体。
+  Privacy Policy: 隐私政策
+  Terms of Service: 服务条款
+  Email the founders: 发邮件给创始人
+  'QOL suggestions: small fixes for Heura Studios, straight to the team.': 体验改进建议：给 Heura Studios 提小改进，直达团队。
+  An email is only for a reply.: 邮箱仅用于回复你。
+  Email (optional): 邮箱（选填）
+  Send: 发送
+  Suggestion sent: 建议已发送
+  Send another: 再发一条
+  © 2026 Heura Studios: © 2026 Heura Studios
+  Appearance: 外观
+  System: 跟随系统
+  Light: 浅色
+  Dark: 深色
+  Sending…: 发送中…
+  Write your suggestion first.: 请先写下你的建议。
+  That email doesn’t look right. Fix it, or leave it empty.: 这个邮箱格式不对。请修改，或留空。
+  Check your suggestion and try again. It can be up to 2,000 characters.: 请检查你的建议后重试，最多 2,000 个字符。
+  Thanks. The team reads every one.: 谢谢！团队会认真看每一条。
+  That didn’t go through. Try again in a minute.: 没有发送成功，请过一分钟再试。
+  That didn’t go through. Check your connection and try again.: 没有发送成功，请检查网络后重试。
+  Read more: 展开阅读
+  Show less: 收起
+  Play: 播放
+  Pause: 暂停
+  Play the recording: 播放录屏
+  Pause the recording: 暂停录屏
+  Sections: 栏目
+  Asteria waitlist: Asteria 候补名单
+  Product: 产品
+  Legal: 法律
+  QOL suggestions: 体验改进建议
+  you@company.com: you@company.com
+  Acme, or your own project: Acme，或你自己的项目
+  What changes, and when: 改了什么，什么时候改的
+  Posts: 文章
+  New: 新
+  A cobot sorts 102 of 102 parts: 协作机器人分拣 102 个零件，全部正确
+  ? 'A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.'
+  : Heura Studios 里的一个示例模型：先写 script.md，再训练 v1，训练前后各在六道测试题上检查一次，得分持平后上线。这里 Heura Arche 的回答和训练都是模拟的，所以几秒就跑完。
+  Trusted by engineering teams at: 信赖我们的工程团队来自
+  Examples: 案例
+  Two machines running models trained in Heura Studios, both in a simulator.: 两台运行着 Heura Studios 训练模型的机器，均在模拟器中运行。
+  FPV drone: FPV 无人机
+  ? A Boxes model spots every pillar, block and arch. Arche, 2B, calls the line and the speed after one fine-tune, and a safety planner checks each call.
+  : 一个 Boxes 模型识别出每根柱子、每个方块和每道拱门。Arche（2B）只经过一次微调就能决定飞行路线和速度，每个决定都由安全规划器复核。
+  Read how it flies: 看看它怎么飞
+  set speed: 设定速度
+  laps finished on circuits it had never flown: 在从未飞过的赛道上完成的圈数
+  6 of 10: 10 圈中 6 圈
+  to fine-tune Arche on one GPU: 在一块 GPU 上微调 Arche 的用时
+  Robot arm: 机械臂
+  ? Its eyes are a Boxes model trained on frames from the simulator. It finds each part riding the belt and calls it red, green or blue; plain code meets the part with a suction cup and drops it in its bin.
+  : 它的“眼睛”是一个用模拟器画面训练的 Boxes 模型。它在传送带上找到每个零件并判断是红、绿还是蓝；再由普通代码控制吸盘抓起零件，放进对应的料箱。
+  Read how it sorts: 看看它怎么分拣
+  parts in the right bin over 6 runs it had never seen: 在 6 轮从未见过的测试中放对料箱的零件数
+  102 of 102: 102 个中 102 个
+  for the eyes to look once, on 2 CPU cores: 在 2 个 CPU 核心上“看”一次的用时
+  to train the eyes on those 2 cores, no GPU: 在这 2 个核心上训练“眼睛”的用时，无需 GPU
+  Specifications: 技术规格
+  Base model: 基础模型
+  ? 'Heura Arche, 2B, built on Qwen3-VL-2B-Instruct. Or a model you bring: Claude, GPT, Gemini, or any model behind an OpenAI-compatible server.'
+  : Heura Arche（2B），基于 Qwen3-VL-2B-Instruct 构建。也可以用你自己的模型：Claude、GPT、Gemini，或任何部署在 OpenAI 兼容服务器上的模型。
+  Training: 训练
+  'Supervised fine-tuning: LoRA adapters on Heura Arche, or OpenAI’s fine-tuning API for its fine-tunable models.': 监督微调：在 Heura Arche 上训练 LoRA 适配器，或对 OpenAI 可微调的模型使用其微调 API。
+  Training data: 训练数据
+  ? Your demonstrations and corrections, plus a replay mix of Heura’s own data so the base keeps its general skills. Answers written by Claude, GPT or Gemini never enter a training set.
+  : 你的示范和纠正，再混入 Heura 自己的回放数据，让基础模型保留通用能力。Claude、GPT 或 Gemini 写的回答绝不会进入训练集。
+  Evaluation: 评测
+  Every run is scored on the eval set before and after it trains.: 每次训练前后都会在评测集上打分。
+  Promotion: 上线
+  A checkpoint that scores lower than the live one is held back. Only the owner can promote it by hand.: 得分低于线上版本的检查点会被拦下，只有所有者可以手动让它上线。
+  Serving: 部署
+  Export: 导出
+  The active adapter, with a runtime that has an OpenAI-compatible server, the Apache-2.0 licence and a NOTICE for Qwen.: 当前启用的适配器，附带一个内置 OpenAI 兼容服务器的运行时、Apache-2.0 许可证和 Qwen 的 NOTICE 文件。
+  Access: 权限
+  The owner keeps the base model, the eval set, promotion, keys and exports.: 基础模型、评测集、上线权、密钥和导出都由所有者掌握。
+  Inquiries: 咨询
+  Name: 姓名
+  Email: 邮箱
+  Company: 公司
+  Role: 职位
+  Question: 问题
+  Website: 网站
+  Send inquiry: 发送咨询
+  Inquiry sent: 咨询已发送
+  Enter your name.: 请输入你的姓名。
+  Enter your email, like you@company.com.: 请输入邮箱，例如 you@company.com。
+  Write your question.: 请写下你的问题。
+  That email address doesn’t look right. Check it and try again.: 这个邮箱地址格式不对，请检查后重试。
+  Check your company’s name and try again.: 请检查公司名称后重试。
+  Check your name and try again.: 请检查姓名后重试。
+  Check your question and try again. It can be up to 2,000 characters.: 请检查你的问题后重试，最多 2,000 个字符。
+  Pause the drone video: 暂停无人机视频
+  Pause the robot arm video: 暂停机械臂视频
+  Play the drone video: 播放无人机视频
+  Play the robot arm video: 播放机械臂视频
+  ? A first-person stretch of a racing circuit at about 120 km/h, repainted black. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown.
+  : 以约 120 km/h 飞过一段赛道的第一人称画面，背景涂成黑色。柱子、方块和拱门以白色高亮，各自框在彩色方框里并标出类别和分数。底部的信息条显示速度、高度和 Arche 的最新决定。右侧是赛道俯视图和飞行轨迹。
+  ? 'A simulated sorting cell, repainted black. Left: the camera over a conveyor belt, each part in a box of its colour with its label and score, and a bar showing the belt’s speed, the parts sorted and what the arm is doing. Right: the whole cell, a robot arm lifting parts off the belt with a suction cup into a red, a green and a blue bin, each bin’s count above it.'
+  : 一个模拟的分拣工位，背景涂成黑色。左侧：传送带上方的摄像头画面，每个零件框在对应颜色的方框里并标出类别和分数，信息条显示传送带速度、已分拣数量和机械臂当前动作。右侧：整个工位，机械臂用吸盘把零件从传送带上取下，放进红、绿、蓝三个料箱，每个料箱上方显示数量。
+  Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.: 笔记本里的每一个工具，从 script.md 的第一行，到一个能独立运行的小模型副本。
+  Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.: 在 Studio 中用 Quarry（一个写 SQL 的演示模型）录制。训练是模拟的，所以几秒就跑完。
+  Every tool: 所有工具
+  Write: 编写
+  Examples and fixes: 示例与修正
+  Files and rules: 文件与规则
+  Check: 检查
+  Tests: 测试
+  Chat, keep and fix: 对话、保留与修正
+  Train: 训练
+  Fine-tuning: 微调
+  Release gate: 发布门控
+  Base models: 基础模型
+  Pruning: 剪枝
+  Outside engines: 外部引擎
+  Ship: 发布
+  Downloads: 下载
+  Website agent: 网站智能体
+  Pipeline: 流水线
+  Takes: 输入
+  Gives: 输出
+  who the model is, in plain sentences: 用平实的句子描述模型是谁
+  its brief and its first tests, each sentence read as identity, voice, a rule or a fact: 它的简介和第一批测试，每句话都会被识别为身份、语气、规则或事实
+  questions with the exact answers you want, and the fixes you make in chat: 带有你想要的标准答案的问题，以及你在对话中做的修正
+  the training data: 训练数据
+  documents, facts and instructions: 文档、事实和指令
+  reference it reads on every answer: 每次回答都会参考的资料
+  any of 100 ready-made sets across ten subjects: 十个主题下 100 套现成数据集中的任意一套
+  training examples in one step, or a CSV: 一步添加训练示例，或下载 CSV
+  questions, each with what a passing answer must say: 问题，以及合格答案必须包含的内容
+  a score before and after every run; the held-out ones decide what ships: 每次训练前后的分数；留出测试决定哪个版本上线
+  your questions: 你的问题
+  the live version’s answers; keep one, or fix it into a lesson with one key: 线上版本的回答；保留它，或一键把它修正成一条课程
+  the lessons, plus a replay mix of Heura Arche’s own data: 这些课程，再混入 Heura Arche 自己的回放数据
+  'a new version: rounds of LoRA training until every lesson is right': 一个新版本：多轮 LoRA 训练，直到每条课程都答对
+  every run’s version: 每次训练产出的版本
+  the live version, unless the held-out tests say the new one is worse: 线上版本，除非留出测试显示新版本更差
+  Heura Arche, an open model from Hugging Face, or an adapter trained elsewhere: Heura Arche、Hugging Face 上的开源模型，或在别处训练的适配器
+  the model a run starts from: 训练的起点模型
+  a trained model and a size, from 100M to 400M parameters: 一个训练好的模型和目标大小，1 亿到 4 亿参数
+  a small copy that runs on its own, packed in 8 bits and scored on the same tests: 一个能独立运行的小副本，8 位量化，并用同样的测试打分
+  Claude, GPT, Gemini or your own model server: Claude、GPT、Gemini 或你自己的模型服务器
+  their answers scored on your tests, and GPT fine-tuned on OpenAI: 用你的测试给它们的回答打分，并在 OpenAI 上微调 GPT
+  any trained version: 任意训练好的版本
+  a LoRA adapter for transformers and peft, or a runtime package that runs offline: 适用于 transformers 和 peft 的 LoRA 适配器，或可离线运行的运行时包
+  one script tag on your site: 在你的网站上加一个 script 标签
+  the live version, answering from the corner of the page: 线上版本，在页面角落回答访客
+  the notebook’s parts, as nodes: 笔记本的各个部分，以节点形式呈现
+  every tool the model is built from, the wires between them, and what changes when you unplug one: 构成模型的每个工具、它们之间的连线，以及拔掉其中一个会发生什么
+  'script.md in Heura Studios: a new line typed under Quarry’s script, marked as a rule once it’s read': Heura Studios 中的 script.md：在 Quarry 的脚本下输入新的一行，读取后被标记为规则
+  'Examples and fixes in Heura Studios: a question about sold-out products typed with its SQL answer, then added': Heura Studios 中的示例与修正：输入一个关于售罄商品的问题及其 SQL 答案，然后添加
+  'Files and rules in Heura Studios: a new rule typed and added to the rules and facts every answer follows': Heura Studios 中的文件与规则：输入一条新规则，加入每次回答都要遵守的规则和事实中
+  'Datasets in Heura Studios: the Coding sets, then all 100, then one set’s examples in its preview': Heura Studios 中的数据集：先看编程类数据集，再看全部 100 套，然后在预览中查看某一套的示例
+  'Tests in Heura Studios: Run tests, and the latest run’s six scores': Heura Studios 中的测试：运行测试，以及最近一次运行的六项分数
+  'Chat, keep and fix in Heura Studios: a question about this week’s shipped orders, the SQL answer, then Keep': Heura Studios 中的对话、保留与修正：一个关于本周已发货订单的问题、SQL 答案，然后点“保留”
+  'Fine-tuning in Heura Studios: v3 trained, its round in the console, until it’s live': Heura Studios 中的微调：训练 v3，控制台中显示训练轮次，直到上线
+  'Release gate in Heura Studios: the end of a run: v3 is live, fixed 0 and broke 0 on the held-out tests': Heura Studios 中的发布门控：一次训练结束，v3 上线，留出测试修好 0 项、弄坏 0 项
+  ? 'Base models in Heura Studios: Heura Arche, Heura Asteria and Heura Aniketos, then Build with Heura Arche and Import a model'
+  : Heura Studios 中的基础模型：Heura Arche、Heura Asteria 和 Heura Aniketos，然后是“用 Heura Arche 构建”和“导入模型”
+  'Pruning in Heura Studios: the 300M size picked, then the small copy’s answers to the tests': Heura Studios 中的剪枝：选择 3 亿参数大小，然后查看小副本在测试上的回答
+  'Outside engines in Heura Studios: Add a connection, with Claude, GPT, Gemini or your own model': Heura Studios 中的外部引擎：添加连接，可选 Claude、GPT、Gemini 或你自己的模型
+  'Downloads in Heura Studios: the Output section: Download LoRA, Download the runtime and Pruning': Heura Studios 中的下载：输出区的“下载 LoRA”“下载运行时”和“剪枝”
+  'Website agent in Heura Studios: the website node’s embed settings, then its live preview opened in the corner': Heura Studios 中的网站智能体：网站节点的嵌入设置，然后在角落打开实时预览
+  'Pipeline in Heura Studios: data.md, train.md, gate.md and deploy.md opened in turn': Heura Studios 中的流水线：依次打开 data.md、train.md、gate.md 和 deploy.md
+  A Heura Studios chat window on a website, greeting a visitor with “Hi! How can I help?”: 网站上的 Heura Studios 聊天窗口，向访客打招呼：“你好！有什么可以帮你？”
+  Close the sample chat: 关闭示例对话
+  Coming soon to Heura Studios · Report, November 24, 2026: 即将登陆 Heura Studios · 报告，2026年11月24日
+  ? 'Heura’s GPU models, in three sizes: 2B, 10B and 50B. Training moves off the CPU and onto data-center GPUs, and you pick the size each agent needs.'
+  : Heura 的 GPU 模型，共三种规格：2B、10B 和 50B。训练从 CPU 搬到数据中心 GPU 上，每个智能体需要多大，你自己选。
+  Join the waitlist: 加入候补名单
+  Heura Arche today: 现在的 Heura Arche
+  Arche is a 2B model that trains and answers on a CPU. It runs anywhere, and it is slow.: Arche 是一个在 CPU 上训练和回答的 2B 模型。它在哪都能跑，但很慢。
+  Qwen3-VL-2B-Instruct (open weights, reads text and images): Qwen3-VL-2B-Instruct（开放权重，可读文本和图像）
+  Size: 规模
+  About 2 billion parameters: 约 20 亿参数
+  What a training changes: 训练改变的部分
+  'A LoRA adapter: rank 32, on every linear layer': 一个 LoRA 适配器：秩 32，作用于每个线性层
+  Where it trains in the Studio: 在 Studio 中的训练位置
+  Our server’s CPU, in 32-bit float: 我们服务器的 CPU，32 位浮点
+  A 97-row, 3-round training: 一次 97 行、3 轮的训练
+  About 6 hours (measured): 约 6 小时（实测）
+  A 200-token answer: 一个 200 token 的回答
+  About 90 seconds on our server; 2 to 5 seconds on an M1 Pro laptop (measured): 在我们的服务器上约 90 秒；在 M1 Pro 笔记本上 2 到 5 秒（实测）
+  What you take away: 你能带走的
+  Your trained adapter, to run by API or on your own machine: 你训练好的适配器，可通过 API 或在自己的机器上运行
+  Why a GPU is faster: 为什么 GPU 更快
+  'Training and answering are almost all matrix math. A GPU runs the same code; it just does each step’s math far faster:': 训练和回答几乎全是矩阵运算。GPU 运行的是同样的代码，只是每一步的计算快得多：
+  Machine: 机器
+  Peak math speed: 峰值算力
+  Memory: 内存
+  Times our server (peak): 相当于我们服务器的倍数（峰值）
+  Our server’s CPU (32-bit): 我们服务器的 CPU（32 位）
+  0.25 TFLOPS (measured): 0.25 TFLOPS（实测）
+  16 GB, shared: 16 GB，共享
+  65 TFLOPS, 16-bit: 65 TFLOPS，16 位
+  16 GB at 320 GB/s: 16 GB，320 GB/s
+  about 260×: 约 260 倍
+  989 TFLOPS, bfloat16: 989 TFLOPS，bfloat16
+  80 GB at 3.35 TB/s: 80 GB，3.35 TB/s
+  about 4,000×: 约 4,000 倍
+  ? 'Peak numbers overstate real speedups. Our own runs still show the gap: a T4 wrote about 16 tokens a second with a 4B model, against 2.85 on our server with the smaller 2B.'
+  : 峰值数字会夸大实际提速。但我们自己的测试依然能看出差距：T4 跑 4B 模型每秒约生成 16 个 token，而我们的服务器跑更小的 2B 模型每秒只有 2.85 个。
+  Asteria’s three sizes: Asteria 的三种规格
+  Best for: 适合
+  'Fast, simple agents: FAQs, routing, short replies': 快速、简单的智能体：常见问题、分流、简短回复
+  'Most business agents: policies, data questions, multi-step tasks': 大多数业务智能体：政策解答、数据问题、多步骤任务
+  'The hardest work: long documents, many rules, analyst-grade answers': 最难的工作：长文档、大量规则、分析师级别的回答
+  Trains on: 训练硬件
+  One small GPU: 一块小型 GPU
+  One 80 GB GPU: 一块 80 GB GPU
+  One or two 80 GB GPUs: 一到两块 80 GB GPU
+  Runs after export on: 导出后可运行于
+  A laptop or any GPU: 笔记本电脑或任意 GPU
+  A 24 GB GPU, or a 32 GB Mac: 24 GB GPU，或 32 GB 内存的 Mac
+  A data-center GPU: 数据中心 GPU
+  Speed and cost: 速度与成本
+  Fastest, cheapest: 最快，最便宜
+  Middle: 居中
+  Slowest, priciest per answer: 最慢，每次回答最贵
+  ? 'The 2B is Arche’s size on a GPU: faster, not smarter. Bigger sizes understand more. When we trained a 4B with Arche’s recipe, it beat every 2B version on our understanding, new-business-task and learn-from-one-answer tests.'
+  : 2B 就是 Arche 的规模搬到 GPU 上：更快，但不会更聪明。更大的规格理解力更强。我们用 Arche 的方法训练了一个 4B 模型，它在理解力、新业务任务和“从一个答案中学习”的测试上都超过了所有 2B 版本。
+  Arche and Asteria side by side: Arche 与 Asteria 对比
+  Sizes: 规格
+  2B, 10B, 50B, picked per agent: 2B、10B、50B，按智能体选择
+  Our server’s CPU: 我们服务器的 CPU
+  Data-center GPUs: 数据中心 GPU
+  Math: 计算精度
+  32-bit: 32 位
+  16-bit (bfloat16): 16 位（bfloat16）
+  Minutes for the 2B (our estimate): 2B 只需几分钟（我们的估计）
+  About 90 seconds (measured): 约 90 秒（实测）
+  A few seconds (our estimate): 几秒（我们的估计）
+  A laptop: 笔记本电脑
+  A laptop (2B) up to a data-center GPU (50B): 从笔记本电脑（2B）到数据中心 GPU（50B）
+  Two ways in. People with a Heura Studios account get Asteria first, in the order they joined.: 两种加入方式。拥有 Heura Studios 账户的用户按加入顺序优先使用 Asteria。
+  First in line: 优先排队
+  With an account: 有账户
+  Join from inside the Studio. Account holders get Asteria before everyone else, and you see your number in line.: 在 Studio 内加入。账户用户比其他人更早用上 Asteria，还能看到自己的排队号。
+  Sign up and join: 注册并加入
+  Log in and join: 登录并加入
+  Free to sign up. You land on the Asteria waitlist in the Studio.: 免费注册，注册后直接进入 Studio 里的 Asteria 候补名单。
+  Without an account: 没有账户
+  Leave your email. You get in after account holders, and you can make an account any time to move up.: 留下邮箱即可。你会排在账户用户之后，随时注册账户就能往前排。
+  Company or project: 公司或项目
+  Do you have a GPU?: 你有 GPU 吗？
+  I have a GPU: 我有 GPU
+  I need one from y’all: 需要你们提供
+  Not sure yet: 还不确定
+  Join without an account: 不注册直接加入
+  You’re on the Asteria waitlist: 你已加入 Asteria 候补名单
+  Make an account to move up: 注册账户，往前排
+  Joining…: 加入中…
+  Enter your company, or the project you’d use Asteria for.: 请输入公司名称，或你打算用 Asteria 做的项目。
+  Keep the company or project to 100 characters.: 公司或项目名称请控制在 100 个字符以内。
+  Say whether you have a GPU.: 请选择你是否有 GPU。
+  Check the company or project and try again.: 请检查公司或项目名称后重试。
+  Lots of people are joining right now. Try again in a minute.: 现在加入的人很多，请过一分钟再试。
+  No new fine-tuning jobs on OpenAI, for anyone.: OpenAI 将不再为任何人创建新的微调任务。
+  For teams who fine-tuned on OpenAI: 写给在 OpenAI 上做过微调的团队
+  Moving off OpenAI fine-tuning: 从 OpenAI 微调迁移
+  ? OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Heura Studios and keep training your own agent, without a machine learning specialist.
+  : OpenAI 将于 2027年1月6日停止新的微调任务。把你的训练数据带到 Heura Studios，继续训练你自己的智能体，无需机器学习专家。
+  Convert your file: 转换你的文件
+  January 6, 2027: 2027年1月6日
+  After that: 之后
+  Models you already fine-tuned keep answering until OpenAI retires the model they’re built on.: 你已经微调好的模型会继续工作，直到 OpenAI 下线它们所基于的模型。
+  Your data: 你的数据
+  The training files you uploaded are still yours. Download them from OpenAI before you need them.: 你上传的训练文件仍然归你所有。请在需要之前先从 OpenAI 下载下来。
+  Convert your training file: 转换你的训练文件
+  ? Drop in the .jsonl file you fine-tuned with. You get a question,answer CSV the Studio imports, and your system message to use as the agent’s script. The file never leaves your browser.
+  : 拖入你微调时用的 .jsonl 文件，即可得到一个 Studio 可导入的 question,answer CSV，以及可用作智能体脚本的系统消息。文件不会离开你的浏览器。
+  Chat, preference (DPO) and the older prompt/completion format: 支持对话格式、偏好（DPO）格式和旧版 prompt/completion 格式
+  Load a sample file: 加载示例文件
+  Your script: 你的脚本
+  Copy: 复制
+  Copied: 已复制
+  The first rows: 前几行
+  Then train it in Heura Studios: 然后在 Heura Studios 中训练
+  Make a notebook: 新建笔记本
+  Import the CSV: 导入 CSV
+  ? Open the examples tab and choose Import CSV. Up to 1,000 rows go in at a time, and an agent holds up to 5,000, so a bigger file comes out of the converter in parts.
+  : 打开示例标签页，选择“导入 CSV”。每次最多导入 1,000 行，每个智能体最多容纳 5,000 行，所以较大的文件会被转换器拆成几部分。
+  Test and train: 测试并训练
+  ? Add a few test questions with the answers you expect, then train. When the tests pass, run it by API or export it and run it on your own machine.
+  : 加几道测试题和你期望的答案，然后训练。测试通过后，可以通过 API 调用，或导出后在自己的机器上运行。
+  How the formats map: 格式对应关系
+  In your OpenAI file: 你的 OpenAI 文件中
+  In Heura Studios: 在 Heura Studios 中
+  The agent’s script (script.md): 智能体的脚本（script.md）
+  The question: 问题
+  The answer: 答案
+  The question and the answer: 问题和答案
+  The answer (the other one is left out): 答案（另一个被舍弃）
+  Left out, as OpenAI left it out of training: 舍弃，和 OpenAI 训练时一样
+  Tool calls and images: 工具调用和图像
+  'Left out: the Studio trains on text': 舍弃：Studio 只用文本训练
+  ? 'A conversation with several turns becomes one row per reply, each with the question just before it. If a GPT model wrote your answers, check OpenAI’s terms before training another model on them: they limit using its output to build other models. The answers your own team wrote are yours to train on.'
+  : 多轮对话会拆成每条回复一行，每行配上它前面的那个问题。如果你的答案是 GPT 模型写的，用它们训练其他模型之前请先看 OpenAI 的条款：条款限制用其输出来构建其他模型。你自己团队写的答案，你可以随意用来训练。
+  Rows for the Studio: 可导入 Studio 的行数
+  Lines read: 读取的行数
+  Left out: 舍弃
+  An agent holds up to 5,000 examples. Import the parts you need most, or split them across agents.: 每个智能体最多容纳 5,000 条示例。请导入你最需要的部分，或分给多个智能体。
+  Heura Studios opens to beta testers soon. Leave your work email and company, and you’ll get an email when it’s your turn.: Heura Studios 即将向测试用户开放。留下你的工作邮箱和公司，轮到你时会收到邮件。
+  Work email: 工作邮箱
+  Company name: 公司名称
+  Join waitlist: 加入候补名单
+  You’re on the waitlist: 你已加入候补名单
+  Back to home: 返回首页
+  Model reports and notes from the Heura Studios team.: Heura Studios 团队的模型报告和笔记。
+  December 5, 2026: 2026年12月5日
+  December 1, 2026: 2026年12月1日
+  November 18, 2026: 2026年11月18日
+  November 8, 2026: 2026年11月8日
+  October 15, 2026: 2026年10月15日
+  October 14, 2026: 2026年10月14日
+  'Arche in Hardware: industrial cobots': 硬件中的 Arche：工业协作机器人
+  ? A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a simulated industrial cobot, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the cobot put 102 of 102 parts in the right bin.
+  : 一个 Boxes 模型在两个 CPU 核心上用 34 分钟、1,132 帧模拟器画面训练而成，它是一台模拟工业协作机器人唯一的“眼睛”，负责把传送带上的红、绿、蓝零件分拣出来。在 6 轮从未见过的测试中，机器人把 102 个零件全部放进了正确的料箱。
+  'Arche in Hardware: FPV drones': 硬件中的 Arche：FPV 无人机
+  ? Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read.
+  : 我们的 2B 基础模型 Arche，在单块 GPU 上经过一次 14.5 分钟的 LoRA 训练后，以 120 km/h 驾驶一架模拟 FPV 竞速无人机。在 10 条从未飞过的赛道上，它完成了 6 圈，穿过 55 道拱门，做出 2,016 次决定，没有一次是无人机无法读取的。
+  What teams train in Heura Studios: 团队在 Heura Studios 里训练什么
+  ? 'Eight jobs a team can train on Heura Arche without a machine learning specialist, from SQL and code review to contracts and runbooks: the script, the data and tests each one starts with, and where the model runs.'
+  : 无需机器学习专家，团队就能在 Heura Arche 上训练的八类工作，从 SQL、代码审查到合同和运维手册：每类工作的起始脚本、数据和测试，以及模型在哪里运行。
+  Sleep training Arche: 让 Arche 在“睡眠”中学习
+  ? We adapted Google Research’s SLEEP framework to Heura Arche and taught it two new jobs. It learned them better than a plain fine-tune, and its second run forgot less than its first. Not enough yet to ship.
+  : 我们把 Google Research 的 SLEEP 框架移植到 Heura Arche 上，教它两项新工作。它比普通微调学得更好，第二次训练比第一次遗忘得更少。但还不足以上线。
+  'Your business, your computer, your assistant: why Heura Studios fits small business': 你的业务，你的电脑，你的助手：为什么 Heura Studios 适合小企业
+  ? Most AI assistants ask you to hand your documents and customer conversations to someone else’s servers. Heura Studios can run on your own computer, learns your business, and lets you check it before customers see it.
+  : 大多数 AI 助手要求你把文档和客户对话交给别人的服务器。Heura Studios 可以在你自己的电脑上运行，学习你的业务，并让你在客户看到之前先检查它的表现。
+  'Heura Eval 004: Arche 0.19 vs 0.20 vs 0.21': Heura Eval 004：Arche 0.19、0.20 与 0.21 对比
+  ? Arche 0.21 more than doubles both business benchmarks and keeps nearly all of 0.20’s learning from taught answers. What changed, what we saw in the Studio, and what isn’t scored yet.
+  : Arche 0.21 在两项业务基准上的成绩都翻了一倍多，并几乎完整保留了 0.20 从示范答案中学习的能力。我们改了什么、在 Studio 中看到了什么，以及还有哪些尚未评分。
+  Report (PDF): 报告（PDF）
+  Download the full report (PDF): 下载完整报告（PDF）
+  All posts: 全部文章
+  Heura Studios Privacy Policy: Heura Studios 隐私政策
+  What personal information Heura Studios collects, how we use it, and the choices you have.: Heura Studios 收集哪些个人信息、我们如何使用，以及你有哪些选择。
+  Heura Studios Terms of Service: Heura Studios 服务条款
+  The terms between you and Heura Studios for heurastudios.com, the Heura Studios app, its models and the API.: 你与 Heura Studios 之间就 heurastudios.com、Heura Studios 应用、其模型和 API 订立的条款。
+  Contents: 目录
+  ? Ready-made examples for training a model in Heura Studios. One question,answer CSV each, up to 1,000 rows. Written by people and openly licensed.
+  : 在 Heura Studios 中训练模型的现成示例。每套是一个 question,answer CSV，最多 1,000 行。全部由人工撰写，并采用开放许可。
+  Topics: 主题
+  Featured: 精选
+  Preview: 预览
+  All datasets: 全部数据集
+  Search datasets: 搜索数据集
+  No dataset matches that.: 没有匹配的数据集。
+  Show all datasets: 显示全部数据集
+  Don’t see the dataset you need?: 没找到你需要的数据集？
+  Tell us the subject and the work your model should do with it.: 告诉我们主题，以及你的模型要用它做什么。
+  Request a dataset: 申请数据集
+  Close: 关闭
+  A few of its rows: 部分数据行
+  How the rows were picked: 数据行的挑选方式
+  Source and license: 来源与许可
+  In Heura Studios, add it to a model in one step, or download its CSV.: 在 Heura Studios 中，一步把它添加到模型里，或下载它的 CSV。
+  All: 全部
+  Engineering: 工程
+  CAD & 3D: CAD 与 3D
+  Coding: 编程
+  IT & systems: IT 与系统
+  Identify & classify: 识别与分类
+  Business & work: 商业与工作
+  Math & science: 数学与科学
+  Knowledge & reading: 知识与阅读
+  Languages & writing: 语言与写作
+  Everyday: 日常生活
+  Mechanical & civil engineering: 机械与土木工程
+  ? Answers practical questions on structures, materials, mechanisms, fluids and heat, from Engineering Stack Exchange's top-voted answers.
+  : 回答结构、材料、机构、流体和传热方面的实际问题，来自 Engineering Stack Exchange 的高票回答。
+  Circuit design & analysis: 电路设计与分析
+  ? 'Answers questions on analog circuit analysis and design: transistors, op-amps, filters, oscillators and passive parts, from Electrical Engineering Stack Exchange.'
+  : 回答模拟电路分析与设计问题：晶体管、运放、滤波器、振荡器和无源元件，来自 Electrical Engineering Stack Exchange。
+  Power supplies, batteries & motors: 电源、电池与电机
+  ? Answers questions on power supplies, regulators and converters, batteries and charging, and driving motors, from Electrical Engineering Stack Exchange.
+  : 回答电源、稳压器与变换器、电池与充电以及电机驱动方面的问题，来自 Electrical Engineering Stack Exchange。
+  Microcontrollers & embedded systems: 单片机与嵌入式系统
+  ? Answers questions on microcontrollers, firmware, peripherals and buses such as I2C, SPI, UART and CAN, from Electrical Engineering Stack Exchange.
+  : 回答单片机、固件、外设以及 I2C、SPI、UART、CAN 等总线方面的问题，来自 Electrical Engineering Stack Exchange。
+  FPGA & digital logic: FPGA 与数字逻辑
+  ? Answers questions on digital logic, FPGAs and hardware description languages (Verilog and VHDL), from Electrical Engineering Stack Exchange.
+  : 回答数字逻辑、FPGA 和硬件描述语言（Verilog 与 VHDL）方面的问题，来自 Electrical Engineering Stack Exchange。
+  Arduino projects: Arduino 项目
+  ? Answers hands-on questions about Arduino boards, wiring, sensors, libraries and sketches, from Arduino Stack Exchange's top-voted answers.
+  : 回答 Arduino 开发板、接线、传感器、库和程序方面的实操问题，来自 Arduino Stack Exchange 的高票回答。
+  Raspberry Pi: 树莓派
+  ? 'Answers questions on setting up and using the Raspberry Pi: the OS, networking, GPIO, cameras and add-on hardware, from Raspberry Pi Stack Exchange.'
+  : 回答树莓派的配置和使用问题：操作系统、网络、GPIO、摄像头和扩展硬件，来自 Raspberry Pi Stack Exchange。
+  Robotics: 机器人
+  ? Answers questions on robot kinematics, control, motors, sensors, localization and ROS, from Robotics Stack Exchange's top-voted answers.
+  : 回答机器人运动学、控制、电机、传感器、定位和 ROS 方面的问题，来自 Robotics Stack Exchange 的高票回答。
+  Signal processing (DSP): 信号处理（DSP）
+  ? Answers questions on filters, the FFT, sampling, spectral analysis and other signal processing topics, from Signal Processing Stack Exchange.
+  : 回答滤波器、FFT、采样、频谱分析等信号处理问题，来自 Signal Processing Stack Exchange。
+  Car maintenance & repair: 汽车保养与维修
+  ? Answers practical questions on maintaining, diagnosing and repairing cars and motorcycles, from Motor Vehicle Maintenance & Repair Stack Exchange.
+  : 回答汽车和摩托车保养、故障诊断与维修方面的实际问题，来自 Motor Vehicle Maintenance & Repair Stack Exchange。
+  Home improvement & repairs: 家居装修与维修
+  ? Answers practical questions on home repairs, wiring, plumbing, carpentry, HVAC and renovation, from Home Improvement Stack Exchange's top-voted answers.
+  : 回答家居维修、电线、水管、木工、暖通空调和装修方面的实际问题，来自 Home Improvement Stack Exchange 的高票回答。
+  Aviation & aircraft: 航空与飞机
+  ? Answers questions on how aircraft fly and are built, piloting, air traffic control and aviation rules, from Aviation Stack Exchange's top-voted answers.
+  : 回答飞机如何飞行与制造、驾驶、空中交通管制和航空法规方面的问题，来自 Aviation Stack Exchange 的高票回答。
+  Spaceflight & rockets: 航天与火箭
+  ? Answers questions on rockets, orbits, spacecraft and space missions, from Space Exploration Stack Exchange's top-voted answers.
+  : 回答火箭、轨道、航天器和太空任务方面的问题，来自 Space Exploration Stack Exchange 的高票回答。
+  Network engineering: 网络工程
+  ? Answers questions on routing, switching, VLANs, TCP/IP, Ethernet and network design, from Network Engineering Stack Exchange's top-voted answers.
+  : 回答路由、交换、VLAN、TCP/IP、以太网和网络设计方面的问题，来自 Network Engineering Stack Exchange 的高票回答。
+  3D modeling in Blender: Blender 3D 建模
+  ? 'Answers hands-on questions on modeling in Blender: mesh editing, modifiers, geometry nodes, UVs, materials and topology, from Blender Stack Exchange''s top-voted answers.'
+  : 回答 Blender 建模的实操问题：网格编辑、修改器、几何节点、UV、材质和拓扑，来自 Blender Stack Exchange 的高票回答。
+  3D printing: 3D 打印
+  ? Answers practical questions on FDM and resin printers, slicers, filament, print quality, firmware and printer upgrades, from 3D Printing Stack Exchange's top-voted answers.
+  : 回答 FDM 和光固化打印机、切片软件、耗材、打印质量、固件和打印机升级方面的实际问题，来自 3D Printing Stack Exchange 的高票回答。
+  CAD modeling: CAD 建模
+  ? Answers questions on CAD tools such as SolidWorks, Fusion 360, AutoCAD, FreeCAD, OpenSCAD and SketchUp, and on STEP, STL, DWG and DXF files, from Stack Exchange and Stack Overflow answers.
+  : 回答 SolidWorks、Fusion 360、AutoCAD、FreeCAD、OpenSCAD、SketchUp 等 CAD 工具，以及 STEP、STL、DWG、DXF 文件方面的问题，来自 Stack Exchange 和 Stack Overflow 的回答。
+  PCB design & layout: PCB 设计与布局
+  ? Answers questions on PCB layout and routing, footprints, ground planes, stack-ups, fabrication and assembly, and tools like KiCad, Altium and Eagle, from Electrical Engineering Stack Exchange.
+  : 回答 PCB 布局与布线、封装、地平面、叠层、制造与组装，以及 KiCad、Altium、Eagle 等工具方面的问题，来自 Electrical Engineering Stack Exchange。
+  Computer graphics & rendering: 计算机图形与渲染
+  ? Answers questions on rendering, shaders, OpenGL, Vulkan and DirectX, ray and path tracing, lighting and 3D math, from Computer Graphics and Game Development Stack Exchange answers.
+  : 回答渲染、着色器、OpenGL、Vulkan 和 DirectX、光线与路径追踪、光照和 3D 数学方面的问题，来自 Computer Graphics 和 Game Development Stack Exchange 的回答。
+  GIS & mapping: GIS 与地图
+  ? Answers practical questions on QGIS, ArcGIS, PostGIS, GDAL, coordinate systems, rasters and web maps, from Geographic Information Systems Stack Exchange's top-voted answers.
+  : 回答 QGIS、ArcGIS、PostGIS、GDAL、坐标系、栅格和网络地图方面的实际问题，来自 Geographic Information Systems Stack Exchange 的高票回答。
+  Graphic design: 平面设计
+  ? Answers practical questions on Illustrator, Photoshop, InDesign, Inkscape and GIMP, typography, color and print production, from Graphic Design Stack Exchange's top-voted answers.
+  : 回答 Illustrator、Photoshop、InDesign、Inkscape 和 GIMP、字体排印、色彩和印刷制作方面的实际问题，来自 Graphic Design Stack Exchange 的高票回答。
+  ? Answers practical Python questions on the language, the standard library and packages such as Django and Flask, from top-voted Stack Overflow answers.
+  : 回答 Python 语言、标准库以及 Django、Flask 等包的实际问题，来自 Stack Overflow 的高票回答。
+  ? Answers JavaScript questions on the language, the DOM, asynchronous code, Node.js and browser behavior, from top-voted Stack Overflow answers.
+  : 回答 JavaScript 语言、DOM、异步代码、Node.js 和浏览器行为方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers TypeScript questions on types, generics, compiler settings and frameworks such as Angular, from top-voted Stack Overflow answers.
+  : 回答 TypeScript 类型、泛型、编译器设置以及 Angular 等框架方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers Java questions on the core language, collections, concurrency, build tools and common libraries, from top-voted Stack Overflow answers.
+  : 回答 Java 核心语言、集合、并发、构建工具和常用库方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers C# and .NET questions on the language, LINQ, async code, ASP.NET and desktop apps, from top-voted Stack Overflow answers.
+  : 回答 C# 和 .NET 的语言、LINQ、异步代码、ASP.NET 和桌面应用方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers C++ questions on the language, templates, the standard library, memory and undefined behavior, from top-voted Stack Overflow answers.
+  : 回答 C++ 语言、模板、标准库、内存和未定义行为方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers Go questions on goroutines, channels, interfaces, the standard library and tooling, from top-voted Stack Overflow answers.
+  : 回答 Go 的 goroutine、channel、接口、标准库和工具链方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers Rust questions on ownership, borrowing, lifetimes, traits and error handling, from top-voted Stack Overflow answers.
+  : 回答 Rust 所有权、借用、生命周期、trait 和错误处理方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers PHP questions on the language, forms, sessions, databases and frameworks such as Laravel, from top-voted Stack Overflow answers.
+  : 回答 PHP 语言、表单、会话、数据库以及 Laravel 等框架方面的问题，来自 Stack Overflow 的高票回答。
+  ? Answers SQL questions on queries, joins, grouping and indexes in MySQL, PostgreSQL, SQL Server and SQLite, from top-voted Stack Overflow answers.
+  : 回答 MySQL、PostgreSQL、SQL Server 和 SQLite 中的查询、连接、分组和索引问题，来自 Stack Overflow 的高票回答。
+  ? Answers R questions on data frames, plotting with ggplot2, apply functions and data manipulation, from top-voted Stack Overflow answers.
+  : 回答 R 语言数据框、ggplot2 绘图、apply 函数和数据处理方面的问题，来自 Stack Overflow 的高票回答。
+  Swift & iOS: Swift 与 iOS
+  Answers Swift and iOS questions on UIKit, SwiftUI, Xcode, layout and app behavior, from top-voted Stack Overflow answers.: 回答 Swift 和 iOS 的 UIKit、SwiftUI、Xcode、布局和应用行为方面的问题，来自 Stack Overflow 的高票回答。
+  Kotlin & Android: Kotlin 与 Android
+  ? Answers Android questions in Kotlin and Java on activities, layouts, Gradle and app components, from top-voted Stack Overflow answers.
+  : 回答用 Kotlin 和 Java 开发 Android 时的 Activity、布局、Gradle 和应用组件问题，来自 Stack Overflow 的高票回答。
+  Bash & shell scripting: Bash 与 Shell 脚本
+  ? Answers Bash and shell scripting questions on quoting, loops, text processing and command-line tools, from top-voted Stack Overflow answers.
+  : 回答 Bash 和 Shell 脚本中的引号、循环、文本处理和命令行工具问题，来自 Stack Overflow 的高票回答。
+  Answers Git questions on branching, merging, rebasing, undoing changes and remotes, from top-voted Stack Overflow answers.: 回答 Git 分支、合并、变基、撤销更改和远程仓库方面的问题，来自 Stack Overflow 的高票回答。
+  Docker & containers: Docker 与容器
+  ? Answers Docker, Docker Compose and Kubernetes questions on images, networking, volumes and deployments, from top-voted Stack Overflow answers.
+  : 回答 Docker、Docker Compose 和 Kubernetes 的镜像、网络、存储卷和部署问题，来自 Stack Overflow 的高票回答。
+  pandas & data wrangling: pandas 与数据处理
+  ? Answers pandas and NumPy questions on selecting, grouping, reshaping and cleaning data, from top-voted Stack Overflow answers.
+  : 回答 pandas 和 NumPy 中数据选择、分组、重塑和清洗方面的问题，来自 Stack Overflow 的高票回答。
+  Answers React questions on components, state, hooks, rendering and Next.js, from top-voted Stack Overflow answers.: 回答 React 组件、状态、Hooks、渲染和 Next.js 方面的问题，来自 Stack Overflow 的高票回答。
+  Excel formulas & VBA: Excel 公式与 VBA
+  Answers Excel formula, VBA macro and Google Sheets questions, from top-voted Stack Overflow answers.: 回答 Excel 公式、VBA 宏和 Google 表格方面的问题，来自 Stack Overflow 的高票回答。
+  Python practice problems: Python 练习题
+  ? Writes short Python functions for entry-level programming tasks that pass the given tests, from Google Research's Mostly Basic Python Problems (MBPP).
+  : 为入门级编程任务编写能通过给定测试的简短 Python 函数，来自 Google Research 的 Mostly Basic Python Problems（MBPP）。
+  Competitive programming (Python): 算法竞赛（Python）
+  ? 'Solves competitive programming problems in Python 3 from their statements, from DeepMind''s CodeContests: AtCoder, Codeforces and Aizu problems with accepted human solutions.'
+  : 根据题面用 Python 3 解算法竞赛题，来自 DeepMind 的 CodeContests：附有人工通过解答的 AtCoder、Codeforces 和 Aizu 题目。
+  Write SQL from plain English: 用自然语言写 SQL
+  ? Writes SQL queries, from simple lookups to joins, grouping and nested queries, for plain-English questions about a given table schema, from the Spider text-to-SQL dataset.
+  : 针对给定表结构的自然语言问题编写 SQL 查询，从简单查找到连接、分组和嵌套查询，来自 Spider 文本转 SQL 数据集。
+  Software design & architecture: 软件设计与架构
+  ? Answers questions on object-oriented design, design patterns, APIs and system architecture, from Software Engineering Stack Exchange's top-voted answers.
+  : 回答面向对象设计、设计模式、API 和系统架构方面的问题，来自 Software Engineering Stack Exchange 的高票回答。
+  Websites & SEO: 网站与 SEO
+  ? 'Answers questions on running websites: domains, DNS, hosting, SEO, analytics and site email, from Webmasters Stack Exchange''s top-voted answers.'
+  : 回答网站运营问题：域名、DNS、托管、SEO、数据分析和网站邮箱，来自 Webmasters Stack Exchange 的高票回答。
+  PC & Windows troubleshooting: PC 与 Windows 故障排查
+  ? 'Answers questions on Windows 10 and 11 PCs: settings, drivers, disks, boot problems, hardware, home networking and browsers, from Super User.'
+  : 回答 Windows 10 和 11 电脑的问题：设置、驱动、磁盘、启动故障、硬件、家庭网络和浏览器，来自 Super User。
+  Ubuntu & Linux desktop: Ubuntu 与 Linux 桌面
+  ? 'Answers questions on installing, configuring and fixing Ubuntu: packages and apt, drivers, the GNOME desktop, networking, upgrades and the terminal, from Ask Ubuntu.'
+  : 回答 Ubuntu 安装、配置和修复问题：软件包与 apt、驱动、GNOME 桌面、网络、升级和终端，来自 Ask Ubuntu。
+  Linux & Unix command line: Linux 与 Unix 命令行
+  ? 'Answers questions on the Linux and Unix command line: bash and shell scripting, sed, awk, grep and find, files and permissions, processes, SSH and systemd, from Unix & Linux Stack Exchange.'
+  : 回答 Linux 和 Unix 命令行问题：bash 与 Shell 脚本、sed、awk、grep 和 find、文件与权限、进程、SSH 和 systemd，来自 Unix & Linux Stack Exchange。
+  Servers & system administration: 服务器与系统管理
+  ? Answers system administrators' questions on Linux and Windows servers, web servers, DNS, email, networking, cloud hosting and Active Directory, from Server Fault.
+  : 回答系统管理员关于 Linux 和 Windows 服务器、Web 服务器、DNS、邮件、网络、云托管和 Active Directory 的问题，来自 Server Fault。
+  Mac & iPhone help: Mac 与 iPhone 帮助
+  ? 'Answers everyday questions about Macs, iPhones and iPads: macOS settings, Terminal, Finder, iCloud, backups and hardware, from Ask Different (Apple Stack Exchange).'
+  : 回答 Mac、iPhone 和 iPad 的日常问题：macOS 设置、终端、访达、iCloud、备份和硬件，来自 Ask Different（Apple Stack Exchange）。
+  Android phone help: Android 手机帮助
+  ? 'Answers practical questions about Android phones and tablets: settings, apps, storage, backups, ADB, rooting and custom ROMs, from Android Enthusiasts Stack Exchange.'
+  : 回答 Android 手机和平板的实际问题：设置、应用、存储、备份、ADB、root 和第三方 ROM，来自 Android Enthusiasts Stack Exchange。
+  Information security: 信息安全
+  ? Answers questions on passwords, encryption, TLS and certificates, authentication, malware and web application security, from Information Security Stack Exchange.
+  : 回答密码、加密、TLS 与证书、身份验证、恶意软件和 Web 应用安全方面的问题，来自 Information Security Stack Exchange。
+  Database administration: 数据库管理
+  ? 'Answers questions on running SQL Server, PostgreSQL, MySQL and Oracle databases: indexes, query performance, backups, replication and permissions, from Database Administrators Stack Exchange.'
+  : 回答 SQL Server、PostgreSQL、MySQL 和 Oracle 数据库运维问题：索引、查询性能、备份、复制和权限，来自 Database Administrators Stack Exchange。
+  Identify customer-support requests: 识别客服请求
+  ? Recognizes what a customer is asking for at the start of an online-store support chat, such as a refund status or a promo code that fails, from ASAPP's ABCD customer-service conversations.
+  : 在网店客服对话开头识别顾客想要什么，例如查询退款进度或优惠码无法使用，来自 ASAPP 的 ABCD 客服对话。
+  Identify banking requests: 识别银行业务请求
+  ? Recognizes which of 77 banking requests a customer message is about, such as a card that hasn't arrived or a declined transfer, from PolyAI's BANKING77 dataset.
+  : 识别客户消息属于 77 种银行业务请求中的哪一种，例如卡片未寄到或转账被拒，来自 PolyAI 的 BANKING77 数据集。
+  Identify assistant requests: 识别助手请求
+  ? Recognizes which of 150 everyday requests to a virtual assistant a message makes, or that it is out of scope, across banking, travel, cooking, work and small talk, from the CLINC150 dataset.
+  : 识别一条消息属于向虚拟助手提出的 150 种日常请求中的哪一种，或判断它超出范围，涵盖银行、旅行、烹饪、工作和闲聊，来自 CLINC150 数据集。
+  Identify emotions: 识别情绪
+  ? Recognizes the emotion a short comment expresses, among 27 emotions such as gratitude, annoyance or relief, or none (neutral), from Google's GoEmotions Reddit comments.
+  : 识别一条短评论表达的情绪，共 27 种，如感激、恼火或释然，也可能没有情绪（中性），来自 Google 的 GoEmotions Reddit 评论。
+  Identify financial news sentiment: 识别财经新闻情绪
+  ? Tells whether a short financial news post is bullish, bearish or neutral for the market or stock it mentions, from the Twitter Financial News sentiment dataset.
+  : 判断一条简短财经新闻对所提到的市场或股票是看涨、看跌还是中性，来自 Twitter Financial News 情绪数据集。
+  Identify people, places & organizations: 识别人名、地名与机构
+  ? Finds the names in a sentence (people, places, organizations, events, works, products and more) and labels each one's type, from Few-NERD's hand-annotated Wikipedia sentences.
+  : 找出句子中的名称（人物、地点、机构、事件、作品、产品等）并标注每个名称的类型，来自 Few-NERD 人工标注的维基百科句子。
+  Identify contract clause types: 识别合同条款类型
+  ? Recognizes which of 100 kinds of contract clause a provision is, such as governing law, indemnification or severability, from LEDGAR's provisions of contracts filed with the US SEC.
+  : 识别一项条款属于 100 种合同条款中的哪一种，例如适用法律、赔偿或可分割性，来自 LEDGAR 收录的向美国 SEC 备案的合同条款。
+  Identify unfair terms of service: 识别不公平服务条款
+  ? Spots potentially unfair terms in online terms of service, such as unilateral changes, limitation of liability or forced arbitration, or says a clause looks fair, from UNFAIR-ToS.
+  : 找出在线服务条款中可能不公平的条款，例如单方面变更、责任限制或强制仲裁，或判断某条款看起来公平，来自 UNFAIR-ToS。
+  Identify the programming language: 识别编程语言
+  ? 'Tells which programming language a piece of code is written in: Python 3, Python 2, C++ or Java, from human-written competitive-programming solutions in DeepMind''s CodeContests.'
+  : 判断一段代码是用哪种编程语言写的：Python 3、Python 2、C++ 或 Java，来自 DeepMind CodeContests 中人工编写的竞赛题解。
+  Identify the language: 识别语言
+  ? Recognizes which of 40 common languages a sentence is written in, from Arabic and Bengali to Turkish and Vietnamese, using sentences written by native speakers on Tatoeba.
+  : 识别一个句子是用 40 种常见语言中的哪一种写的，从阿拉伯语、孟加拉语到土耳其语、越南语，使用 Tatoeba 上母语者写的句子。
+  Identify a question's field: 识别问题所属领域
+  ? Tells which of 20 fields a question belongs to, such as cooking, law, aviation or chemistry, from the titles of well-received questions on 20 Stack Exchange sites.
+  : 判断一个问题属于 20 个领域中的哪一个，例如烹饪、法律、航空或化学，来自 20 个 Stack Exchange 站点上好评问题的标题。
+  Classify and sort things: 事物分类
+  ? Sorts lists of things into the categories asked for, such as fruit or vegetable or string or percussion instrument, from the classification tasks Databricks employees wrote for Dolly 15k.
+  : 把一组事物按要求分类，例如水果或蔬菜、弦乐器或打击乐器，来自 Databricks 员工为 Dolly 15k 编写的分类任务。
+  Customer support replies: 客服回复
+  ? 'Replies like an online store''s support agent on orders, refunds, returns, shipping and account access, from ASAPP''s ABCD: 10,000 human-to-human customer service chats.'
+  : 像网店客服一样回复订单、退款、退货、配送和账户登录问题，来自 ASAPP 的 ABCD：10,000 段真人客服对话。
+  Workplace & HR questions: 职场与人事问题
+  ? Answers questions on job searches, interviews, offers, resignations, managers and coworkers, from The Workplace Stack Exchange's top-voted answers.
+  : 回答求职、面试、录用、离职、与上司和同事相处方面的问题，来自 The Workplace Stack Exchange 的高票回答。
+  People skills: 人际技巧
+  ? Answers questions on handling conversations, conflicts, boundaries and awkward situations with coworkers, friends and family, from Interpersonal Skills Stack Exchange.
+  : 回答如何与同事、朋友和家人沟通、处理冲突、设立界限和应对尴尬场面，来自 Interpersonal Skills Stack Exchange。
+  Personal finance & money: 个人理财
+  ? Answers personal finance questions on budgeting, credit, loans, mortgages, taxes, investing and retirement accounts, from Personal Finance & Money Stack Exchange.
+  : 回答预算、信用、贷款、房贷、税务、投资和退休账户等个人理财问题，来自 Personal Finance & Money Stack Exchange。
+  Law questions: 法律问题
+  ? Explains how the law applies to everyday and business situations, naming the country or state it applies to, from Law Stack Exchange's top-voted answers.
+  : 解释法律如何适用于日常和商业情境，并注明适用的国家或州，来自 Law Stack Exchange 的高票回答。
+  Project management: 项目管理
+  ? Answers questions on planning, estimating, Scrum and agile practice, stakeholders and running project teams, from Project Management Stack Exchange.
+  : 回答计划、估算、Scrum 与敏捷实践、干系人以及项目团队管理方面的问题，来自 Project Management Stack Exchange。
+  Find clauses in contracts: 在合同中查找条款
+  ? Finds the clause covering a given topic, such as governing law, termination or a liability cap, in commercial contract excerpts, from the Atticus Project's lawyer-labeled CUAD contracts.
+  : 在商业合同节选中找出涉及指定主题的条款，例如适用法律、终止或责任上限，来自 Atticus Project 由律师标注的 CUAD 合同。
+  Economics: 经济学
+  Explains economic concepts, models, markets and policy, from Economics Stack Exchange's top-voted answers.: 解释经济学概念、模型、市场和政策，来自 Economics Stack Exchange 的高票回答。
+  Open source licensing: 开源许可
+  ? Answers questions on open source licenses such as the GPL, MIT and Apache, license compatibility and compliance, from Open Source Stack Exchange.
+  : 回答 GPL、MIT、Apache 等开源许可证、许可证兼容性和合规方面的问题，来自 Open Source Stack Exchange。
+  Quantitative finance: 量化金融
+  ? Answers questions on options pricing, volatility, fixed income, risk and portfolio models, from Quantitative Finance Stack Exchange.
+  : 回答期权定价、波动率、固定收益、风险和投资组合模型方面的问题，来自 Quantitative Finance Stack Exchange。
+  UX design: UX 设计
+  ? Answers questions on interface design, usability, forms, navigation and accessibility, from User Experience Stack Exchange's top-voted answers.
+  : 回答界面设计、可用性、表单、导航和无障碍方面的问题，来自 User Experience Stack Exchange 的高票回答。
+  Math word problems: 数学应用题
+  ? Solves grade-school math word problems step by step and states the final answer, from GSM8K's human-written problems and worked solutions.
+  : 一步步解答小学数学应用题并给出最终答案，来自 GSM8K 人工编写的题目和详细解答。
+  Algebra: 代数
+  ? Solves algebra problems (equations, functions, inequalities, sequences) with worked solutions in LaTeX, from the MATH dataset of competition mathematics problems.
+  : 解答代数题（方程、函数、不等式、数列），并用 LaTeX 给出详细解答，来自数学竞赛题数据集 MATH。
+  Probability & counting: 概率与计数
+  ? Works through counting and probability problems (arrangements, combinations, chances) with step-by-step solutions in LaTeX, from the MATH dataset of competition problems.
+  : 解答计数与概率题（排列、组合、概率），并用 LaTeX 给出分步解答，来自竞赛题数据集 MATH。
+  Geometry: 几何
+  ? Solves geometry problems on angles, triangles, circles, areas and solids with worked solutions in LaTeX, from the MATH dataset of competition mathematics problems.
+  : 解答角、三角形、圆、面积和立体几何题，并用 LaTeX 给出详细解答，来自数学竞赛题数据集 MATH。
+  Number theory: 数论
+  ? Solves number theory problems on divisibility, primes, remainders, modular arithmetic and number bases with worked solutions in LaTeX, from the MATH competition dataset.
+  : 解答整除、质数、余数、模运算和进制等数论题，并用 LaTeX 给出详细解答，来自竞赛数据集 MATH。
+  Aptitude test math: 能力测试数学题
+  ? Solves multiple-choice aptitude-test math problems (percentages, ratios, speed, interest, work rates) and explains the working, from the AQuA-RAT dataset's human-written rationales.
+  : 解答能力测试中的数学选择题（百分比、比例、速度、利息、工作效率）并解释过程，来自 AQuA-RAT 数据集人工撰写的解题思路。
+  Statistics: 统计学
+  ? Answers questions on statistical methods, regression, hypothesis tests, probability and machine learning, from the top-voted answers on Cross Validated (Stack Exchange).
+  : 回答统计方法、回归、假设检验、概率和机器学习方面的问题，来自 Cross Validated（Stack Exchange）的高票回答。
+  Physics: 物理
+  ? Explains physics concepts from mechanics and electromagnetism to thermodynamics, relativity and quantum mechanics, from Physics Stack Exchange's top-voted answers.
+  : 解释从力学、电磁学到热力学、相对论和量子力学的物理概念，来自 Physics Stack Exchange 的高票回答。
+  Chemistry: 化学
+  ? Answers chemistry questions on reactions, bonding, organic and physical chemistry and lab practice, from Chemistry Stack Exchange's top-voted answers.
+  : 回答化学反应、化学键、有机化学、物理化学和实验操作方面的问题，来自 Chemistry Stack Exchange 的高票回答。
+  Biology: 生物
+  ? Answers biology questions on human physiology, genetics, evolution, cells, plants and animals, from Biology Stack Exchange's top-voted answers.
+  : 回答人体生理、遗传、进化、细胞、植物和动物方面的生物学问题，来自 Biology Stack Exchange 的高票回答。
+  Grade-school science quiz: 中小学科学测验
+  ? Answers multiple-choice grade-school science questions (physics, chemistry, biology, earth and space) with the correct option, from the AI2 Reasoning Challenge (ARC) exam questions.
+  : 回答中小学科学选择题（物理、化学、生物、地球与空间）并给出正确选项，来自 AI2 推理挑战（ARC）考题。
+  Health information (NIH): 健康信息（NIH）
+  ? Answers consumer questions about diseases, symptoms, causes, treatments and genetics with text from NIH websites (MedlinePlus, GARD, NCI, NIDDK, NHLBI and others), via MedQuAD.
+  : 用 NIH 网站（MedlinePlus、GARD、NCI、NIDDK、NHLBI 等）上的文字回答大众关于疾病、症状、病因、治疗和遗传的问题，经由 MedQuAD 整理。
+  Answer from a passage: 根据段落回答
+  ? Answers a question using only the passage it is given, and says so when the passage doesn't hold the answer. From SQuAD 2.0, crowdworker questions on Wikipedia paragraphs.
+  : 只根据给定段落回答问题，段落中没有答案时会如实说明。来自 SQuAD 2.0：众包人员针对维基百科段落提出的问题。
+  Yes/no questions from a passage: 根据段落回答是非题
+  ? 'Answers yes/no questions about a passage it is given. From BoolQ: real search queries paired with Wikipedia passages and labeled by annotators.'
+  : 针对给定段落回答是非题。来自 BoolQ：真实搜索问题配上维基百科段落，并由标注员标注。
+  Trivia & general knowledge: 百科常识
+  ? 'Answers short general-knowledge questions on history, science, geography, sport and culture with a brief fact. From NQ-Open: real search queries with answers marked in Wikipedia.'
+  : 用一句简短的事实回答历史、科学、地理、体育和文化方面的常识问题。来自 NQ-Open：真实搜索问题，答案标注自维基百科。
+  Helpful assistant replies: 助手式回复
+  ? 'Answers everyday requests helpfully, from explanations and advice to writing and coding help. From OpenAssistant (oasst2): volunteers'' prompts and their top-ranked volunteer replies.'
+  : 有帮助地回应日常请求，从解释和建议到写作和编程帮助。来自 OpenAssistant（oasst2）：志愿者提出的请求及排名最高的志愿者回复。
+  Translate English to Spanish: 英译西班牙语
+  ? 'Translates everyday English sentences into natural Spanish. From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 把日常英语句子翻译成自然的西班牙语。来自 Tatoeba：由母语志愿者撰写的句子和译文。
+  Translate English to French: 英译法语
+  ? 'Translates everyday English sentences into natural French. From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 把日常英语句子翻译成自然的法语。来自 Tatoeba：由母语志愿者撰写的句子和译文。
+  Translate English to Chinese: 英译中文
+  ? 'Translates everyday English sentences into natural Chinese (Simplified script). From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 把日常英语句子翻译成自然的中文（简体）。来自 Tatoeba：由母语志愿者撰写的句子和译文。
+  English grammar & usage: 英语语法与用法
+  ? Answers questions on English grammar, word choice, meaning, idioms and etymology, from English Language & Usage Stack Exchange's top-voted answers.
+  : 回答英语语法、用词、词义、习语和词源方面的问题，来自 English Language & Usage Stack Exchange 的高票回答。
+  Summarize a passage: 段落摘要
+  ? 'Summarizes a passage it is given, or the part a request asks about, in a few sentences or points. From Dolly 15k: Wikipedia passages summarized by Databricks employees.'
+  : 用几句话或几个要点概括给定段落，或请求中提到的部分。来自 Dolly 15k：由 Databricks 员工摘要的维基百科段落。
+  Brainstorm ideas: 头脑风暴
+  ? 'Brainstorms ideas, options and suggestions for everyday and work questions, usually as a list. From Dolly 15k: requests and answers written by Databricks employees.'
+  : 针对日常和工作问题集思广益，提出想法、选项和建议，通常以列表形式给出。来自 Dolly 15k：由 Databricks 员工撰写的请求和回答。
+  Cooking: 烹饪
+  ? Answers practical cooking questions on techniques, ingredients, substitutions, baking and food safety, from Seasoned Advice (Cooking Stack Exchange) top-voted answers.
+  : 回答烹饪技巧、食材、替代品、烘焙和食品安全方面的实际问题，来自 Seasoned Advice（Cooking Stack Exchange）的高票回答。
+  Travel: 旅行
+  ? Answers practical travel questions on flights, trains, luggage, airports, money, safety and visas, from Travel Stack Exchange's top-voted answers.
+  : 回答航班、火车、行李、机场、货币、安全和签证方面的实际旅行问题，来自 Travel Stack Exchange 的高票回答。
+html:
+  Asteria<span class="ph-nav-more"> waitlist</span>: Asteria<span class="ph-nav-more"> 候补名单</span>
+  Training agents without<br> Machine Learning specialists: 无需机器学习专家，<br>也能训练智能体
+  An OpenAI-compatible endpoint, <code>/v1/chat/completions</code> and <code>/v1/models</code>, and an embed for websites.: 一个 OpenAI 兼容的端点，<code>/v1/chat/completions</code> 和 <code>/v1/models</code>，以及一个可嵌入网站的组件。
+  A founder replies by email. These details are used only to reply to you. See the <a href="/privacy/">Privacy Policy</a>.: 创始人会通过邮件回复。这些信息只用于回复你。详见<a href="/privacy/">隐私政策</a>。
+  ? Ready-made examples for training a model in Heura Studios.<br> One question,answer CSV each, up to 1,000 rows.<br> Written by people and openly licensed.
+  : 在 Heura Studios 中训练模型的现成示例。<br>每套是一个 question,answer CSV，最多 1,000 行。<br>全部由人工撰写，并采用开放许可。
+  ? <strong>Why:</strong> Heura Arche trains and answers on our server’s CPU in 32-bit, so a small 3-round training takes about 6 hours and an answer about 90 seconds. A data-center GPU does the same math roughly 260 to 4,000 times faster at peak.
+  : <strong>原因：</strong>Heura Arche 在我们服务器的 CPU 上以 32 位精度训练和回答，所以一次 3 轮的小训练要约 6 小时，一个回答要约 90 秒。数据中心 GPU 做同样的计算，峰值快约 260 到 4,000 倍。
+  ? <strong>The sizes:</strong> 2B for fast, simple agents that can run on a laptop; 10B for most business agents; 50B for the hardest work, on data-center GPUs.
+  : <strong>规格：</strong>2B 适合可在笔记本上运行的快速、简单智能体；10B 适合大多数业务智能体；50B 用于最难的工作，运行在数据中心 GPU 上。
+  <strong>Same Studio:</strong> write the script, add examples and tests, train. Only the model under it changes.: <strong>同一个 Studio：</strong>写脚本、加示例和测试、训练。变的只是底层模型。
+  ? <strong>Thousands of cores at once.</strong> A model step is millions of multiply-adds that don’t depend on each other, and a GPU runs thousands of them in parallel.
+  : <strong>数千个核心同时运算。</strong>模型的每一步是数百万次互不依赖的乘加运算，GPU 可以同时并行处理数千个。
+  <strong>16-bit math.</strong> GPUs train in bfloat16, half the memory of 32-bit and far faster on their tensor cores.: <strong>16 位计算。</strong>GPU 用 bfloat16 训练，内存占用只有 32 位的一半，在张量核心上也快得多。
+  ? <strong>Faster memory.</strong> Every word an answer writes reads the whole model from memory, and an H100 reads 3.35 TB a second.
+  : <strong>更快的显存。</strong>回答每写一个词，都要从显存中读一遍整个模型，而 H100 每秒能读 3.35 TB。
+  ? 'Sources: <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf" rel="noopener">NVIDIA T4 datasheet</a>, <a href="https://www.nvidia.com/en-us/data-center/h100.html" rel="noopener">NVIDIA H100</a>, <a href="https://inferencex.semianalysis.com/chips/h100" rel="noopener">SemiAnalysis H100 specs</a> (989 TFLOPS is the dense bfloat16 figure), <a href="https://arxiv.org/abs/2511.21631v1" rel="noopener">Qwen3-VL technical report</a>. Our own figures come from the Studio’s server and our training runs, November 2026.'
+  : 资料来源：<a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf" rel="noopener">NVIDIA T4 数据手册</a>、<a href="https://www.nvidia.com/en-us/data-center/h100.html" rel="noopener">NVIDIA H100</a>、<a href="https://inferencex.semianalysis.com/chips/h100" rel="noopener">SemiAnalysis H100 规格</a>（989 TFLOPS 为稠密 bfloat16 数据）、<a href="https://arxiv.org/abs/2511.21631v1" rel="noopener">Qwen3-VL 技术报告</a>。我们自己的数据来自 Studio 的服务器和我们的训练记录，2026年11月。
+  What would you train on it? <span class="as-optional">(optional)</span>: 你打算用它训练什么？<span class="as-optional">（选填）</span>
+  Your email is only used to tell you when Asteria opens. See the <a href="/privacy/">Privacy Policy</a>.: 你的邮箱只用于通知你 Asteria 何时开放。详见<a href="/privacy/">隐私政策</a>。
+  'Source: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">OpenAI’s deprecations page</a>.': 来源：<a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">OpenAI 的弃用公告页面</a>。
+  <strong>Choose a .jsonl file</strong> or drop it here: <strong>选择 .jsonl 文件</strong>，或拖放到这里
+  ? <a href="https://app.heurastudios.com/signup">Sign up</a>, choose New notebook and paste your system message into script.md. That’s where you say, in plain words, how the agent should behave.
+  : <a href="https://app.heurastudios.com/signup">注册</a>，选择“新建笔记本”，把你的系统消息粘贴到 script.md 里。在那里用平实的话说明智能体该怎么做。
+  The <code>system</code> message: <code>system</code> 消息
+  A <code>user</code> message: 一条 <code>user</code> 消息
+  The <code>assistant</code> reply after it: 其后的 <code>assistant</code> 回复
+  <code>prompt</code> and <code>completion</code>: <code>prompt</code> 和 <code>completion</code>
+  <code>preferred_output</code> (DPO): <code>preferred_output</code>（DPO）
+  'A reply with <code>"weight": 0</code>': '带 <code>"weight": 0</code> 的回复'
+  Your email is only used to invite you to the beta. See the <a href="/privacy/">Privacy Policy</a>.: 你的邮箱只用于邀请你参加测试。详见<a href="/privacy/">隐私政策</a>。
+attrs: {}
+patterns:
+- match: ^([\d,]+) examples?$
+  zh: $1 条示例
+- match: ^([\d,]+) datasets?$
+  zh: $1 个数据集
+- match: ^([\d,]+) of ([\d,]+) datasets$
+  zh: 显示 $1 个（共 $2 个数据集）
+- match: ^([\d,]+) datasets? · ([\d,]+) examples$
+  zh: $1 个数据集 · $2 条示例
+- match: ^([\d,]+) days? left\.$
+  zh: 还剩 $1 天。
+- match: ^A founder will reply to (.+)\.$
+  zh: 创始人会回复到 $1。
+- match: ^Thanks\. The team reads every one, and writes to (.+) if it has a question\.$
+  zh: 谢谢！团队会认真看每一条，如有疑问会写信到 $1。
+- match: '^We’ll email (.+) when Asteria opens\. Account holders get it first: make one any time to move up\.$'
+  zh: Asteria 开放时我们会发邮件到 $1。账户用户优先：随时注册账户即可往前排。
+- match: ^(.+) is already on our list, so you’ll hear from us there when Asteria opens\. Account holders get it first\.$
+  zh: $1 已在名单中，Asteria 开放时我们会通过这个邮箱通知你。账户用户优先。
+- match: ^Play the (.+) recording$
+  zh: 播放“$1”录屏
+- match: ^Pause the (.+) recording$
+  zh: 暂停“$1”录屏
+- match: ^Download the CSV \(([\d,]+) rows?\)$
+  zh: 下载 CSV（$1 行）
+- match: ^Download part (\d+) of (\d+) \(([\d,]+) rows?\)$
+  zh: 下载第 $1 部分，共 $2 部分（$3 行）
+- match: ^Your system message, from ([\d,]+) lines?\. Paste it into the agent’s script\.md\.$
+  zh: 你的系统消息，出现在 $1 行中。把它粘贴到智能体的 script.md 里。
+- match: ^Your file has ([\d,]+) different system messages\. This one is the most common \(([\d,]+) lines?\)\. Paste it into the agent’s script\.md\.$
+  zh: 你的文件里有 $1 条不同的系统消息，这是最常见的一条（$2 行）。把它粘贴到智能体的 script.md 里。
+- match: '^([\d,]+) rows? came from conversations with several turns: each is the reply with the question just before it\.$'
+  zh: 其中 $1 行来自多轮对话：每行是一条回复，配上它前面的那个问题。
+- match: ^Your browser couldn’t read (.+)\.$
+  zh: 你的浏览器无法读取 $1。
+- match: ^(.+) is larger than 200 MB\. Split it and convert each part\.$
+  zh: $1 超过 200 MB，请拆分后分别转换。
+- match: ^(.+\.jsonl?) is empty\.$
+  zh: $1 是空文件。

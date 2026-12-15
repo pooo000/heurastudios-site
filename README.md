@@ -41,6 +41,7 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `blog/index.html`, `_posts/`, `blog.css` | Blog list and posts (Markdown) |
 | `site.css`, `site.js` | Shared by every page: color tokens, base styles, header, footer, the Appearance switch, the canvas in the side margins and the sheet under the column (screens 1360px and wider) |
 | `scroll.js` + `lenis-1.3.27.min.js` | The heavy scroll, on every page (Dec 3, 2026, Ryan: "add the heavy scroll effect for the entire site"): on a computer the wheel and the trackpad move the page with weight, gliding on and easing to rest in about two-thirds of a second (Lenis 1.3.27, MIT: npm's `dist/lenis.min.js` as it ships, without its source map line; `lerp` 0.07 is the weight). Keys, the scrollbar, links, find in page, touch, a box that scrolls on its own and an open dialog keep the browser's own scroll. Off on phones and with Reduce Motion. `_tests/scroll.test.js` |
+| `i18n.js` + `_data/zh.yml` (served as `i18n-zh.js`) | The language switch (Dec 14, 2026): the little 中文 / EN tab fixed at the bottom-left corner turns every page into Simplified Chinese and back, remembered per visitor (`localStorage` `ov-lang`; `?lang=zh` or `?lang=en` in a link sets it). Pages stay written in English; in Chinese, `i18n.js` swaps each piece of text for its line in `zh.yml`, including what the scripts write later (form messages, the Datasets count). Text with no line in `zh.yml` stays in English. Left in English on purpose: anything inside `data-i18n="off"` (the legal documents, blog posts, the dataset previews' rows, sources and notes), code and the screen recordings. `_tests/i18n.test.js` |
 | `form.js` | Shared form logic for every form: the inquiry form, the waitlists and the footer's QOL suggestions (validation, posting, error and success messages). Loaded on every page, from `_includes/head.html` |
 | `qol.js` | The footer's QOL suggestions box, on every page: its form (through `form.js`) and the suggestion growing as it's typed |
 | `_backend/` | The Apps Script behind the forms: `core.js` (logic, tested in Node) and `Code.gs` (Google wiring) |
@@ -56,6 +57,9 @@ Folders starting with `_` are never published.
 - **A page's title, description or link preview:** the front matter at the top of the page (`title`,
   `description`, and optionally `og_title` / `og_description`). `_includes/head.html` lists every option.
 - **Header, footer or logo:** edit the file in `_includes/` once. Every page picks it up.
+- **New or changed English text:** add its Chinese to `_data/zh.yml` (under `text:`, the English exactly as it reads on
+  the page; a sentence with a link or bold in it goes under `html:`). Until then it shows in English on the Chinese
+  site, and `npm test` lists it (`_tests/i18n.test.js`).
 - **A new page:** create `something/index.html` with front matter (`layout: default`, `title`, `description`, and
   `css:` / `js:` for any page-specific files), then write the page's `<main>…</main>`.
 - **A tool on the Tools page:** edit `_data/tools.yml`. A new tool also needs its recording (`clip:`, see below).

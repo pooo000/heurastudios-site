@@ -29,6 +29,9 @@ async function pull(path, width, height, scheme, end) {
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, hasTouch: true, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(server.url + path);
+  // (the language tab floats at the bottom-left corner over whatever is there, the bounce included: these look at the
+  // page's own colors under it, so it's put away)
+  await page.addStyleTag({ content: '.ov-lang { display: none !important; }' });
   await page.evaluate(async () => {   // the margins' picture, if there is one, loaded and drawn
     const m = getComputedStyle(document.body, '::before').backgroundImage.match(/url\("?([^")]*)"?\)/);
     if (m) { const img = new Image(); img.src = m[1]; await img.decode(); }
