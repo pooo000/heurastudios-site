@@ -1,18 +1,17 @@
 {%- comment -%}
-  "Currently down" notice (Dec 16, 2026): a bar across the top of every page, over the header, that stays while you scroll.
-  It's self-contained: its styles are right here, so nothing else in the site refers to it.
+  "Currently down" notice (Dec 16, 2026): a bar across the top of every page that stays put while the page scrolls under
+  it. It's self-contained (its styles are right here) and only shows on the live site (GitHub Pages builds with
+  JEKYLL_ENV=production), so local builds and the page tests, which describe the normal page, are unaffected.
 
-  TO TAKE IT DOWN: in _config.yml set `show_down_notice: false` (or delete that line), then push to main. To remove it for
-  good, also delete this file and the one include line for it in _layouts/default.html.
+  TO TAKE IT DOWN: in _config.yml set `show_down_notice: false` (or delete that line), then push to main.
+  To remove it for good, also delete this file and the one include line for it in _layouts/default.html.
 
-  To change the wording, edit the text in the <p> below.
+  To change the wording, edit the text in the <div> below (keep it to one short line so the header offset below fits).
 {%- endcomment -%}
 <style>
-  .ov-down-notice { position: sticky; top: 0; z-index: 10000; box-sizing: border-box; width: 100%; padding: 10px 16px;
-    background: #b42318; color: #fff; text-align: center; font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .ov-down-notice p { margin: 0; }
-  .ov-down-notice strong { font-weight: 700; }
+  .ov-down-notice { position: sticky; top: 0; z-index: 10000; box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #b42318; color: #fff; text-align: center;
+    font: inherit; font-size: 14px; line-height: 40px; }
+  .ov-down-notice ~ .ph-top { top: 40px; }
 </style>
-<div class="ov-down-notice" role="status" data-i18n="off">
-  <p><strong>Heura Studios is currently down.</strong> We're working on it and will update this page when it's back.</p>
-</div>
+<div class="ov-down-notice" role="status" data-i18n="off">Heura Studios is currently down.</div>
