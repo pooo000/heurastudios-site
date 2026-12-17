@@ -1,0 +1,18 @@
+{%- comment -%}
+  "Currently down" notice (Dec 16, 2026): a bar across the top of every page, over the header, that stays while you scroll.
+  It's self-contained: its styles are right here, so nothing else in the site refers to it.
+
+  TO TAKE IT DOWN: in _config.yml set `show_down_notice: false` (or delete that line), then push to main. To remove it for
+  good, also delete this file and the one include line for it in _layouts/default.html.
+
+  To change the wording, edit the text in the <p> below.
+{%- endcomment -%}
+<style>
+  .ov-down-notice { position: sticky; top: 0; z-index: 10000; box-sizing: border-box; width: 100%; padding: 10px 16px;
+    background: #b42318; color: #fff; text-align: center; font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ov-down-notice p { margin: 0; }
+  .ov-down-notice strong { font-weight: 700; }
+</style>
+<div class="ov-down-notice" role="status" data-i18n="off">
+  <p><strong>Heura Studios is currently down.</strong> We're working on it and will update this page when it's back.</p>
+</div>

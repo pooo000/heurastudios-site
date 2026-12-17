@@ -32,3 +32,7 @@ demo_url: https://cal.com/ryan-tian-12q9bf/heura-studios-demo
 # Google Apps Script web app behind the forms (see _backend/), in ryan@heurastudios.com's Google since Nov 8, 2026.
 # Redeploying as a "New version" keeps this URL.
 form_endpoint: https://script.google.com/macros/s/AKfycbzZfe89ETbdFbdA9Yvv-BJn_RDsXYpnbazX_mfaa4_vJPWOwQsnIa13JanuQATVI6C8/exec
+
+# "Currently down" bar across the top of every page (_includes/down-notice.html). Set to false (or delete this line) to take it
+# down; delete the file and its include in _layouts/default.html to remove it for good.
+show_down_notice: true
