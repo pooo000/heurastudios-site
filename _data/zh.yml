@@ -60,7 +60,6 @@ text:
   A cobot sorts 102 of 102 parts: 协作机器人分拣 102 个零件，全部正确
   ? 'A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.'
   : Heura Studios 里的一个示例模型：先写 script.md，再训练 v1，训练前后各在六道测试题上检查一次，得分持平后上线。这里 Heura Arche 的回答和训练都是模拟的，所以几秒就跑完。
-  Trusted by engineering teams at: 信赖我们的工程团队来自
   Examples: 案例
   Two machines running models trained in Heura Studios, both in a simulator.: 两台运行着 Heura Studios 训练模型的机器，均在模拟器中运行。
   FPV drone: FPV 无人机
