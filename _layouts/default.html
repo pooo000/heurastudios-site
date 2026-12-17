@@ -13,7 +13,11 @@
 {{ content }}
 
 {% if page.look == 'photo' %}{% include photo-footer.html %}{% else %}{% include footer.html %}{% endif %}
-{%- comment -%} The language tab (i18n.js), fixed at the bottom-left corner: 中文 / EN. {%- endcomment %}
-<button class="ov-lang" type="button" data-i18n="off" lang="zh-Hans" aria-label="切换到简体中文" aria-pressed="false">中文</button>
+{%- comment -%} The language tab (i18n.js), fixed at the bottom-left corner: EN / 中文 / FR. The pressed one is the page's language. {%- endcomment %}
+<div class="ov-langs" role="group" aria-label="Language" data-i18n="off">
+  <button class="ov-lang" type="button" data-code="en" lang="en" aria-label="Switch to English" aria-pressed="true">EN</button>
+  <button class="ov-lang" type="button" data-code="zh" lang="zh-Hans" aria-label="切换到简体中文" aria-pressed="false">中文</button>
+  <button class="ov-lang" type="button" data-code="fr" lang="fr" aria-label="Passer au français" aria-pressed="false">FR</button>
+</div>
 </body>
 </html>
