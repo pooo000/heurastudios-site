@@ -207,7 +207,7 @@ test('the footer: full width, near black over the photograph, always dark; the l
       assert.equal(f.color, 'rgb(245, 245, 245)', `${at}: light words`);
       assert.match(f.image, new RegExp(`mountains${width >= 1024 ? '' : '-1280'}\\.webp`), `${at}: over the photograph`);
       // near black, with a photograph's tones under the veil (the words hidden, and the language tab that floats over it)
-      await page.addStyleTag({ content: '.ph-foot *, .ov-lang { visibility: hidden !important; }' });
+      await page.addStyleTag({ content: '.ph-foot *, .ov-langs, .ov-langs * { visibility: hidden !important; }' });
       await page.waitForTimeout(100);
       const shot = readPng(await page.screenshot({ clip: { x: 0, y: Math.round(f.top) + 2, width, height: Math.round(Math.min(height, f.bottom) - f.top) - 4 } }));
       let most = 0;

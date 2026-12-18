@@ -90,6 +90,24 @@
   .ph-top-demo { padding: 0 9px; font-size: 11.5px; }
 }
 
+/* French (Dec 16, 2026): its words are longer than English's, so the line gives things up at wider screens than the
+   steps above (a step leaves the line 6% or more to spare, as they do): from 1200px the sections and "Asteria (liste
+   d'attente)"; from 960px the sections, Asteria's alone; from 640px Asteria's alone; under it none. Under 540px Book a demo
+   ("Réserver une démo") is drawn as "Démo", the words still there for a screen reader (font-size 0), at the sizes the
+   steps above give the line's words: 14px, 12.5px under 440px, 11.5px under 360px. */
+@media (max-width: 1199px) { :root[lang="fr"] .ph-nav-more { display: none; } }
+@media (max-width: 959px) { :root[lang="fr"] .ph-nav a:not([href="/asteria/"]) { display: none; } }
+@media (max-width: 639px) { :root[lang="fr"] .ph-nav { display: none; } }
+@media (max-width: 539px) {
+  :root[lang="fr"] .ph-top-demo { font-size: 0; }
+  :root[lang="fr"] .ph-top-demo::after {
+    content: "Démo"; content: "Démo" / "";   /* (the second, where it is understood, gives it no name of its own: the link's words are read whole) */
+    font-size: 14px; letter-spacing: -.01em;
+  }
+}
+@media (max-width: 439px) { :root[lang="fr"] .ph-top-demo::after { font-size: 12.5px; } }
+@media (max-width: 359px) { :root[lang="fr"] .ph-top-demo::after { font-size: 11.5px; } }
+
 /* ---- the hero: the photograph from the top of the page (behind the header) to a little under the hero's buttons,
    fading out at its foot, so the recording floats over the lake; the words centred, in the ink */
 .ph-hero { position: relative; padding-bottom: 40px; color: var(--ink); }
@@ -144,6 +162,7 @@
   .ph-acts { flex-wrap: nowrap; gap: 10px; }
   .ph-acts > .ph-btn { flex: 1 1 auto; gap: 8px; padding: 0 12px; font-size: 14px; }
 }
+@media (max-width: 599px) { :root[lang="fr"] .ph-acts { flex-wrap: wrap; } }   /* (French's names are longer: where they don't fit, they stack) */
 @media (max-width: 439px) { .ph-pill { gap: 8px; padding-right: 12px; font-size: 11.5px; } }
 @media (max-width: 359px) {   /* the narrowest phones: the arrow goes, so both names fit */
   .ph-acts > .ph-btn { font-size: 13px; }

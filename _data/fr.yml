@@ -1,0 +1,765 @@
+# French for heurastudios.com (i18n.js; Dec 16, 2026). English text on the left, French on the right. Same layout as zh.yml.
+# text: any piece of text, matched with its spaces collapsed. html: a sentence with a link, bold or code in it,
+# matched on its inner HTML. patterns: text with a number or an email in it ($1 is what the brackets caught; a
+# pattern for "0 or 1" comes before the plural one). thousands: what replaces the comma in a number from a pattern
+# (1,000 -> 1 000, with a no-break space).
+# French typography: no-break spaces before : ; ! ? and » and after «. Anything missing here stays in English on the
+# French site, so a new English sentence needs a line here (and in zh.yml).
+thousands:  
+text:
+  Post-training for AI-native companies – Heura Studios: Post-entraînement pour les entreprises natives de l’IA – Heura Studios
+  Tools – Heura Studios: Outils – Heura Studios
+  Datasets – Heura Studios: Jeux de données – Heura Studios
+  Heura Asteria waitlist – Heura Studios: Liste d’attente Heura Asteria – Heura Studios
+  Moving off OpenAI fine-tuning – Heura Studios: Quitter le fine-tuning d’OpenAI – Heura Studios
+  Blog – Heura Studios: Blog – Heura Studios
+  Join the waitlist – Heura Studios: Rejoindre la liste d’attente – Heura Studios
+  Privacy Policy – Heura Studios: Politique de confidentialité – Heura Studios
+  Terms of Service – Heura Studios: Conditions d’utilisation – Heura Studios
+  Skip to content: Aller au contenu
+  Tools: Outils
+  Datasets: Jeux de données
+  Blog: Blog
+  Log in: Connexion
+  Book a demo: Réserver une démo
+  Start training: Commencer l’entraînement
+  Training agents without Machine Learning specialists.: Entraînez des agents sans spécialistes du machine learning.
+  Privacy Policy: Politique de confidentialité
+  Terms of Service: Conditions d’utilisation
+  Email the founders: Écrire aux fondateurs
+  'QOL suggestions: small fixes for Heura Studios, straight to the team.': 'Suggestions d’amélioration : de petites corrections pour Heura Studios, directement à l’équipe.'
+  An email is only for a reply.: Votre e-mail ne sert qu’à vous répondre.
+  Email (optional): E-mail (facultatif)
+  Send: Envoyer
+  Suggestion sent: Suggestion envoyée
+  Send another: En envoyer une autre
+  © 2026 Heura Studios: © 2026 Heura Studios
+  Appearance: Apparence
+  System: Système
+  Light: Clair
+  Dark: Sombre
+  Sending…: Envoi…
+  Write your suggestion first.: Écrivez d’abord votre suggestion.
+  That email doesn’t look right. Fix it, or leave it empty.: Cet e-mail ne semble pas valide. Corrigez-le ou laissez le champ vide.
+  Check your suggestion and try again. It can be up to 2,000 characters.: Vérifiez votre suggestion et réessayez. Elle peut contenir jusqu’à 2 000 caractères.
+  Thanks. The team reads every one.: Merci ! L’équipe lit chaque suggestion.
+  That didn’t go through. Try again in a minute.: L’envoi n’a pas abouti. Réessayez dans une minute.
+  That didn’t go through. Check your connection and try again.: L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.
+  Read more: Lire la suite
+  Show less: Réduire
+  Play: Lire
+  Pause: Pause
+  Play the recording: Lire l’enregistrement
+  Pause the recording: Mettre l’enregistrement en pause
+  Sections: Rubriques
+  Asteria waitlist: Liste d’attente Asteria
+  Product: Produit
+  Legal: Informations légales
+  QOL suggestions: Suggestions d’amélioration
+  you@company.com: you@company.com
+  Acme, or your own project: Acme, ou votre propre projet
+  What changes, and when: Ce qui change, et quand
+  Posts: Articles
+  New: Nouveau
+  A cobot sorts 102 of 102 parts: Un cobot trie 102 pièces sur 102
+  ? 'A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.'
+  : 'Un modèle d’exemple dans Heura Studios : son script.md, puis Train v1, vérifié sur ses six questions de test avant et après, et mis en ligne à égalité de score. Les réponses et l’entraînement de Heura Arche sont simulés ici, ce qui fait que l’exécution ne prend que quelques secondes.'
+  Examples: Exemples
+  Two machines running models trained in Heura Studios, both in a simulator.: Deux machines qui font tourner des modèles entraînés dans Heura Studios, toutes deux dans un simulateur.
+  FPV drone: Drone FPV
+  ? A Boxes model spots every pillar, block and arch. Arche, 2B, calls the line and the speed after one fine-tune, and a safety planner checks each call.
+  : Un modèle Boxes repère chaque pilier, bloc et arche. Arche, 2B, décide de la trajectoire et de la vitesse après un seul fine-tuning, et un planificateur de sécurité vérifie chaque décision.
+  Read how it flies: Voir comment il vole
+  set speed: vitesse de consigne
+  laps finished on circuits it had never flown: tours terminés sur des circuits jamais parcourus
+  6 of 10: 6 sur 10
+  to fine-tune Arche on one GPU: pour fine-tuner Arche sur un seul GPU
+  Robot arm: Bras robotisé
+  ? Its eyes are a Boxes model trained on frames from the simulator. It finds each part riding the belt and calls it red, green or blue; plain code meets the part with a suction cup and drops it in its bin.
+  : Ses yeux sont un modèle Boxes entraîné sur des images du simulateur. Il repère chaque pièce qui défile sur le tapis et la déclare rouge, verte ou bleue ; du code ordinaire amène alors la ventouse sur la pièce et la dépose dans son bac.
+  Read how it sorts: Voir comment il trie
+  parts in the right bin over 6 runs it had never seen: pièces dans le bon bac sur 6 passages jamais vus
+  102 of 102: 102 sur 102
+  for the eyes to look once, on 2 CPU cores: pour que les yeux regardent une fois, sur 2 cœurs de CPU
+  to train the eyes on those 2 cores, no GPU: pour entraîner les yeux sur ces 2 cœurs, sans GPU
+  Specifications: Spécifications
+  Base model: Modèle de base
+  ? 'Heura Arche, 2B, built on Qwen3-VL-2B-Instruct. Or a model you bring: Claude, GPT, Gemini, or any model behind an OpenAI-compatible server.'
+  : 'Heura Arche, 2B, construit sur Qwen3-VL-2B-Instruct. Ou un modèle que vous apportez : Claude, GPT, Gemini, ou tout modèle derrière un serveur compatible OpenAI.'
+  Training: Entraînement
+  'Supervised fine-tuning: LoRA adapters on Heura Arche, or OpenAI’s fine-tuning API for its fine-tunable models.': 'Fine-tuning supervisé : adaptateurs LoRA sur Heura Arche, ou l’API de fine-tuning d’OpenAI pour ses modèles qui s’y prêtent.'
+  Training data: Données d’entraînement
+  ? Your demonstrations and corrections, plus a replay mix of Heura’s own data so the base keeps its general skills. Answers written by Claude, GPT or Gemini never enter a training set.
+  : Vos démonstrations et vos corrections, plus un mélange de relecture des propres données de Heura pour que le modèle de base garde ses compétences générales. Les réponses écrites par Claude, GPT ou Gemini n’entrent jamais dans un jeu d’entraînement.
+  Evaluation: Évaluation
+  Every run is scored on the eval set before and after it trains.: Chaque exécution est notée sur le jeu d’évaluation avant et après l’entraînement.
+  Promotion: Mise en ligne
+  A checkpoint that scores lower than the live one is held back. Only the owner can promote it by hand.: Un point de contrôle dont le score est inférieur à celui de la version en ligne est retenu. Seul le propriétaire peut le mettre en ligne manuellement.
+  Serving: Déploiement
+  Export: Export
+  The active adapter, with a runtime that has an OpenAI-compatible server, the Apache-2.0 licence and a NOTICE for Qwen.: L’adaptateur actif, avec un runtime qui embarque un serveur compatible OpenAI, la licence Apache-2.0 et un fichier NOTICE pour Qwen.
+  Access: Accès
+  The owner keeps the base model, the eval set, promotion, keys and exports.: Le propriétaire garde la main sur le modèle de base, le jeu d’évaluation, la mise en ligne, les clés et les exports.
+  Inquiries: Demandes
+  Name: Nom
+  Email: E-mail
+  Company: Entreprise
+  Role: Poste
+  Question: Question
+  Website: Site web
+  Send inquiry: Envoyer la demande
+  Inquiry sent: Demande envoyée
+  Enter your name.: Saisissez votre nom.
+  Enter your email, like you@company.com.: Saisissez votre e-mail, par exemple you@company.com.
+  Write your question.: Écrivez votre question.
+  That email address doesn’t look right. Check it and try again.: Cette adresse e-mail ne semble pas valide. Vérifiez-la et réessayez.
+  Check your company’s name and try again.: Vérifiez le nom de votre entreprise et réessayez.
+  Check your name and try again.: Vérifiez votre nom et réessayez.
+  Check your question and try again. It can be up to 2,000 characters.: Vérifiez votre question et réessayez. Elle peut contenir jusqu’à 2 000 caractères.
+  Pause the drone video: Mettre la vidéo du drone en pause
+  Pause the robot arm video: Mettre la vidéo du bras robotisé en pause
+  Play the drone video: Lire la vidéo du drone
+  Play the robot arm video: Lire la vidéo du bras robotisé
+  ? A first-person stretch of a racing circuit at about 120 km/h, repainted black. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown.
+  : Un tronçon de circuit de course en vue à la première personne, à environ 120 km/h, repeint en noir. Les piliers, blocs et arches sont éclairés en blanc, chacun dans un cadre de couleur avec son étiquette et son score. Une barre en bas indique la vitesse, la hauteur et la dernière décision d’Arche. À droite, le circuit vu du dessus et la trajectoire suivie.
+  ? 'A simulated sorting cell, repainted black. Left: the camera over a conveyor belt, each part in a box of its colour with its label and score, and a bar showing the belt’s speed, the parts sorted and what the arm is doing. Right: the whole cell, a robot arm lifting parts off the belt with a suction cup into a red, a green and a blue bin, each bin’s count above it.'
+  : 'Une cellule de tri simulée, repeinte en noir. À gauche : la caméra au-dessus d’un tapis roulant, chaque pièce dans un cadre de sa couleur avec son étiquette et son score, et une barre indiquant la vitesse du tapis, les pièces triées et ce que fait le bras. À droite : la cellule entière, un bras robotisé qui soulève les pièces du tapis avec une ventouse pour les déposer dans un bac rouge, un vert et un bleu, le compte de chaque bac affiché au-dessus.'
+  Every tool in a notebook, from the first line of script.md to a small copy that runs on its own.: Tous les outils d’un notebook, de la première ligne de script.md à une petite copie qui tourne toute seule.
+  Recorded in the Studio with Quarry, a demo model that writes SQL. Its runs are simulated, so they take seconds.: Enregistré dans le Studio avec Quarry, un modèle de démonstration qui écrit du SQL. Ses exécutions sont simulées, elles ne prennent donc que quelques secondes.
+  Every tool: Tous les outils
+  Write: Écrire
+  Examples and fixes: Exemples et corrections
+  Files and rules: Fichiers et règles
+  Check: Vérifier
+  Tests: Tests
+  Chat, keep and fix: Discuter, garder et corriger
+  Train: Entraîner
+  Fine-tuning: Fine-tuning
+  Release gate: Barrière de mise en ligne
+  Base models: Modèles de base
+  Pruning: Élagage
+  Outside engines: Moteurs externes
+  Ship: Livrer
+  Downloads: Téléchargements
+  Website agent: Agent pour site web
+  Pipeline: Pipeline
+  Takes: Entrée
+  Gives: Sortie
+  who the model is, in plain sentences: qui est le modèle, en phrases simples
+  its brief and its first tests, each sentence read as identity, voice, a rule or a fact: son brief et ses premiers tests, chaque phrase étant lue comme une identité, une voix, une règle ou un fait
+  questions with the exact answers you want, and the fixes you make in chat: des questions avec les réponses exactes que vous voulez, et les corrections que vous faites dans la discussion
+  the training data: les données d’entraînement
+  documents, facts and instructions: documents, faits et instructions
+  reference it reads on every answer: de la documentation qu’il consulte à chaque réponse
+  any of 100 ready-made sets across ten subjects: n’importe lequel des 100 jeux prêts à l’emploi, répartis en dix thèmes
+  training examples in one step, or a CSV: des exemples d’entraînement en une étape, ou un CSV
+  questions, each with what a passing answer must say: des questions, chacune avec ce qu’une bonne réponse doit dire
+  a score before and after every run; the held-out ones decide what ships: un score avant et après chaque exécution ; les tests mis de côté décident de ce qui est livré
+  your questions: vos questions
+  the live version’s answers; keep one, or fix it into a lesson with one key: les réponses de la version en ligne ; gardez-en une, ou transformez-la en leçon d’une seule touche
+  the lessons, plus a replay mix of Heura Arche’s own data: les leçons, plus un mélange de relecture des propres données de Heura Arche
+  'a new version: rounds of LoRA training until every lesson is right': 'une nouvelle version : des tours d’entraînement LoRA jusqu’à ce que chaque leçon soit juste'
+  every run’s version: la version de chaque exécution
+  the live version, unless the held-out tests say the new one is worse: la version en ligne, sauf si les tests mis de côté indiquent que la nouvelle est moins bonne
+  Heura Arche, an open model from Hugging Face, or an adapter trained elsewhere: Heura Arche, un modèle ouvert de Hugging Face, ou un adaptateur entraîné ailleurs
+  the model a run starts from: le modèle dont part une exécution
+  a trained model and a size, from 100M to 400M parameters: un modèle entraîné et une taille, de 100 M à 400 M de paramètres
+  a small copy that runs on its own, packed in 8 bits and scored on the same tests: une petite copie autonome, compressée en 8 bits et notée sur les mêmes tests
+  Claude, GPT, Gemini or your own model server: Claude, GPT, Gemini ou votre propre serveur de modèles
+  their answers scored on your tests, and GPT fine-tuned on OpenAI: leurs réponses notées sur vos tests, et GPT fine-tuné sur OpenAI
+  any trained version: n’importe quelle version entraînée
+  a LoRA adapter for transformers and peft, or a runtime package that runs offline: un adaptateur LoRA pour transformers et peft, ou un paquet runtime qui fonctionne hors ligne
+  one script tag on your site: une seule balise script sur votre site
+  the live version, answering from the corner of the page: la version en ligne, qui répond depuis un coin de la page
+  the notebook’s parts, as nodes: les parties du notebook, sous forme de nœuds
+  every tool the model is built from, the wires between them, and what changes when you unplug one: tous les outils dont le modèle est fait, les liaisons entre eux, et ce qui change quand on en débranche un
+  'script.md in Heura Studios: a new line typed under Quarry’s script, marked as a rule once it’s read': 'script.md dans Heura Studios : une nouvelle ligne saisie sous le script de Quarry, marquée comme règle une fois lue'
+  'Examples and fixes in Heura Studios: a question about sold-out products typed with its SQL answer, then added': 'Exemples et corrections dans Heura Studios : une question sur les produits épuisés saisie avec sa réponse SQL, puis ajoutée'
+  'Files and rules in Heura Studios: a new rule typed and added to the rules and facts every answer follows': 'Fichiers et règles dans Heura Studios : une nouvelle règle saisie et ajoutée aux règles et faits que suit chaque réponse'
+  'Datasets in Heura Studios: the Coding sets, then all 100, then one set’s examples in its preview': 'Jeux de données dans Heura Studios : les jeux de programmation, puis les 100, puis les exemples d’un jeu dans son aperçu'
+  'Tests in Heura Studios: Run tests, and the latest run’s six scores': 'Tests dans Heura Studios : Run tests, et les six scores de la dernière exécution'
+  'Chat, keep and fix in Heura Studios: a question about this week’s shipped orders, the SQL answer, then Keep': 'Discuter, garder et corriger dans Heura Studios : une question sur les commandes expédiées cette semaine, la réponse SQL, puis Keep'
+  'Fine-tuning in Heura Studios: v3 trained, its round in the console, until it’s live': 'Fine-tuning dans Heura Studios : v3 entraînée, son tour affiché dans la console, jusqu’à sa mise en ligne'
+  'Release gate in Heura Studios: the end of a run: v3 is live, fixed 0 and broke 0 on the held-out tests': 'Barrière de mise en ligne dans Heura Studios : la fin d’une exécution, v3 est en ligne, 0 test corrigé et 0 test cassé sur les tests mis de côté'
+  ? 'Base models in Heura Studios: Heura Arche, Heura Asteria and Heura Aniketos, then Build with Heura Arche and Import a model'
+  : 'Modèles de base dans Heura Studios : Heura Arche, Heura Asteria et Heura Aniketos, puis Build with Heura Arche et Import a model'
+  'Pruning in Heura Studios: the 300M size picked, then the small copy’s answers to the tests': 'Élagage dans Heura Studios : la taille de 300 M choisie, puis les réponses de la petite copie aux tests'
+  'Outside engines in Heura Studios: Add a connection, with Claude, GPT, Gemini or your own model': 'Moteurs externes dans Heura Studios : Add a connection, avec Claude, GPT, Gemini ou votre propre modèle'
+  'Downloads in Heura Studios: the Output section: Download LoRA, Download the runtime and Pruning': 'Téléchargements dans Heura Studios : la section Output : Download LoRA, Download the runtime et Pruning'
+  'Website agent in Heura Studios: the website node’s embed settings, then its live preview opened in the corner': 'Agent pour site web dans Heura Studios : les réglages d’intégration du nœud site web, puis son aperçu en direct ouvert dans le coin'
+  'Pipeline in Heura Studios: data.md, train.md, gate.md and deploy.md opened in turn': 'Pipeline dans Heura Studios : data.md, train.md, gate.md et deploy.md ouverts tour à tour'
+  A Heura Studios chat window on a website, greeting a visitor with “Hi! How can I help?”: Une fenêtre de discussion Heura Studios sur un site web, qui accueille un visiteur par « Bonjour ! Comment puis-je vous aider ? »
+  Close the sample chat: Fermer la discussion d’exemple
+  Coming soon to Heura Studios · Report, November 24, 2026: Bientôt dans Heura Studios · Rapport, 24 novembre 2026
+  ? 'Heura’s GPU models, in three sizes: 2B, 10B and 50B. Training moves off the CPU and onto data-center GPUs, and you pick the size each agent needs.'
+  : 'Les modèles GPU de Heura, en trois tailles : 2B, 10B et 50B. L’entraînement quitte le CPU pour les GPU de centre de données, et vous choisissez la taille dont chaque agent a besoin.'
+  Join the waitlist: Rejoindre la liste d’attente
+  Heura Arche today: Heura Arche aujourd’hui
+  Arche is a 2B model that trains and answers on a CPU. It runs anywhere, and it is slow.: Arche est un modèle 2B qui s’entraîne et répond sur un CPU. Il tourne partout, et il est lent.
+  Qwen3-VL-2B-Instruct (open weights, reads text and images): Qwen3-VL-2B-Instruct (poids ouverts, lit le texte et les images)
+  Size: Taille
+  About 2 billion parameters: Environ 2 milliards de paramètres
+  What a training changes: Ce qu’un entraînement modifie
+  'A LoRA adapter: rank 32, on every linear layer': 'Un adaptateur LoRA : rang 32, sur chaque couche linéaire'
+  Where it trains in the Studio: Où il s’entraîne dans le Studio
+  Our server’s CPU, in 32-bit float: Le CPU de notre serveur, en virgule flottante 32 bits
+  A 97-row, 3-round training: Un entraînement de 97 lignes en 3 tours
+  About 6 hours (measured): Environ 6 heures (mesuré)
+  A 200-token answer: Une réponse de 200 tokens
+  About 90 seconds on our server; 2 to 5 seconds on an M1 Pro laptop (measured): Environ 90 secondes sur notre serveur ; de 2 à 5 secondes sur un portable M1 Pro (mesuré)
+  What you take away: Ce que vous emportez
+  Your trained adapter, to run by API or on your own machine: Votre adaptateur entraîné, à exécuter par API ou sur votre propre machine
+  Why a GPU is faster: Pourquoi un GPU est plus rapide
+  'Training and answering are almost all matrix math. A GPU runs the same code; it just does each step’s math far faster:': 'L’entraînement et les réponses reposent presque entièrement sur du calcul matriciel. Un GPU exécute le même code ; il fait simplement les calculs de chaque étape bien plus vite :'
+  Machine: Machine
+  Peak math speed: Puissance de calcul maximale
+  Memory: Mémoire
+  Times our server (peak): Multiple de notre serveur (crête)
+  Our server’s CPU (32-bit): Le CPU de notre serveur (32 bits)
+  0.25 TFLOPS (measured): 0,25 TFLOPS (mesuré)
+  16 GB, shared: 16 Go, partagés
+  65 TFLOPS, 16-bit: 65 TFLOPS, 16 bits
+  16 GB at 320 GB/s: 16 Go à 320 Go/s
+  about 260×: environ 260 fois
+  989 TFLOPS, bfloat16: 989 TFLOPS, bfloat16
+  80 GB at 3.35 TB/s: 80 Go à 3,35 To/s
+  about 4,000×: environ 4 000 fois
+  ? 'Peak numbers overstate real speedups. Our own runs still show the gap: a T4 wrote about 16 tokens a second with a 4B model, against 2.85 on our server with the smaller 2B.'
+  : 'Les chiffres de crête exagèrent les gains réels. Nos propres essais montrent pourtant l’écart : un T4 écrivait environ 16 tokens par seconde avec un modèle 4B, contre 2,85 sur notre serveur avec le 2B, plus petit.'
+  Asteria’s three sizes: Les trois tailles d’Asteria
+  Best for: Idéal pour
+  'Fast, simple agents: FAQs, routing, short replies': 'Agents rapides et simples : FAQ, routage, réponses courtes'
+  'Most business agents: policies, data questions, multi-step tasks': 'La plupart des agents métier : politiques internes, questions sur les données, tâches en plusieurs étapes'
+  'The hardest work: long documents, many rules, analyst-grade answers': 'Le travail le plus exigeant : longs documents, nombreuses règles, réponses de niveau analyste'
+  Trains on: S’entraîne sur
+  One small GPU: Un petit GPU
+  One 80 GB GPU: Un GPU de 80 Go
+  One or two 80 GB GPUs: Un ou deux GPU de 80 Go
+  Runs after export on: Tourne après export sur
+  A laptop or any GPU: Un portable ou n’importe quel GPU
+  A 24 GB GPU, or a 32 GB Mac: Un GPU de 24 Go, ou un Mac de 32 Go
+  A data-center GPU: Un GPU de centre de données
+  Speed and cost: Vitesse et coût
+  Fastest, cheapest: Le plus rapide, le moins cher
+  Middle: Intermédiaire
+  Slowest, priciest per answer: Le plus lent, le plus cher par réponse
+  ? 'The 2B is Arche’s size on a GPU: faster, not smarter. Bigger sizes understand more. When we trained a 4B with Arche’s recipe, it beat every 2B version on our understanding, new-business-task and learn-from-one-answer tests.'
+  : 'Le 2B est la taille d’Arche sur un GPU : plus rapide, pas plus intelligent. Les tailles supérieures comprennent davantage. Quand nous avons entraîné un 4B avec la recette d’Arche, il a battu toutes les versions 2B sur nos tests de compréhension, de nouvelles tâches métier et d’apprentissage à partir d’une seule réponse.'
+  Arche and Asteria side by side: Arche et Asteria côte à côte
+  Sizes: Tailles
+  2B, 10B, 50B, picked per agent: 2B, 10B, 50B, au choix pour chaque agent
+  Our server’s CPU: Le CPU de notre serveur
+  Data-center GPUs: GPU de centre de données
+  Math: Précision de calcul
+  32-bit: 32 bits
+  16-bit (bfloat16): 16 bits (bfloat16)
+  Minutes for the 2B (our estimate): Quelques minutes pour le 2B (notre estimation)
+  About 90 seconds (measured): Environ 90 secondes (mesuré)
+  A few seconds (our estimate): Quelques secondes (notre estimation)
+  A laptop: Un portable
+  A laptop (2B) up to a data-center GPU (50B): Du portable (2B) au GPU de centre de données (50B)
+  Two ways in. People with a Heura Studios account get Asteria first, in the order they joined.: Deux façons de s’inscrire. Les personnes ayant un compte Heura Studios obtiennent Asteria en premier, dans l’ordre où elles se sont inscrites.
+  First in line: En tête de file
+  With an account: Avec un compte
+  Join from inside the Studio. Account holders get Asteria before everyone else, and you see your number in line.: Inscrivez-vous depuis le Studio. Les titulaires d’un compte obtiennent Asteria avant tout le monde, et vous voyez votre rang dans la file.
+  Sign up and join: S’inscrire et rejoindre
+  Log in and join: Se connecter et s’inscrire
+  Free to sign up. You land on the Asteria waitlist in the Studio.: L’inscription est gratuite. Vous arrivez sur la liste d’attente Asteria dans le Studio.
+  Without an account: Sans compte
+  Leave your email. You get in after account holders, and you can make an account any time to move up.: Laissez votre e-mail. Vous passez après les titulaires d’un compte, et vous pouvez créer un compte à tout moment pour avancer dans la file.
+  Company or project: Entreprise ou projet
+  Do you have a GPU?: Avez-vous un GPU ?
+  I have a GPU: J’ai un GPU
+  I need one from y’all: J’en ai besoin d’un de votre part
+  Not sure yet: Je ne sais pas encore
+  Join without an account: S’inscrire sans compte
+  You’re on the Asteria waitlist: Vous êtes sur la liste d’attente Asteria
+  Make an account to move up: Créez un compte pour avancer
+  Joining…: Inscription…
+  Enter your company, or the project you’d use Asteria for.: Saisissez votre entreprise, ou le projet pour lequel vous utiliseriez Asteria.
+  Keep the company or project to 100 characters.: Limitez l’entreprise ou le projet à 100 caractères.
+  Say whether you have a GPU.: Indiquez si vous avez un GPU.
+  Check the company or project and try again.: Vérifiez l’entreprise ou le projet et réessayez.
+  Lots of people are joining right now. Try again in a minute.: Beaucoup de monde s’inscrit en ce moment. Réessayez dans une minute.
+  No new fine-tuning jobs on OpenAI, for anyone.: Plus aucun nouveau job de fine-tuning sur OpenAI, pour personne.
+  For teams who fine-tuned on OpenAI: Pour les équipes qui ont fait du fine-tuning sur OpenAI
+  Moving off OpenAI fine-tuning: Quitter le fine-tuning d’OpenAI
+  ? OpenAI stops new fine-tuning jobs on January 6, 2027. Bring your training data to Heura Studios and keep training your own agent, without a machine learning specialist.
+  : OpenAI arrête les nouveaux jobs de fine-tuning le 6 janvier 2027. Apportez vos données d’entraînement à Heura Studios et continuez à entraîner votre propre agent, sans spécialiste du machine learning.
+  Convert your file: Convertir votre fichier
+  January 6, 2027: 6 janvier 2027
+  After that: Après cette date
+  Models you already fine-tuned keep answering until OpenAI retires the model they’re built on.: Les modèles que vous avez déjà fine-tunés continuent de répondre jusqu’à ce qu’OpenAI retire le modèle sur lequel ils reposent.
+  Your data: Vos données
+  The training files you uploaded are still yours. Download them from OpenAI before you need them.: Les fichiers d’entraînement que vous avez envoyés restent les vôtres. Téléchargez-les depuis OpenAI avant d’en avoir besoin.
+  Convert your training file: Convertir votre fichier d’entraînement
+  ? Drop in the .jsonl file you fine-tuned with. You get a question,answer CSV the Studio imports, and your system message to use as the agent’s script. The file never leaves your browser.
+  : Déposez le fichier .jsonl avec lequel vous avez fait votre fine-tuning. Vous obtenez un CSV question,answer que le Studio importe, et votre message système à utiliser comme script de l’agent. Le fichier ne quitte jamais votre navigateur.
+  Chat, preference (DPO) and the older prompt/completion format: Formats chat, préférence (DPO) et l’ancien format prompt/completion
+  Load a sample file: Charger un fichier d’exemple
+  Your script: Votre script
+  Copy: Copier
+  Copied: Copié
+  The first rows: Les premières lignes
+  Then train it in Heura Studios: Puis entraînez-le dans Heura Studios
+  Make a notebook: Créer un notebook
+  Import the CSV: Importer le CSV
+  ? Open the examples tab and choose Import CSV. Up to 1,000 rows go in at a time, and an agent holds up to 5,000, so a bigger file comes out of the converter in parts.
+  : Ouvrez l’onglet des exemples et choisissez Import CSV. On peut importer jusqu’à 1 000 lignes à la fois, et un agent en contient jusqu’à 5 000 ; un fichier plus volumineux ressort donc du convertisseur en plusieurs parties.
+  Test and train: Tester et entraîner
+  ? Add a few test questions with the answers you expect, then train. When the tests pass, run it by API or export it and run it on your own machine.
+  : Ajoutez quelques questions de test avec les réponses attendues, puis lancez l’entraînement. Quand les tests passent, exécutez le modèle par API, ou exportez-le et exécutez-le sur votre propre machine.
+  How the formats map: Correspondance des formats
+  In your OpenAI file: Dans votre fichier OpenAI
+  In Heura Studios: Dans Heura Studios
+  The agent’s script (script.md): Le script de l’agent (script.md)
+  The question: La question
+  The answer: La réponse
+  The question and the answer: La question et la réponse
+  The answer (the other one is left out): La réponse (l’autre est écartée)
+  Left out, as OpenAI left it out of training: Écarté, comme OpenAI l’écarte de l’entraînement
+  Tool calls and images: Appels d’outils et images
+  'Left out: the Studio trains on text': 'Écartés : le Studio s’entraîne sur du texte'
+  ? 'A conversation with several turns becomes one row per reply, each with the question just before it. If a GPT model wrote your answers, check OpenAI’s terms before training another model on them: they limit using its output to build other models. The answers your own team wrote are yours to train on.'
+  : 'Une conversation à plusieurs tours devient une ligne par réponse, chacune avec la question qui la précède. Si un modèle GPT a écrit vos réponses, consultez les conditions d’OpenAI avant d’entraîner un autre modèle dessus : elles limitent l’usage de ses sorties pour créer d’autres modèles. Les réponses écrites par votre propre équipe sont à vous : vous pouvez vous en servir pour entraîner.'
+  Rows for the Studio: Lignes pour le Studio
+  Lines read: Lignes lues
+  Left out: Écartées
+  An agent holds up to 5,000 examples. Import the parts you need most, or split them across agents.: Un agent contient jusqu’à 5 000 exemples. Importez les parties dont vous avez le plus besoin, ou répartissez-les entre plusieurs agents.
+  Heura Studios opens to beta testers soon. Leave your work email and company, and you’ll get an email when it’s your turn.: Heura Studios ouvre bientôt aux testeurs bêta. Laissez votre e-mail professionnel et votre entreprise, et vous recevrez un e-mail quand ce sera votre tour.
+  Work email: E-mail professionnel
+  Company name: Nom de l’entreprise
+  Join waitlist: Rejoindre la liste d’attente
+  You’re on the waitlist: Vous êtes sur la liste d’attente
+  Back to home: Retour à l’accueil
+  Model reports and notes from the Heura Studios team.: Rapports de modèles et notes de l’équipe Heura Studios.
+  December 5, 2026: 5 décembre 2026
+  December 1, 2026: 1er décembre 2026
+  November 18, 2026: 18 novembre 2026
+  November 8, 2026: 8 novembre 2026
+  October 15, 2026: 15 octobre 2026
+  October 14, 2026: 14 octobre 2026
+  'Arche in Hardware: industrial cobots': 'Arche côté matériel : les cobots industriels'
+  ? A Boxes model trained on 1,132 simulator frames in 34 minutes on two CPU cores is the only eyes of a simulated industrial cobot, sorting red, green and blue parts off a moving belt. On 6 runs it had never seen, the cobot put 102 of 102 parts in the right bin.
+  : Un modèle Boxes entraîné sur 1 132 images de simulateur en 34 minutes sur deux cœurs de CPU est le seul regard d’un cobot industriel simulé, qui trie des pièces rouges, vertes et bleues sur un tapis en mouvement. Sur 6 passages jamais vus, le cobot a mis 102 pièces sur 102 dans le bon bac.
+  'Arche in Hardware: FPV drones': 'Arche côté matériel : les drones FPV'
+  ? Arche, our 2B base model, piloting a simulated FPV racing drone at 120 km/h after one 14.5-minute LoRA, accelerated on a single GPU. On 10 circuits it had never flown, it finished 6 laps, threaded 55 arches and made 2,016 calls without one the drone couldn’t read.
+  : Arche, notre modèle de base 2B, pilote un drone de course FPV simulé à 120 km/h après un seul LoRA de 14,5 minutes, accéléré sur un seul GPU. Sur 10 circuits jamais parcourus, il a terminé 6 tours, franchi 55 arches et pris 2 016 décisions, sans une seule que le drone n’ait pu lire.
+  What teams train in Heura Studios: Ce que les équipes entraînent dans Heura Studios
+  ? 'Eight jobs a team can train on Heura Arche without a machine learning specialist, from SQL and code review to contracts and runbooks: the script, the data and tests each one starts with, and where the model runs.'
+  : 'Huit tâches qu’une équipe peut entraîner sur Heura Arche sans spécialiste du machine learning, du SQL et de la revue de code aux contrats et aux runbooks : le script, les données et les tests de départ de chacune, et l’endroit où tourne le modèle.'
+  Sleep training Arche: Arche apprend en dormant
+  ? We adapted Google Research’s SLEEP framework to Heura Arche and taught it two new jobs. It learned them better than a plain fine-tune, and its second run forgot less than its first. Not enough yet to ship.
+  : Nous avons adapté le framework SLEEP de Google Research à Heura Arche et lui avons appris deux nouvelles tâches. Il les a mieux apprises qu’avec un fine-tuning ordinaire, et sa deuxième exécution a moins oublié que la première. Pas encore suffisant pour être livré.
+  'Your business, your computer, your assistant: why Heura Studios fits small business': 'Votre entreprise, votre ordinateur, votre assistant : pourquoi Heura Studios convient aux petites entreprises'
+  ? Most AI assistants ask you to hand your documents and customer conversations to someone else’s servers. Heura Studios can run on your own computer, learns your business, and lets you check it before customers see it.
+  : La plupart des assistants IA vous demandent de confier vos documents et vos conversations clients aux serveurs d’un autre. Heura Studios peut tourner sur votre propre ordinateur, apprend votre activité, et vous laisse le vérifier avant que vos clients ne le voient.
+  'Heura Eval 004: Arche 0.19 vs 0.20 vs 0.21': 'Heura Eval 004 : Arche 0.19 contre 0.20 contre 0.21'
+  ? Arche 0.21 more than doubles both business benchmarks and keeps nearly all of 0.20’s learning from taught answers. What changed, what we saw in the Studio, and what isn’t scored yet.
+  : Arche 0.21 fait plus que doubler les deux benchmarks métier et conserve presque tout ce que 0.20 apprenait à partir de réponses enseignées. Ce qui a changé, ce que nous avons vu dans le Studio, et ce qui n’est pas encore noté.
+  Report (PDF): Rapport (PDF)
+  Download the full report (PDF): Télécharger le rapport complet (PDF)
+  All posts: Tous les articles
+  Heura Studios Privacy Policy: Politique de confidentialité de Heura Studios
+  What personal information Heura Studios collects, how we use it, and the choices you have.: Les informations personnelles que Heura Studios collecte, l’usage que nous en faisons et les choix dont vous disposez.
+  Heura Studios Terms of Service: Conditions d’utilisation de Heura Studios
+  The terms between you and Heura Studios for heurastudios.com, the Heura Studios app, its models and the API.: Les conditions entre vous et Heura Studios pour heurastudios.com, l’application Heura Studios, ses modèles et l’API.
+  Contents: Sommaire
+  ? Ready-made examples for training a model in Heura Studios. One question,answer CSV each, up to 1,000 rows. Written by people and openly licensed.
+  : Des exemples prêts à l’emploi pour entraîner un modèle dans Heura Studios. Un CSV question,answer chacun, jusqu’à 1 000 lignes. Rédigés par des personnes et sous licence ouverte.
+  Topics: Thèmes
+  Featured: À la une
+  Preview: Aperçu
+  All datasets: Tous les jeux de données
+  Search datasets: Rechercher des jeux de données
+  No dataset matches that.: Aucun jeu de données ne correspond.
+  Show all datasets: Afficher tous les jeux de données
+  Don’t see the dataset you need?: Vous ne trouvez pas le jeu de données dont vous avez besoin ?
+  Tell us the subject and the work your model should do with it.: Dites-nous le sujet et le travail que votre modèle doit en tirer.
+  Request a dataset: Demander un jeu de données
+  Close: Fermer
+  A few of its rows: Quelques-unes de ses lignes
+  How the rows were picked: Comment les lignes ont été choisies
+  Source and license: Source et licence
+  In Heura Studios, add it to a model in one step, or download its CSV.: Dans Heura Studios, ajoutez-le à un modèle en une étape, ou téléchargez son CSV.
+  All: Tous
+  Engineering: Ingénierie
+  CAD & 3D: CAO et 3D
+  Coding: Programmation
+  IT & systems: IT et systèmes
+  Identify & classify: Identifier et classer
+  Business & work: Entreprise et travail
+  Math & science: Maths et sciences
+  Knowledge & reading: Savoirs et lecture
+  Languages & writing: Langues et rédaction
+  Everyday: Vie quotidienne
+  Mechanical & civil engineering: Génie mécanique et civil
+  ? Answers practical questions on structures, materials, mechanisms, fluids and heat, from Engineering Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques sur les structures, les matériaux, les mécanismes, les fluides et la chaleur, à partir des réponses les mieux notées de Engineering Stack Exchange.
+  Circuit design & analysis: Conception et analyse de circuits
+  ? 'Answers questions on analog circuit analysis and design: transistors, op-amps, filters, oscillators and passive parts, from Electrical Engineering Stack Exchange.'
+  : 'Répond à des questions sur l’analyse et la conception de circuits analogiques : transistors, amplificateurs opérationnels, filtres, oscillateurs et composants passifs, à partir d’Electrical Engineering Stack Exchange.'
+  Power supplies, batteries & motors: Alimentations, batteries et moteurs
+  ? Answers questions on power supplies, regulators and converters, batteries and charging, and driving motors, from Electrical Engineering Stack Exchange.
+  : Répond à des questions sur les alimentations, les régulateurs et les convertisseurs, les batteries et la charge, et la commande de moteurs, à partir d’Electrical Engineering Stack Exchange.
+  Microcontrollers & embedded systems: Microcontrôleurs et systèmes embarqués
+  ? Answers questions on microcontrollers, firmware, peripherals and buses such as I2C, SPI, UART and CAN, from Electrical Engineering Stack Exchange.
+  : Répond à des questions sur les microcontrôleurs, les firmwares, les périphériques et les bus comme I2C, SPI, UART et CAN, à partir d’Electrical Engineering Stack Exchange.
+  FPGA & digital logic: FPGA et logique numérique
+  ? Answers questions on digital logic, FPGAs and hardware description languages (Verilog and VHDL), from Electrical Engineering Stack Exchange.
+  : Répond à des questions sur la logique numérique, les FPGA et les langages de description matérielle (Verilog et VHDL), à partir d’Electrical Engineering Stack Exchange.
+  Arduino projects: Projets Arduino
+  ? Answers hands-on questions about Arduino boards, wiring, sensors, libraries and sketches, from Arduino Stack Exchange's top-voted answers.
+  : Répond à des questions concrètes sur les cartes Arduino, le câblage, les capteurs, les bibliothèques et les sketchs, à partir des réponses les mieux notées de Arduino Stack Exchange.
+  Raspberry Pi: Raspberry Pi
+  ? 'Answers questions on setting up and using the Raspberry Pi: the OS, networking, GPIO, cameras and add-on hardware, from Raspberry Pi Stack Exchange.'
+  : 'Répond à des questions sur l’installation et l’utilisation du Raspberry Pi : système d’exploitation, réseau, GPIO, caméras et matériel complémentaire, à partir de Raspberry Pi Stack Exchange.'
+  Robotics: Robotique
+  ? Answers questions on robot kinematics, control, motors, sensors, localization and ROS, from Robotics Stack Exchange's top-voted answers.
+  : Répond à des questions sur la cinématique des robots, la commande, les moteurs, les capteurs, la localisation et ROS, à partir des réponses les mieux notées de Robotics Stack Exchange.
+  Signal processing (DSP): Traitement du signal (DSP)
+  ? Answers questions on filters, the FFT, sampling, spectral analysis and other signal processing topics, from Signal Processing Stack Exchange.
+  : Répond à des questions sur les filtres, la FFT, l’échantillonnage, l’analyse spectrale et d’autres sujets de traitement du signal, à partir de Signal Processing Stack Exchange.
+  Car maintenance & repair: Entretien et réparation automobile
+  ? Answers practical questions on maintaining, diagnosing and repairing cars and motorcycles, from Motor Vehicle Maintenance & Repair Stack Exchange.
+  : Répond à des questions pratiques sur l’entretien, le diagnostic et la réparation des voitures et des motos, à partir de Motor Vehicle Maintenance & Repair Stack Exchange.
+  Home improvement & repairs: Bricolage et réparations à la maison
+  ? Answers practical questions on home repairs, wiring, plumbing, carpentry, HVAC and renovation, from Home Improvement Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques sur les réparations domestiques, l’électricité, la plomberie, la menuiserie, le chauffage-ventilation-climatisation et la rénovation, à partir des réponses les mieux notées de Home Improvement Stack Exchange.
+  Aviation & aircraft: Aviation et aéronefs
+  ? Answers questions on how aircraft fly and are built, piloting, air traffic control and aviation rules, from Aviation Stack Exchange's top-voted answers.
+  : Répond à des questions sur le vol et la construction des avions, le pilotage, le contrôle aérien et la réglementation aéronautique, à partir des réponses les mieux notées de Aviation Stack Exchange.
+  Spaceflight & rockets: Astronautique et fusées
+  ? Answers questions on rockets, orbits, spacecraft and space missions, from Space Exploration Stack Exchange's top-voted answers.
+  : Répond à des questions sur les fusées, les orbites, les engins spatiaux et les missions spatiales, à partir des réponses les mieux notées de Space Exploration Stack Exchange.
+  Network engineering: Ingénierie réseau
+  ? Answers questions on routing, switching, VLANs, TCP/IP, Ethernet and network design, from Network Engineering Stack Exchange's top-voted answers.
+  : Répond à des questions sur le routage, la commutation, les VLAN, TCP/IP, Ethernet et la conception de réseaux, à partir des réponses les mieux notées de Network Engineering Stack Exchange.
+  3D modeling in Blender: Modélisation 3D avec Blender
+  ? 'Answers hands-on questions on modeling in Blender: mesh editing, modifiers, geometry nodes, UVs, materials and topology, from Blender Stack Exchange''s top-voted answers.'
+  : 'Répond à des questions concrètes sur la modélisation dans Blender : édition de maillages, modificateurs, nœuds de géométrie, UV, matériaux et topologie, à partir des réponses les mieux notées de Blender Stack Exchange.'
+  3D printing: Impression 3D
+  ? Answers practical questions on FDM and resin printers, slicers, filament, print quality, firmware and printer upgrades, from 3D Printing Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques sur les imprimantes FDM et résine, les slicers, les filaments, la qualité d’impression, les firmwares et les améliorations d’imprimante, à partir des réponses les mieux notées de 3D Printing Stack Exchange.
+  CAD modeling: Modélisation CAO
+  ? Answers questions on CAD tools such as SolidWorks, Fusion 360, AutoCAD, FreeCAD, OpenSCAD and SketchUp, and on STEP, STL, DWG and DXF files, from Stack Exchange and Stack Overflow answers.
+  : Répond à des questions sur des outils de CAO comme SolidWorks, Fusion 360, AutoCAD, FreeCAD, OpenSCAD et SketchUp, et sur les fichiers STEP, STL, DWG et DXF, à partir de réponses de Stack Exchange et de Stack Overflow.
+  PCB design & layout: Conception et routage de circuits imprimés
+  ? Answers questions on PCB layout and routing, footprints, ground planes, stack-ups, fabrication and assembly, and tools like KiCad, Altium and Eagle, from Electrical Engineering Stack Exchange.
+  : Répond à des questions sur l’implantation et le routage de circuits imprimés, les empreintes, les plans de masse, les empilages, la fabrication et l’assemblage, et sur des outils comme KiCad, Altium et Eagle, à partir d’Electrical Engineering Stack Exchange.
+  Computer graphics & rendering: Infographie et rendu
+  ? Answers questions on rendering, shaders, OpenGL, Vulkan and DirectX, ray and path tracing, lighting and 3D math, from Computer Graphics and Game Development Stack Exchange answers.
+  : Répond à des questions sur le rendu, les shaders, OpenGL, Vulkan et DirectX, le lancer de rayons et de chemins, l’éclairage et les maths 3D, à partir des réponses de Computer Graphics et de Game Development Stack Exchange.
+  GIS & mapping: SIG et cartographie
+  ? Answers practical questions on QGIS, ArcGIS, PostGIS, GDAL, coordinate systems, rasters and web maps, from Geographic Information Systems Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques sur QGIS, ArcGIS, PostGIS, GDAL, les systèmes de coordonnées, les rasters et les cartes web, à partir des réponses les mieux notées de Geographic Information Systems Stack Exchange.
+  Graphic design: Design graphique
+  ? Answers practical questions on Illustrator, Photoshop, InDesign, Inkscape and GIMP, typography, color and print production, from Graphic Design Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques sur Illustrator, Photoshop, InDesign, Inkscape et GIMP, la typographie, la couleur et la production d’impression, à partir des réponses les mieux notées de Graphic Design Stack Exchange.
+  ? Answers practical Python questions on the language, the standard library and packages such as Django and Flask, from top-voted Stack Overflow answers.
+  : 'Répond à des questions pratiques sur Python : le langage, la bibliothèque standard et des paquets comme Django et Flask, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers JavaScript questions on the language, the DOM, asynchronous code, Node.js and browser behavior, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur JavaScript : le langage, le DOM, le code asynchrone, Node.js et le comportement des navigateurs, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers TypeScript questions on types, generics, compiler settings and frameworks such as Angular, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur TypeScript : les types, les génériques, les réglages du compilateur et des frameworks comme Angular, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers Java questions on the core language, collections, concurrency, build tools and common libraries, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur Java : le langage de base, les collections, la concurrence, les outils de build et les bibliothèques courantes, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers C# and .NET questions on the language, LINQ, async code, ASP.NET and desktop apps, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur C# et .NET : le langage, LINQ, le code asynchrone, ASP.NET et les applications de bureau, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers C++ questions on the language, templates, the standard library, memory and undefined behavior, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur C++ : le langage, les templates, la bibliothèque standard, la mémoire et les comportements indéfinis, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers Go questions on goroutines, channels, interfaces, the standard library and tooling, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur Go : les goroutines, les channels, les interfaces, la bibliothèque standard et l’outillage, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers Rust questions on ownership, borrowing, lifetimes, traits and error handling, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur Rust : la possession, l’emprunt, les durées de vie, les traits et la gestion des erreurs, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers PHP questions on the language, forms, sessions, databases and frameworks such as Laravel, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur PHP : le langage, les formulaires, les sessions, les bases de données et des frameworks comme Laravel, à partir des réponses les mieux notées de Stack Overflow.'
+  ? Answers SQL questions on queries, joins, grouping and indexes in MySQL, PostgreSQL, SQL Server and SQLite, from top-voted Stack Overflow answers.
+  : Répond à des questions SQL sur les requêtes, les jointures, les regroupements et les index dans MySQL, PostgreSQL, SQL Server et SQLite, à partir des réponses les mieux notées de Stack Overflow.
+  ? Answers R questions on data frames, plotting with ggplot2, apply functions and data manipulation, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur R : les data frames, les graphiques avec ggplot2, les fonctions apply et la manipulation de données, à partir des réponses les mieux notées de Stack Overflow.'
+  Swift & iOS: Swift et iOS
+  Answers Swift and iOS questions on UIKit, SwiftUI, Xcode, layout and app behavior, from top-voted Stack Overflow answers.: Répond à des questions Swift et iOS sur UIKit, SwiftUI, Xcode, la mise en page et le comportement des applications, à partir des réponses les mieux notées de Stack Overflow.
+  Kotlin & Android: Kotlin et Android
+  ? Answers Android questions in Kotlin and Java on activities, layouts, Gradle and app components, from top-voted Stack Overflow answers.
+  : Répond à des questions Android en Kotlin et en Java sur les activités, les mises en page, Gradle et les composants d’application, à partir des réponses les mieux notées de Stack Overflow.
+  Bash & shell scripting: Bash et scripts shell
+  ? Answers Bash and shell scripting questions on quoting, loops, text processing and command-line tools, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur Bash et les scripts shell : guillemets, boucles, traitement de texte et outils en ligne de commande, à partir des réponses les mieux notées de Stack Overflow.'
+  Answers Git questions on branching, merging, rebasing, undoing changes and remotes, from top-voted Stack Overflow answers.: Répond à des questions Git sur les branches, les fusions, le rebase, l’annulation de modifications et les dépôts distants, à partir des réponses les mieux notées de Stack Overflow.
+  Docker & containers: Docker et conteneurs
+  ? Answers Docker, Docker Compose and Kubernetes questions on images, networking, volumes and deployments, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur Docker, Docker Compose et Kubernetes : images, réseau, volumes et déploiements, à partir des réponses les mieux notées de Stack Overflow.'
+  pandas & data wrangling: pandas et préparation de données
+  ? Answers pandas and NumPy questions on selecting, grouping, reshaping and cleaning data, from top-voted Stack Overflow answers.
+  : 'Répond à des questions sur pandas et NumPy : sélection, regroupement, remodelage et nettoyage de données, à partir des réponses les mieux notées de Stack Overflow.'
+  Answers React questions on components, state, hooks, rendering and Next.js, from top-voted Stack Overflow answers.: Répond à des questions React sur les composants, l’état, les hooks, le rendu et Next.js, à partir des réponses les mieux notées de Stack Overflow.
+  Excel formulas & VBA: Formules Excel et VBA
+  Answers Excel formula, VBA macro and Google Sheets questions, from top-voted Stack Overflow answers.: Répond à des questions sur les formules Excel, les macros VBA et Google Sheets, à partir des réponses les mieux notées de Stack Overflow.
+  Python practice problems: Exercices de Python
+  ? Writes short Python functions for entry-level programming tasks that pass the given tests, from Google Research's Mostly Basic Python Problems (MBPP).
+  : Écrit de courtes fonctions Python pour des tâches de programmation débutantes, qui passent les tests donnés, à partir de Mostly Basic Python Problems (MBPP) de Google Research.
+  Competitive programming (Python): Programmation compétitive (Python)
+  ? 'Solves competitive programming problems in Python 3 from their statements, from DeepMind''s CodeContests: AtCoder, Codeforces and Aizu problems with accepted human solutions.'
+  : 'Résout en Python 3 des problèmes de programmation compétitive à partir de leur énoncé, tirés de CodeContests de DeepMind : des problèmes AtCoder, Codeforces et Aizu avec des solutions humaines acceptées.'
+  Write SQL from plain English: Écrire du SQL à partir du langage courant
+  ? Writes SQL queries, from simple lookups to joins, grouping and nested queries, for plain-English questions about a given table schema, from the Spider text-to-SQL dataset.
+  : Écrit des requêtes SQL, de la simple recherche aux jointures, regroupements et sous-requêtes, pour des questions en langage courant sur un schéma de table donné, tirées du jeu de données text-to-SQL Spider.
+  Software design & architecture: Conception et architecture logicielles
+  ? Answers questions on object-oriented design, design patterns, APIs and system architecture, from Software Engineering Stack Exchange's top-voted answers.
+  : Répond à des questions sur la conception orientée objet, les design patterns, les API et l’architecture de systèmes, à partir des réponses les mieux notées de Software Engineering Stack Exchange.
+  Websites & SEO: Sites web et SEO
+  ? 'Answers questions on running websites: domains, DNS, hosting, SEO, analytics and site email, from Webmasters Stack Exchange''s top-voted answers.'
+  : 'Répond à des questions sur l’exploitation de sites web : domaines, DNS, hébergement, SEO, statistiques et e-mail de site, à partir des réponses les mieux notées de Webmasters Stack Exchange.'
+  PC & Windows troubleshooting: Dépannage PC et Windows
+  ? 'Answers questions on Windows 10 and 11 PCs: settings, drivers, disks, boot problems, hardware, home networking and browsers, from Super User.'
+  : 'Répond à des questions sur les PC sous Windows 10 et 11 : paramètres, pilotes, disques, problèmes de démarrage, matériel, réseau domestique et navigateurs, à partir de Super User.'
+  Ubuntu & Linux desktop: Ubuntu et bureau Linux
+  ? 'Answers questions on installing, configuring and fixing Ubuntu: packages and apt, drivers, the GNOME desktop, networking, upgrades and the terminal, from Ask Ubuntu.'
+  : 'Répond à des questions sur l’installation, la configuration et la réparation d’Ubuntu : paquets et apt, pilotes, bureau GNOME, réseau, mises à niveau et terminal, à partir d’Ask Ubuntu.'
+  Linux & Unix command line: Ligne de commande Linux et Unix
+  ? 'Answers questions on the Linux and Unix command line: bash and shell scripting, sed, awk, grep and find, files and permissions, processes, SSH and systemd, from Unix & Linux Stack Exchange.'
+  : 'Répond à des questions sur la ligne de commande Linux et Unix : bash et scripts shell, sed, awk, grep et find, fichiers et permissions, processus, SSH et systemd, à partir d’Unix & Linux Stack Exchange.'
+  Servers & system administration: Serveurs et administration système
+  ? Answers system administrators' questions on Linux and Windows servers, web servers, DNS, email, networking, cloud hosting and Active Directory, from Server Fault.
+  : Répond aux questions d’administrateurs système sur les serveurs Linux et Windows, les serveurs web, le DNS, la messagerie, le réseau, l’hébergement cloud et Active Directory, à partir de Server Fault.
+  Mac & iPhone help: Aide Mac et iPhone
+  ? 'Answers everyday questions about Macs, iPhones and iPads: macOS settings, Terminal, Finder, iCloud, backups and hardware, from Ask Different (Apple Stack Exchange).'
+  : 'Répond à des questions courantes sur les Mac, les iPhone et les iPad : réglages macOS, Terminal, Finder, iCloud, sauvegardes et matériel, à partir d’Ask Different (Apple Stack Exchange).'
+  Android phone help: Aide téléphones Android
+  ? 'Answers practical questions about Android phones and tablets: settings, apps, storage, backups, ADB, rooting and custom ROMs, from Android Enthusiasts Stack Exchange.'
+  : 'Répond à des questions pratiques sur les téléphones et tablettes Android : réglages, applications, stockage, sauvegardes, ADB, root et ROM personnalisées, à partir d’Android Enthusiasts Stack Exchange.'
+  Information security: Sécurité de l’information
+  ? Answers questions on passwords, encryption, TLS and certificates, authentication, malware and web application security, from Information Security Stack Exchange.
+  : Répond à des questions sur les mots de passe, le chiffrement, TLS et les certificats, l’authentification, les logiciels malveillants et la sécurité des applications web, à partir d’Information Security Stack Exchange.
+  Database administration: Administration de bases de données
+  ? 'Answers questions on running SQL Server, PostgreSQL, MySQL and Oracle databases: indexes, query performance, backups, replication and permissions, from Database Administrators Stack Exchange.'
+  : 'Répond à des questions sur l’exploitation de bases SQL Server, PostgreSQL, MySQL et Oracle : index, performances des requêtes, sauvegardes, réplication et permissions, à partir de Database Administrators Stack Exchange.'
+  Identify customer-support requests: Identifier les demandes au support client
+  ? Recognizes what a customer is asking for at the start of an online-store support chat, such as a refund status or a promo code that fails, from ASAPP's ABCD customer-service conversations.
+  : Reconnaît ce que demande un client au début d’une discussion avec le support d’une boutique en ligne, comme l’état d’un remboursement ou un code promo qui ne passe pas, à partir des conversations de service client ABCD d’ASAPP.
+  Identify banking requests: Identifier les demandes bancaires
+  ? Recognizes which of 77 banking requests a customer message is about, such as a card that hasn't arrived or a declined transfer, from PolyAI's BANKING77 dataset.
+  : Reconnaît laquelle de 77 demandes bancaires concerne le message d’un client, comme une carte qui n’est pas arrivée ou un virement refusé, à partir du jeu de données BANKING77 de PolyAI.
+  Identify assistant requests: Identifier les demandes à un assistant
+  ? Recognizes which of 150 everyday requests to a virtual assistant a message makes, or that it is out of scope, across banking, travel, cooking, work and small talk, from the CLINC150 dataset.
+  : Reconnaît laquelle de 150 demandes courantes à un assistant virtuel un message formule, ou qu’il sort du cadre, entre banque, voyage, cuisine, travail et conversation légère, à partir du jeu de données CLINC150.
+  Identify emotions: Identifier les émotions
+  ? Recognizes the emotion a short comment expresses, among 27 emotions such as gratitude, annoyance or relief, or none (neutral), from Google's GoEmotions Reddit comments.
+  : Reconnaît l’émotion exprimée par un court commentaire, parmi 27 émotions comme la gratitude, l’agacement ou le soulagement, ou aucune (neutre), à partir des commentaires Reddit de GoEmotions de Google.
+  Identify financial news sentiment: Identifier le sentiment des actualités financières
+  ? Tells whether a short financial news post is bullish, bearish or neutral for the market or stock it mentions, from the Twitter Financial News sentiment dataset.
+  : Détermine si un court message d’actualité financière est haussier, baissier ou neutre pour le marché ou l’action qu’il mentionne, à partir du jeu de données de sentiment Twitter Financial News.
+  Identify people, places & organizations: Identifier personnes, lieux et organisations
+  ? Finds the names in a sentence (people, places, organizations, events, works, products and more) and labels each one's type, from Few-NERD's hand-annotated Wikipedia sentences.
+  : Repère les noms dans une phrase (personnes, lieux, organisations, événements, œuvres, produits, etc.) et étiquette le type de chacun, à partir des phrases de Wikipédia annotées à la main de Few-NERD.
+  Identify contract clause types: Identifier les types de clauses de contrat
+  ? Recognizes which of 100 kinds of contract clause a provision is, such as governing law, indemnification or severability, from LEDGAR's provisions of contracts filed with the US SEC.
+  : Reconnaît de quel type, parmi 100, est une clause de contrat, comme la loi applicable, l’indemnisation ou la divisibilité, à partir des clauses de contrats déposés auprès de la SEC américaine rassemblées dans LEDGAR.
+  Identify unfair terms of service: Identifier les conditions d’utilisation abusives
+  ? Spots potentially unfair terms in online terms of service, such as unilateral changes, limitation of liability or forced arbitration, or says a clause looks fair, from UNFAIR-ToS.
+  : Repère les clauses potentiellement abusives dans des conditions d’utilisation en ligne, comme les modifications unilatérales, la limitation de responsabilité ou l’arbitrage forcé, ou indique qu’une clause semble équitable, à partir d’UNFAIR-ToS.
+  Identify the programming language: Identifier le langage de programmation
+  ? 'Tells which programming language a piece of code is written in: Python 3, Python 2, C++ or Java, from human-written competitive-programming solutions in DeepMind''s CodeContests.'
+  : 'Détermine dans quel langage de programmation un morceau de code est écrit : Python 3, Python 2, C++ ou Java, à partir des solutions écrites par des humains pour la programmation compétitive dans CodeContests de DeepMind.'
+  Identify the language: Identifier la langue
+  ? Recognizes which of 40 common languages a sentence is written in, from Arabic and Bengali to Turkish and Vietnamese, using sentences written by native speakers on Tatoeba.
+  : Reconnaît dans laquelle de 40 langues courantes une phrase est écrite, de l’arabe et du bengali au turc et au vietnamien, avec des phrases écrites par des locuteurs natifs sur Tatoeba.
+  Identify a question's field: Identifier le domaine d’une question
+  ? Tells which of 20 fields a question belongs to, such as cooking, law, aviation or chemistry, from the titles of well-received questions on 20 Stack Exchange sites.
+  : Détermine à lequel de 20 domaines appartient une question, comme la cuisine, le droit, l’aviation ou la chimie, à partir des titres de questions bien accueillies sur 20 sites Stack Exchange.
+  Classify and sort things: Classer et trier des choses
+  ? Sorts lists of things into the categories asked for, such as fruit or vegetable or string or percussion instrument, from the classification tasks Databricks employees wrote for Dolly 15k.
+  : Range des listes d’éléments dans les catégories demandées, comme fruit ou légume, ou instrument à cordes ou à percussion, à partir des tâches de classification écrites par des employés de Databricks pour Dolly 15k.
+  Customer support replies: Réponses du support client
+  ? 'Replies like an online store''s support agent on orders, refunds, returns, shipping and account access, from ASAPP''s ABCD: 10,000 human-to-human customer service chats.'
+  : 'Répond comme le conseiller du support d’une boutique en ligne sur les commandes, les remboursements, les retours, la livraison et l’accès au compte, à partir d’ABCD d’ASAPP : 10 000 conversations de service client entre humains.'
+  Workplace & HR questions: Questions sur le travail et les RH
+  ? Answers questions on job searches, interviews, offers, resignations, managers and coworkers, from The Workplace Stack Exchange's top-voted answers.
+  : Répond à des questions sur la recherche d’emploi, les entretiens, les offres, les démissions, les managers et les collègues, à partir des réponses les mieux notées de The Workplace Stack Exchange.
+  People skills: Savoir-faire relationnel
+  ? Answers questions on handling conversations, conflicts, boundaries and awkward situations with coworkers, friends and family, from Interpersonal Skills Stack Exchange.
+  : Répond à des questions sur la manière de gérer des conversations, des conflits, des limites et des situations délicates avec des collègues, des amis et la famille, à partir d’Interpersonal Skills Stack Exchange.
+  Personal finance & money: Finances personnelles
+  ? Answers personal finance questions on budgeting, credit, loans, mortgages, taxes, investing and retirement accounts, from Personal Finance & Money Stack Exchange.
+  : Répond à des questions de finances personnelles sur le budget, le crédit, les prêts, les prêts immobiliers, les impôts, les placements et les comptes de retraite, à partir de Personal Finance & Money Stack Exchange.
+  Law questions: Questions de droit
+  ? Explains how the law applies to everyday and business situations, naming the country or state it applies to, from Law Stack Exchange's top-voted answers.
+  : Explique comment le droit s’applique à des situations courantes et professionnelles, en nommant le pays ou l’État concerné, à partir des réponses les mieux notées de Law Stack Exchange.
+  Project management: Gestion de projet
+  ? Answers questions on planning, estimating, Scrum and agile practice, stakeholders and running project teams, from Project Management Stack Exchange.
+  : Répond à des questions sur la planification, l’estimation, Scrum et les pratiques agiles, les parties prenantes et la conduite d’équipes projet, à partir de Project Management Stack Exchange.
+  Find clauses in contracts: Trouver des clauses dans les contrats
+  ? Finds the clause covering a given topic, such as governing law, termination or a liability cap, in commercial contract excerpts, from the Atticus Project's lawyer-labeled CUAD contracts.
+  : Trouve la clause qui traite d’un sujet donné, comme la loi applicable, la résiliation ou un plafond de responsabilité, dans des extraits de contrats commerciaux, à partir des contrats CUAD annotés par des avocats de l’Atticus Project.
+  Economics: Économie
+  Explains economic concepts, models, markets and policy, from Economics Stack Exchange's top-voted answers.: Explique les concepts, les modèles, les marchés et les politiques économiques, à partir des réponses les mieux notées d’Economics Stack Exchange.
+  Open source licensing: Licences open source
+  ? Answers questions on open source licenses such as the GPL, MIT and Apache, license compatibility and compliance, from Open Source Stack Exchange.
+  : Répond à des questions sur les licences open source comme GPL, MIT et Apache, la compatibilité des licences et la conformité, à partir d’Open Source Stack Exchange.
+  Quantitative finance: Finance quantitative
+  ? Answers questions on options pricing, volatility, fixed income, risk and portfolio models, from Quantitative Finance Stack Exchange.
+  : Répond à des questions sur la valorisation des options, la volatilité, les produits de taux, le risque et les modèles de portefeuille, à partir de Quantitative Finance Stack Exchange.
+  UX design: Design UX
+  ? Answers questions on interface design, usability, forms, navigation and accessibility, from User Experience Stack Exchange's top-voted answers.
+  : Répond à des questions sur la conception d’interfaces, l’utilisabilité, les formulaires, la navigation et l’accessibilité, à partir des réponses les mieux notées de User Experience Stack Exchange.
+  Math word problems: Problèmes de maths rédigés
+  ? Solves grade-school math word problems step by step and states the final answer, from GSM8K's human-written problems and worked solutions.
+  : Résout pas à pas des problèmes de maths de niveau primaire et énonce la réponse finale, à partir des problèmes et des corrigés rédigés par des humains de GSM8K.
+  Algebra: Algèbre
+  ? Solves algebra problems (equations, functions, inequalities, sequences) with worked solutions in LaTeX, from the MATH dataset of competition mathematics problems.
+  : Résout des problèmes d’algèbre (équations, fonctions, inéquations, suites) avec des solutions détaillées en LaTeX, à partir du jeu de données MATH de problèmes de mathématiques de compétition.
+  Probability & counting: Probabilités et dénombrement
+  ? Works through counting and probability problems (arrangements, combinations, chances) with step-by-step solutions in LaTeX, from the MATH dataset of competition problems.
+  : Traite des problèmes de dénombrement et de probabilités (arrangements, combinaisons, chances) avec des solutions pas à pas en LaTeX, à partir du jeu de données MATH de problèmes de compétition.
+  Geometry: Géométrie
+  ? Solves geometry problems on angles, triangles, circles, areas and solids with worked solutions in LaTeX, from the MATH dataset of competition mathematics problems.
+  : Résout des problèmes de géométrie sur les angles, les triangles, les cercles, les aires et les solides avec des solutions détaillées en LaTeX, à partir du jeu de données MATH de problèmes de mathématiques de compétition.
+  Number theory: Théorie des nombres
+  ? Solves number theory problems on divisibility, primes, remainders, modular arithmetic and number bases with worked solutions in LaTeX, from the MATH competition dataset.
+  : Résout des problèmes de théorie des nombres sur la divisibilité, les nombres premiers, les restes, l’arithmétique modulaire et les bases de numération avec des solutions détaillées en LaTeX, à partir du jeu de données de compétition MATH.
+  Aptitude test math: Maths des tests d’aptitude
+  ? Solves multiple-choice aptitude-test math problems (percentages, ratios, speed, interest, work rates) and explains the working, from the AQuA-RAT dataset's human-written rationales.
+  : Résout des problèmes de maths à choix multiples de tests d’aptitude (pourcentages, rapports, vitesse, intérêts, cadences de travail) et explique le raisonnement, à partir des justifications rédigées par des humains du jeu de données AQuA-RAT.
+  Statistics: Statistiques
+  ? Answers questions on statistical methods, regression, hypothesis tests, probability and machine learning, from the top-voted answers on Cross Validated (Stack Exchange).
+  : Répond à des questions sur les méthodes statistiques, la régression, les tests d’hypothèses, les probabilités et le machine learning, à partir des réponses les mieux notées de Cross Validated (Stack Exchange).
+  Physics: Physique
+  ? Explains physics concepts from mechanics and electromagnetism to thermodynamics, relativity and quantum mechanics, from Physics Stack Exchange's top-voted answers.
+  : Explique des notions de physique, de la mécanique et de l’électromagnétisme à la thermodynamique, la relativité et la mécanique quantique, à partir des réponses les mieux notées de Physics Stack Exchange.
+  Chemistry: Chimie
+  ? Answers chemistry questions on reactions, bonding, organic and physical chemistry and lab practice, from Chemistry Stack Exchange's top-voted answers.
+  : Répond à des questions de chimie sur les réactions, les liaisons, la chimie organique et physique et la pratique en laboratoire, à partir des réponses les mieux notées de Chemistry Stack Exchange.
+  Biology: Biologie
+  ? Answers biology questions on human physiology, genetics, evolution, cells, plants and animals, from Biology Stack Exchange's top-voted answers.
+  : Répond à des questions de biologie sur la physiologie humaine, la génétique, l’évolution, les cellules, les plantes et les animaux, à partir des réponses les mieux notées de Biology Stack Exchange.
+  Grade-school science quiz: Quiz de sciences scolaires
+  ? Answers multiple-choice grade-school science questions (physics, chemistry, biology, earth and space) with the correct option, from the AI2 Reasoning Challenge (ARC) exam questions.
+  : Répond à des questions de sciences scolaires à choix multiples (physique, chimie, biologie, Terre et espace) avec la bonne option, à partir des questions d’examen de l’AI2 Reasoning Challenge (ARC).
+  Health information (NIH): Informations de santé (NIH)
+  ? Answers consumer questions about diseases, symptoms, causes, treatments and genetics with text from NIH websites (MedlinePlus, GARD, NCI, NIDDK, NHLBI and others), via MedQuAD.
+  : Répond à des questions du grand public sur les maladies, les symptômes, les causes, les traitements et la génétique avec des textes des sites du NIH (MedlinePlus, GARD, NCI, NIDDK, NHLBI et autres), via MedQuAD.
+  Answer from a passage: Répondre à partir d’un passage
+  ? Answers a question using only the passage it is given, and says so when the passage doesn't hold the answer. From SQuAD 2.0, crowdworker questions on Wikipedia paragraphs.
+  : 'Répond à une question en s’appuyant uniquement sur le passage fourni, et le dit quand le passage ne contient pas la réponse. Tiré de SQuAD 2.0 : questions de travailleurs participatifs sur des paragraphes de Wikipédia.'
+  Yes/no questions from a passage: Questions oui/non sur un passage
+  ? 'Answers yes/no questions about a passage it is given. From BoolQ: real search queries paired with Wikipedia passages and labeled by annotators.'
+  : 'Répond à des questions oui/non sur un passage fourni. Tiré de BoolQ : de vraies requêtes de recherche associées à des passages de Wikipédia et étiquetées par des annotateurs.'
+  Trivia & general knowledge: Culture générale
+  ? 'Answers short general-knowledge questions on history, science, geography, sport and culture with a brief fact. From NQ-Open: real search queries with answers marked in Wikipedia.'
+  : 'Répond à de courtes questions de culture générale sur l’histoire, les sciences, la géographie, le sport et la culture par un bref fait. Tiré de NQ-Open : de vraies requêtes de recherche avec des réponses repérées dans Wikipédia.'
+  Helpful assistant replies: Réponses d’un assistant utile
+  ? 'Answers everyday requests helpfully, from explanations and advice to writing and coding help. From OpenAssistant (oasst2): volunteers'' prompts and their top-ranked volunteer replies.'
+  : 'Répond utilement à des demandes courantes, des explications et conseils à l’aide à la rédaction et à la programmation. Tiré d’OpenAssistant (oasst2) : les demandes de bénévoles et leurs réponses de bénévoles les mieux classées.'
+  Translate English to Spanish: Traduire de l’anglais vers l’espagnol
+  ? 'Translates everyday English sentences into natural Spanish. From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 'Traduit des phrases courantes de l’anglais vers un espagnol naturel. Tiré de Tatoeba : phrases et traductions écrites par des bénévoles locuteurs natifs.'
+  Translate English to French: Traduire de l’anglais vers le français
+  ? 'Translates everyday English sentences into natural French. From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 'Traduit des phrases courantes de l’anglais vers un français naturel. Tiré de Tatoeba : phrases et traductions écrites par des bénévoles locuteurs natifs.'
+  Translate English to Chinese: Traduire de l’anglais vers le chinois
+  ? 'Translates everyday English sentences into natural Chinese (Simplified script). From Tatoeba: sentences and translations written by native-speaker volunteers.'
+  : 'Traduit des phrases courantes de l’anglais vers un chinois naturel (écriture simplifiée). Tiré de Tatoeba : phrases et traductions écrites par des bénévoles locuteurs natifs.'
+  English grammar & usage: Grammaire et usage de l’anglais
+  ? Answers questions on English grammar, word choice, meaning, idioms and etymology, from English Language & Usage Stack Exchange's top-voted answers.
+  : Répond à des questions sur la grammaire anglaise, le choix des mots, le sens, les expressions idiomatiques et l’étymologie, à partir des réponses les mieux notées de English Language & Usage Stack Exchange.
+  Summarize a passage: Résumer un passage
+  ? 'Summarizes a passage it is given, or the part a request asks about, in a few sentences or points. From Dolly 15k: Wikipedia passages summarized by Databricks employees.'
+  : 'Résume en quelques phrases ou quelques points un passage fourni, ou la partie sur laquelle porte la demande. Tiré de Dolly 15k : passages de Wikipédia résumés par des employés de Databricks.'
+  Brainstorm ideas: Remue-méninges
+  ? 'Brainstorms ideas, options and suggestions for everyday and work questions, usually as a list. From Dolly 15k: requests and answers written by Databricks employees.'
+  : 'Propose des idées, des options et des suggestions pour des questions de la vie courante et du travail, en général sous forme de liste. Tiré de Dolly 15k : demandes et réponses rédigées par des employés de Databricks.'
+  Cooking: Cuisine
+  ? Answers practical cooking questions on techniques, ingredients, substitutions, baking and food safety, from Seasoned Advice (Cooking Stack Exchange) top-voted answers.
+  : Répond à des questions pratiques de cuisine sur les techniques, les ingrédients, les substitutions, la pâtisserie et la sécurité alimentaire, à partir des réponses les mieux notées de Seasoned Advice (Cooking Stack Exchange).
+  Travel: Voyage
+  ? Answers practical travel questions on flights, trains, luggage, airports, money, safety and visas, from Travel Stack Exchange's top-voted answers.
+  : Répond à des questions pratiques de voyage sur les vols, les trains, les bagages, les aéroports, l’argent, la sécurité et les visas, à partir des réponses les mieux notées de Travel Stack Exchange.
+html:
+  Asteria<span class="ph-nav-more"> waitlist</span>: Asteria<span class="ph-nav-more"> (liste d’attente)</span>
+  Training agents without<br> Machine Learning specialists: Entraînez des agents<br> sans spécialistes du machine learning
+  An OpenAI-compatible endpoint, <code>/v1/chat/completions</code> and <code>/v1/models</code>, and an embed for websites.: Un point d’accès compatible OpenAI, <code>/v1/chat/completions</code> et <code>/v1/models</code>, et un composant intégrable pour les sites web.
+  A founder replies by email. These details are used only to reply to you. See the <a href="/privacy/">Privacy Policy</a>.: Un fondateur répond par e-mail. Ces informations servent uniquement à vous répondre. Voir la <a href="/privacy/">Politique de confidentialité</a>.
+  ? Ready-made examples for training a model in Heura Studios.<br> One question,answer CSV each, up to 1,000 rows.<br> Written by people and openly licensed.
+  : Des exemples prêts à l’emploi pour entraîner un modèle dans Heura Studios.<br> Un CSV question,answer chacun, jusqu’à 1 000 lignes.<br> Rédigés par des personnes et sous licence ouverte.
+  ? <strong>Why:</strong> Heura Arche trains and answers on our server’s CPU in 32-bit, so a small 3-round training takes about 6 hours and an answer about 90 seconds. A data-center GPU does the same math roughly 260 to 4,000 times faster at peak.
+  : <strong>Pourquoi :</strong> Heura Arche s’entraîne et répond sur le CPU de notre serveur en 32 bits, si bien qu’un petit entraînement de 3 tours prend environ 6 heures et une réponse environ 90 secondes. Un GPU de centre de données fait le même calcul environ 260 à 4 000 fois plus vite à pleine puissance.
+  ? <strong>The sizes:</strong> 2B for fast, simple agents that can run on a laptop; 10B for most business agents; 50B for the hardest work, on data-center GPUs.
+  : <strong>Les tailles :</strong> 2B pour des agents rapides et simples qui tournent sur un portable ; 10B pour la plupart des agents métier ; 50B pour le travail le plus exigeant, sur des GPU de centre de données.
+  <strong>Same Studio:</strong> write the script, add examples and tests, train. Only the model under it changes.: <strong>Le même Studio :</strong> écrivez le script, ajoutez des exemples et des tests, entraînez. Seul le modèle en dessous change.
+  ? <strong>Thousands of cores at once.</strong> A model step is millions of multiply-adds that don’t depend on each other, and a GPU runs thousands of them in parallel.
+  : <strong>Des milliers de cœurs à la fois.</strong> Une étape de modèle, ce sont des millions de multiplications-additions indépendantes les unes des autres, et un GPU en exécute des milliers en parallèle.
+  <strong>16-bit math.</strong> GPUs train in bfloat16, half the memory of 32-bit and far faster on their tensor cores.: <strong>Calcul en 16 bits.</strong> Les GPU s’entraînent en bfloat16, deux fois moins de mémoire qu’en 32 bits et bien plus vite sur leurs tensor cores.
+  ? <strong>Faster memory.</strong> Every word an answer writes reads the whole model from memory, and an H100 reads 3.35 TB a second.
+  : <strong>Une mémoire plus rapide.</strong> Chaque mot qu’écrit une réponse relit tout le modèle en mémoire, et un H100 lit 3,35 To par seconde.
+  ? 'Sources: <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf" rel="noopener">NVIDIA T4 datasheet</a>, <a href="https://www.nvidia.com/en-us/data-center/h100.html" rel="noopener">NVIDIA H100</a>, <a href="https://inferencex.semianalysis.com/chips/h100" rel="noopener">SemiAnalysis H100 specs</a> (989 TFLOPS is the dense bfloat16 figure), <a href="https://arxiv.org/abs/2511.21631v1" rel="noopener">Qwen3-VL technical report</a>. Our own figures come from the Studio’s server and our training runs, November 2026.'
+  : 'Sources : <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf" rel="noopener">fiche technique NVIDIA T4</a>, <a href="https://www.nvidia.com/en-us/data-center/h100.html" rel="noopener">NVIDIA H100</a>, <a href="https://inferencex.semianalysis.com/chips/h100" rel="noopener">caractéristiques du H100 selon SemiAnalysis</a> (989 TFLOPS est la valeur bfloat16 dense), <a href="https://arxiv.org/abs/2511.21631v1" rel="noopener">rapport technique Qwen3-VL</a>. Nos propres chiffres viennent du serveur du Studio et de nos entraînements, novembre 2026.'
+  What would you train on it? <span class="as-optional">(optional)</span>: Que voudriez-vous entraîner dessus ? <span class="as-optional">(facultatif)</span>
+  Your email is only used to tell you when Asteria opens. See the <a href="/privacy/">Privacy Policy</a>.: Votre e-mail ne sert qu’à vous prévenir de l’ouverture d’Asteria. Voir la <a href="/privacy/">Politique de confidentialité</a>.
+  'Source: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">OpenAI’s deprecations page</a>.': 'Source : <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">la page des dépréciations d’OpenAI</a>.'
+  <strong>Choose a .jsonl file</strong> or drop it here: <strong>Choisissez un fichier .jsonl</strong> ou déposez-le ici
+  ? <a href="https://app.heurastudios.com/signup">Sign up</a>, choose New notebook and paste your system message into script.md. That’s where you say, in plain words, how the agent should behave.
+  : <a href="https://app.heurastudios.com/signup">Créez un compte</a>, choisissez New notebook et collez votre message système dans script.md. C’est là que vous dites, en termes simples, comment l’agent doit se comporter.
+  The <code>system</code> message: Le message <code>system</code>
+  A <code>user</code> message: Un message <code>user</code>
+  The <code>assistant</code> reply after it: La réponse <code>assistant</code> qui suit
+  <code>prompt</code> and <code>completion</code>: <code>prompt</code> et <code>completion</code>
+  <code>preferred_output</code> (DPO): <code>preferred_output</code> (DPO)
+  'A reply with <code>"weight": 0</code>': 'Une réponse avec <code>"weight": 0</code>'
+  Your email is only used to invite you to the beta. See the <a href="/privacy/">Privacy Policy</a>.: Votre e-mail ne sert qu’à vous inviter à la bêta. Voir la <a href="/privacy/">Politique de confidentialité</a>.
+attrs: {}
+patterns:
+- match: ^(0|1) examples?$
+  fr: $1 exemple
+- match: ^([\d,]+) examples?$
+  fr: $1 exemples
+- match: ^(0|1) datasets?$
+  fr: $1 jeu de données
+- match: ^([\d,]+) datasets?$
+  fr: $1 jeux de données
+- match: ^([\d,]+) of ([\d,]+) datasets$
+  fr: $1 sur $2 jeux de données
+- match: ^([\d,]+) datasets? · ([\d,]+) examples$
+  fr: $1 jeux de données · $2 exemples
+- match: ^(0|1) days? left\.$
+  fr: Il reste $1 jour.
+- match: ^([\d,]+) days? left\.$
+  fr: Il reste $1 jours.
+- match: ^A founder will reply to (.+)\.$
+  fr: Un fondateur vous répondra à $1.
+- match: ^Thanks\. The team reads every one, and writes to (.+) if it has a question\.$
+  fr: Merci ! L’équipe lit chaque suggestion et écrit à $1 en cas de question.
+- match: '^We’ll email (.+) when Asteria opens\. Account holders get it first: make one any time to move up\.$'
+  fr: 'Nous écrirons à $1 à l’ouverture d’Asteria. Les titulaires d’un compte passent en premier : créez-en un à tout moment pour avancer dans la file.'
+- match: ^(.+) is already on our list, so you’ll hear from us there when Asteria opens\. Account holders get it first\.$
+  fr: '$1 figure déjà sur notre liste : nous vous écrirons à cette adresse à l’ouverture d’Asteria. Les titulaires d’un compte passent en premier.'
+- match: ^Play the (.+) recording$
+  fr: Lire l’enregistrement « $1 »
+- match: ^Pause the (.+) recording$
+  fr: Mettre en pause l’enregistrement « $1 »
+- match: ^Download the CSV \((0|1) rows?\)$
+  fr: Télécharger le CSV ($1 ligne)
+- match: ^Download the CSV \(([\d,]+) rows?\)$
+  fr: Télécharger le CSV ($1 lignes)
+- match: ^Download part (\d+) of (\d+) \((0|1) rows?\)$
+  fr: Télécharger la partie $1 sur $2 ($3 ligne)
+- match: ^Download part (\d+) of (\d+) \(([\d,]+) rows?\)$
+  fr: Télécharger la partie $1 sur $2 ($3 lignes)
+- match: ^Your system message, from (0|1) lines?\. Paste it into the agent’s script\.md\.$
+  fr: Votre message système, tiré de $1 ligne. Collez-le dans le script.md de l’agent.
+- match: ^Your system message, from ([\d,]+) lines?\. Paste it into the agent’s script\.md\.$
+  fr: Votre message système, tiré de $1 lignes. Collez-le dans le script.md de l’agent.
+- match: ^Your file has ([\d,]+) different system messages\. This one is the most common \((0|1) lines?\)\. Paste it into the agent’s script\.md\.$
+  fr: Votre fichier contient $1 messages système différents. Voici le plus courant ($2 ligne). Collez-le dans le script.md de l’agent.
+- match: ^Your file has ([\d,]+) different system messages\. This one is the most common \(([\d,]+) lines?\)\. Paste it into the agent’s script\.md\.$
+  fr: Votre fichier contient $1 messages système différents. Voici le plus courant ($2 lignes). Collez-le dans le script.md de l’agent.
+- match: '^(0|1) rows? came from conversations with several turns: each is the reply with the question just before it\.$'
+  fr: '$1 ligne provient de conversations à plusieurs tours : c’est la réponse accompagnée de la question qui la précède.'
+- match: '^([\d,]+) rows? came from conversations with several turns: each is the reply with the question just before it\.$'
+  fr: '$1 lignes proviennent de conversations à plusieurs tours : chacune est une réponse accompagnée de la question qui la précède.'
+- match: ^Your browser couldn’t read (.+)\.$
+  fr: Votre navigateur n’a pas pu lire $1.
+- match: ^(.+) is larger than 200 MB\. Split it and convert each part\.$
+  fr: $1 dépasse 200 Mo. Divisez-le et convertissez chaque partie.
+- match: ^(.+\.jsonl?) is empty\.$
+  fr: $1 est vide.
