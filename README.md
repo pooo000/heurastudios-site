@@ -26,7 +26,8 @@ Pushing to `main` deploys (GitHub Pages, about a minute). CI runs `npm test` on 
 | `_includes/photo-header.html`, `photo-footer.html` + `photo.css` | The photo look (the home page's since Dec 2, 2026; the Tools page's, the blog's and the legal pages' since Dec 3): a page with `look: photo` in its front matter gets these in place of the header and footer above, the mountains photograph behind its header and its top (the home's hero, another page's band), and every word in Roboto Mono Light. See "The photo look" below |
 | `_layouts/blog.html`, `post.html` | Blog wrapper and a single post (its band: the title, the date and author, the report) |
 | `_layouts/legal.html` | The legal pages' layout (every version): the band with the title and what the page covers (or an earlier version's `note:`), then the document with its contents, read from its numbered `<h2 id>` sections |
-| `index.html` + `home.css` + `home.js` | Home page (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, Examples (the FPV drone and the robot arm), specs, the inquiry form |
+| `index.html` + `local.css` | Home page (Dec 23, 2026): private AI on the customer’s own computer. Its claims are about the on-site setup, not the hosted app |
+| `training/index.html` + `home.css` + `home.js` | Training page, the home page until Dec 23, 2026 (`look: photo`): the hero over the photograph (the New pill, the headline, Book a demo and Start training), the screen recording, Examples (the FPV drone and the robot arm), specs, the inquiry form |
 | `tools/index.html` + `tools.css` + `tools.js` | Tools page: the band with the notebook's contents (every group and tool, a link each), then the tools in four groups (Write, Check, Train, Ship), what each takes and gives, and its recording |
 | `_data/tools.yml` | The tools on the Tools page, in the Studio's groups and order (edit copy here, not in the HTML) |
 | `datasets/index.html` + `datasets.css` + `datasets.js` | Datasets page: the app's 100 ready-made datasets by topic, search and the topic filter, and each set's preview (three rows with their credits, its source and license) |
@@ -76,7 +77,7 @@ Folders starting with `_` are never published.
 
 Sign-up is open to anyone (since Nov 18, 2026): Log in (the header) and Start training (the hero and the footer; it was
 Sign up until Nov 26) go to the app (`app_url`). Book a demo (the header and the hero, since Nov 26) opens the "Heura
-Studios demo" event on Ryan's Cal.com (`demo_url`; a Google Calendar booking page until Nov 27): 30 minutes on Google
+Studios demo" event on Ryan's Cal.com until Dec 23, 2026, and the home page's form since (`demo_url`; a Google Calendar booking page until Nov 27): 30 minutes on Google
 Meet. The home page's form is for inquiries, questions sent to the founders without emailing them. Every page's footer
 ends with **QOL suggestions** (Nov 27): a suggestion and, if they like, an email, sent to contact@heurastudios.com.
 

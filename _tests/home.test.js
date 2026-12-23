@@ -1,3 +1,4 @@
+// (Since Dec 23, 2026 this is /training/, the home page until then. The home page now: local.test.js.)
 // The home page (Oct 24, 2026: the post-training positioning). Since Dec 2, 2026 (Ryan: "rebuild the new heurastudios
 // landing site based on the new corantic site look", then "keep the training agents without"), the redesign canvas's
 // look, as Heura Studios: the mountains photograph behind a header of its own and the hero (a New pill for the latest
@@ -64,9 +65,9 @@ async function fill(page, values) {
 // book a demo and like start training for the sign up thing but have them in the top text thing"): Book a demo (the
 // booking page) and Start training (the app's sign-up); the header has Log in and Book a demo. The page's title and
 // description stay as they were.
-const DEMO = 'https://cal.com/ryan-tian-12q9bf/heura-studios-demo';
+const DEMO = '/#inquire';
 test('the hero: the New pill, the headline on its own, Book a demo and Start training; the header has Log in and Book a demo', async () => {
-  const { page, errors, close } = await open('/');
+  const { page, errors, close } = await open('/training/');
   assert.equal(await page.title(), 'Post-training for AI-native companies – Heura Studios');
   assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Training agents without Machine Learning specialists');
   assert.equal(await page.locator('h1').count(), 1);
@@ -94,7 +95,7 @@ test('the hero: the New pill, the headline on its own, Book a demo and Start tra
 });
 
 test('the New pill goes to a post that exists, the latest one', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const href = await page.locator('.ph-pill').getAttribute('href');
   await page.goto(server.url + '/blog/');
   const posts = await page.locator('main a[href^="/blog/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
@@ -108,7 +109,7 @@ test('the New pill goes to a post that exists, the latest one', async () => {
 // one line or two.)
 test('the headline: “Training agents without” on one line at every width, “Machine Learning specialists” on the next', async () => {
   for (const width of [320, 360, 375, 390, 414, 600, 768, 834, 1024, 1280, 1440, 1600]) {
-    const { page, close } = await open('/', { viewport: { width, height: 860 } });
+    const { page, close } = await open('/training/', { viewport: { width, height: 860 } });
     await page.evaluate(() => document.fonts.ready);
     const lines = await page.evaluate(() => [...document.querySelector('h1').childNodes].filter(n => n.nodeType === 3 && n.textContent.trim())
       .map(n => {
@@ -133,7 +134,7 @@ test('the headline: “Training agents without” on one line at every width, �
 // on a phone they share the row (as since Nov 26), down to 320px (there without the arrow).
 test('the hero’s Book a demo and Start training: side by side under the headline, centred, at every width', async () => {
   for (const width of [320, 360, 375, 390, 414, 600, 834, 900, 1024, 1280, 1600]) {
-    const { page, close } = await open('/', { viewport: { width, height: 860 }, reducedMotion: 'reduce' });
+    const { page, close } = await open('/training/', { viewport: { width, height: 860 }, reducedMotion: 'reduce' });
     const where = `${width}px`;
     const [sub, demo, start] = await Promise.all(['h1', '.ph-acts > .ov-btn-primary', '.ph-acts > .ph-btn-glass']
       .map(s => page.locator(s).boundingBox()));
@@ -165,7 +166,7 @@ test('the hero’s Book a demo and Start training: side by side under the headli
 for (const scheme of ['light', 'dark']) {
   test(`the words over the photograph read on it (${scheme})`, async () => {
     for (const [width, height] of [[1600, 1000], [1280, 860], [1024, 768], [768, 1024], [390, 844], [320, 700]]) {
-      const { page, close } = await open('/', { viewport: { width, height }, colorScheme: scheme, reducedMotion: 'reduce' });
+      const { page, close } = await open('/training/', { viewport: { width, height }, colorScheme: scheme, reducedMotion: 'reduce' });
       await page.evaluate(async () => {
         const m = getComputedStyle(document.querySelector('.ph-photo')).backgroundImage.match(/url\("?([^")]*)"?\)/);
         const img = new Image(); img.src = m[1]; await img.decode();
@@ -208,13 +209,13 @@ for (const scheme of ['light', 'dark']) {
 }
 
 test('the header and the footer go to sections that exist', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const header = await page.locator('header a').evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
   // (Oct 29: Tools is a page of its own, /tools/, each tool with its recording; Nov 18: Log in and Sign up, the app's)
   assert.deepEqual(header, [['Heura Studios', '/'], ['Tools', '/tools/'], ['Datasets', '/datasets/'], ['Blog', '/blog/'],
     ['Asteria waitlist', '/asteria/'], ['Log in', 'https://app.heurastudios.com/login'], ['Book a demo', DEMO]]);
   assert.deepEqual(await page.locator('footer nav').first().locator('a').allTextContents(),
-    ['Tools', 'Datasets', 'Start training', 'Blog']);
+    ['Training', 'Tools', 'Datasets', 'Start training', 'Blog']);
   assert.equal(await page.locator('footer nav').first().getByRole('link', { name: 'Tools' }).getAttribute('href'), '/tools/');
   assert.equal(await page.locator('footer nav').first().getByRole('link', { name: 'Start training' }).getAttribute('href'),
     'https://app.heurastudios.com/signup');
@@ -225,7 +226,7 @@ test('the header and the footer go to sections that exist', async () => {
 });
 
 test('Log in is in the header, once: not in the hero, the inquiry form or the footer', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const logins = page.locator('a[href^="https://app.heurastudios.com/login"]');
   assert.equal(await logins.count(), 1);
   assert.equal(await page.locator('header').getByRole('link', { name: 'Log in', exact: true }).count(), 1);
@@ -238,7 +239,7 @@ test('Log in is in the header, once: not in the hero, the inquiry form or the fo
 // Links to the old Request access form (/#request: old emails, old posts) still land on the form that took its place.
 // The header scrolls away with the page (Dec 2), so the heading stops 32px under the top of the screen.
 test('an old link to /#request lands on the inquiry form, 32px under the top', async () => {
-  const { page, close } = await open('/#request');
+  const { page, close } = await open('/training/#request');
   await page.waitForFunction(() => Math.abs(document.getElementById('hm-inquire-title').getBoundingClientRect().top - 32) <= 2,
     null, { timeout: 5000 });
   const form = await page.locator('#hm-inquire-title').boundingBox();
@@ -249,7 +250,7 @@ test('an old link to /#request lands on the inquiry form, 32px under the top', a
 });
 
 test('the recording plays muted and looping, without controls, and Pause stops it', async () => {
-  const { page, errors, close } = await open('/');
+  const { page, errors, close } = await open('/training/');
   const video = page.locator('.hm-video');
   await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
   assert.deepEqual(await video.evaluate(v => [v.muted, v.loop, v.controls, v.playsInline]), [true, true, false, true]);
@@ -266,7 +267,7 @@ test('the recording plays muted and looping, without controls, and Pause stops i
 });
 
 test('the recording rests off screen and plays again when it comes back', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
   await page.locator('#inquire').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('.hm-video').paused);
@@ -281,7 +282,7 @@ test('the recording rests off screen and plays again when it comes back', async 
 // new recordings for heurastudios, like the dark version? cuz we changed the actual color of it"); Rosé Pine before.
 test('it plays the dark recording on a light page and a dark one, and changing the appearance leaves it be', async () => {
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await open('/', { colorScheme: scheme });
+    const { page, close } = await open('/training/', { colorScheme: scheme });
     const src = () => page.locator('.hm-video').evaluate(v => v.currentSrc);
     await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
     assert.match(await src(), /\/notebook-run-dark\.(webm|mp4)$/, scheme);
@@ -314,7 +315,7 @@ for (const scheme of ['light', 'dark']) {
       const load = HTMLMediaElement.prototype.load;
       HTMLMediaElement.prototype.load = function () { window.loads++; return load.call(this); };
     });
-    await page.goto(server.url + '/');
+    await page.goto(server.url + '/training/');
     await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
     assert.ok(fetched.length > 0);
     for (const path of fetched) assert.match(path, /^\/img\/notebook-run-dark\./, `${scheme}: fetched ${path}`);
@@ -329,7 +330,7 @@ for (const scheme of ['light', 'dark']) {
 // frame doesn't flash another color before the first frame is there, and a recording from an older dark look (Rosé
 // Pine's #191724, until Dec 6) can't sit in the new look's frame, or the other way round.
 test('the frame is the color of the recording’s own page: the four corners of both first frames', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const frame = (await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundColor)).match(/\d+/g).map(Number);
   for (const file of ['/img/notebook-run-dark.webp', '/img/notebook-run-phone-dark.webp']) {
     const corners = await page.evaluate(async src => {
@@ -358,7 +359,7 @@ test('on a dark page the frame is edged with the Studio’s hairline, on a light
   const soft = 'rgba(0, 0, 0, 0.25)', hairline = 'rgb(82, 89, 100)';
   const ring = page => page.locator('.hm-frame').evaluate(f => getComputedStyle(f).boxShadow);
   for (const [scheme, edge, other, otherEdge] of [['light', soft, 'Dark', hairline], ['dark', hairline, 'Light', soft]]) {
-    const { page, close } = await open('/', { colorScheme: scheme });
+    const { page, close } = await open('/training/', { colorScheme: scheme });
     assert.ok((await ring(page)).startsWith(`${edge} 0px 0px 0px 1px`), `${scheme}: ${await ring(page)}`);
     await page.getByRole('radiogroup', { name: 'Appearance' }).getByRole('radio', { name: other }).check();
     assert.ok((await ring(page)).startsWith(`${otherEdge} 0px 0px 0px 1px`), `${scheme}, set to ${other}: ${await ring(page)}`);
@@ -376,7 +377,7 @@ for (const scheme of ['light', 'dark']) {
     const page = await ctx.newPage();
     const fetched = [];
     page.on('request', r => { if (/\/img\/notebook-run/.test(r.url())) fetched.push(new URL(r.url()).pathname); });
-    await page.goto(server.url + '/');
+    await page.goto(server.url + '/training/');
     await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
     const own = /\/img\/notebook-run-phone-dark\./;
     assert.match(await page.locator('.hm-video').evaluate(v => v.currentSrc), own);
@@ -391,7 +392,7 @@ for (const scheme of ['light', 'dark']) {
 }
 
 test('the recording is offered as an .mp4 first, the phone one to phones, even without JavaScript', async () => {
-  const { page, close } = await open('/', { javaScriptEnabled: false });
+  const { page, close } = await open('/training/', { javaScriptEnabled: false });
   const sources = await page.locator('.hm-video source').evaluateAll(ss => ss.map(s => [s.getAttribute('media'), s.type,
     s.getAttribute('src')]));
   assert.deepEqual(sources, [
@@ -402,7 +403,7 @@ test('the recording is offered as an .mp4 first, the phone one to phones, even w
   ]);
   await close();
   for (const scheme of ['light', 'dark']) {   // and the frame shows the phone poster on a phone
-    const phone = await open('/', { javaScriptEnabled: false, colorScheme: scheme, viewport: PHONE });
+    const phone = await open('/training/', { javaScriptEnabled: false, colorScheme: scheme, viewport: PHONE });
     assert.match(await phone.page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundImage),
       /notebook-run-phone-dark\.webp/, scheme);
     await phone.close();
@@ -412,7 +413,7 @@ test('the recording is offered as an .mp4 first, the phone one to phones, even w
 test('turning a phone to a wider screen changes to the desktop recording, and back', async () => {
   const ctx = await browser.newContext({ viewport: PHONE, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  await page.goto(server.url + '/');
+  await page.goto(server.url + '/training/');
   await page.waitForFunction(() => /notebook-run-phone-dark\./.test(document.querySelector('.hm-video').currentSrc));
   await page.setViewportSize({ width: 1024, height: 700 });
   await page.waitForFunction(() => /\/notebook-run-dark\.(mp4|webm)$/.test(document.querySelector('.hm-video').currentSrc));
@@ -424,7 +425,7 @@ test('turning a phone to a wider screen changes to the desktop recording, and ba
 
 test('without JavaScript the frame still shows the dark poster, whatever the system’s appearance', async () => {
   for (const scheme of ['light', 'dark']) {
-    const { page, close } = await open('/', { javaScriptEnabled: false, colorScheme: scheme });
+    const { page, close } = await open('/training/', { javaScriptEnabled: false, colorScheme: scheme });
     assert.match(await page.locator('.hm-frame').evaluate(f => getComputedStyle(f).backgroundImage), /\/notebook-run-dark\.webp/, scheme);
     await close();
   }
@@ -432,7 +433,7 @@ test('without JavaScript the frame still shows the dark poster, whatever the sys
 
 test('Pause sits beside the caption, or below it on a phone, and is never part of the caption', async () => {
   for (const width of [360, 390, 1280]) {
-    const { page, close } = await open('/', { viewport: { width, height: 860 } });
+    const { page, close } = await open('/training/', { viewport: { width, height: 860 } });
     const caption = page.locator('figure.hm-film > figcaption');
     assert.equal(await caption.count(), 1, `${width}: the figure's caption`);
     assert.equal(await caption.locator('button').count(), 0, `${width}: Pause isn't in it`);
@@ -449,7 +450,7 @@ test('Pause sits beside the caption, or below it on a phone, and is never part o
 });
 
 test('with Reduce Motion the recording waits on its first frame until Play', async () => {
-  const { page, close } = await open('/', { reducedMotion: 'reduce' });
+  const { page, close } = await open('/training/', { reducedMotion: 'reduce' });
   await page.waitForTimeout(800);
   const video = page.locator('.hm-video');
   assert.equal(await video.evaluate(v => v.paused), true);
@@ -462,7 +463,7 @@ test('with Reduce Motion the recording waits on its first frame until Play', asy
 });
 
 test('without JavaScript the recording shows its first frame with the browser’s controls, and nothing plays', async () => {
-  const { page, close } = await open('/', { javaScriptEnabled: false });
+  const { page, close } = await open('/training/', { javaScriptEnabled: false });
   const video = page.locator('.hm-video');
   assert.deepEqual(await video.evaluate(v => [v.controls, v.autoplay, v.paused, v.preload]), [true, false, true, 'none']);
   assert.equal(await page.locator('.hm-toggle').isVisible(), false);
@@ -475,7 +476,7 @@ test('without JavaScript the recording shows its first frame with the browser’
 // one row per part, saying exactly what each is (supervised fine-tuning, 2B, OpenAI-compatible), so nothing it can't do
 // is claimed and nothing needs a "doesn't" list.
 test('Specifications: one row per part, in place of what it does and doesn’t', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const specs = page.locator('#specs');
   assert.equal(await specs.locator('h2').innerText(), 'Specifications');
   assert.deepEqual(await specs.locator('dt').allInnerTexts(),
@@ -500,7 +501,7 @@ test('Specifications: one row per part, in place of what it does and doesn’t',
 });
 
 test('Inquiries asks for a name, an email and a question, and a company and a role if they like', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   assert.equal(await page.locator('#inquire h2').innerText(), 'Inquiries');
   const form = page.locator('#hm-form');
   assert.equal(await form.getAttribute('action'), SCRIPT);
@@ -519,7 +520,7 @@ test('Inquiries asks for a name, an email and a question, and a company and a ro
 });
 
 test('sending an inquiry posts every field and says a founder will reply', async () => {
-  const { page, errors, close } = await open('/');
+  const { page, errors, close } = await open('/training/');
   const sent = await standIn(page);
   await fill(page, { 'Name': ' Ann Lee ', 'Email': 'ann@acme.co', 'Company': 'Acme', 'Role': 'Head of ML',
     'Question': 'Can we train on our own support tickets?\nAnd export the result?' });
@@ -532,14 +533,14 @@ test('sending an inquiry posts every field and says a founder will reply', async
   const got = Object.fromEntries(sent[0]);
   assert.deepEqual([got.name, got.email, got.company, got.role, got.message, got.kind, got.from, got.js, got.website],
     ['Ann Lee', 'ann@acme.co', 'Acme', 'Head of ML', 'Can we train on our own support tickets?\nAnd export the result?',
-      'inquiry', '/', '1', '']);
+      'inquiry', '/training/', '1', '']);
   assert.doesNotMatch(await done.innerText(), /\bwe\b/i, 'the page never says "we", and nor does what it says after sending');
   assert.deepEqual(errors, []);
   await close();
 });
 
 test('an inquiry without a company or a role goes too', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const sent = await standIn(page);
   await fill(page, { 'Name': 'Bo', 'Email': 'bo@example.com', 'Question': 'What does the Studio plan include?' });
   await page.getByRole('button', { name: 'Send inquiry' }).click();
@@ -560,7 +561,7 @@ test('an inquiry says where the person came from: the page’s utm tags, like th
 });
 
 test('a missing name, an email that does not look like one, or a missing question is caught before anything is sent', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const sent = await standIn(page);
   const send = () => page.getByRole('button', { name: 'Send inquiry' }).click();
   const form = page.locator('#hm-form');
@@ -580,7 +581,7 @@ test('a missing name, an email that does not look like one, or a missing questio
 });
 
 test('an error is announced and tied to its field, which keeps its red edge while focused', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const sent = await standIn(page);
   const error = page.locator('#hm-error');
   // in the accessibility tree before there's anything to say, so the first message is announced like the rest
@@ -606,7 +607,7 @@ test('an error is announced and tied to its field, which keeps its red edge whil
 
 for (const [what, reply, status] of [['the script is down', { ok: true }, 500], ['the script is busy', { ok: false, error: 'busy' }, 200]]) {
   test(`when ${what}, the form stays, keeps what was typed and says to try again`, async () => {
-    const { page, close } = await open('/');
+    const { page, close } = await open('/training/');
     await standIn(page, reply, status);
     await fill(page, { 'Name': 'Ann', 'Email': 'ann@acme.co', 'Question': 'What does it cost?' });
     const button = page.getByRole('button', { name: 'Send inquiry' });
@@ -622,7 +623,7 @@ for (const [what, reply, status] of [['the script is down', { ok: true }, 500], 
 for (const [error, field, said] of [['company', 'hm-company', /company’s name/], ['message', 'hm-message', /up to 2,000 characters/],
   ['email', 'hm-email', /email address/]]) {
   test(`the script refusing the ${error} points at that field`, async () => {
-    const { page, close } = await open('/');
+    const { page, close } = await open('/training/');
     await standIn(page, { ok: false, error });
     await fill(page, { 'Name': 'Ann', 'Email': 'ann@acme.co', 'Company': 'Acme', 'Question': 'Hi' });
     await page.getByRole('button', { name: 'Send inquiry' }).click();
@@ -635,7 +636,7 @@ for (const [error, field, said] of [['company', 'hm-company', /company’s name/
 
 for (const width of [320, 390, 1440]) {
   test(`at ${width}px nothing scrolls sideways and no text is smaller than 11px`, async () => {
-    const { page, close } = await open('/', { viewport: { width, height: 800 } });
+    const { page, close } = await open('/training/', { viewport: { width, height: 800 } });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     const tooSmall = await page.evaluate(() => {
       const out = [];
@@ -656,7 +657,7 @@ for (const width of [320, 390, 1440]) {
 // keep their headings on one left edge, as before.
 for (const width of [1280, 834, 375]) {
   test(`at ${width}px the hero is centred, and the section headings start on one left edge`, async () => {
-    const { page, close } = await open('/', { viewport: { width, height: 860 } });
+    const { page, close } = await open('/training/', { viewport: { width, height: 860 } });
     const got = await page.evaluate(() => {
       const mid = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
       const left = el => {
@@ -681,7 +682,7 @@ for (const width of [1280, 834, 375]) {
 
 for (const scheme of ['light', 'dark']) {
   test(`secondary text reads at 4.5:1 or more (${scheme})`, async () => {
-    const { page, close } = await open('/', { colorScheme: scheme });
+    const { page, close } = await open('/training/', { colorScheme: scheme });
     const pairs = await page.evaluate(() => ['.hm-caption', '.hm-specs dd', '.hm-fine'].map(sel => {
       const el = document.querySelector(sel);
       let bg = 'rgba(0, 0, 0, 0)';
@@ -694,7 +695,7 @@ for (const scheme of ['light', 'dark']) {
 }
 
 test('the appearance setting offers System, Light and Dark; Dark sticks across pages, System gives it back', async () => {
-  const { page, ctx, close } = await open('/', { colorScheme: 'light' });
+  const { page, ctx, close } = await open('/training/', { colorScheme: 'light' });
   const group = page.getByRole('radiogroup', { name: 'Appearance' });
   assert.deepEqual(await group.getByRole('radio').evaluateAll(rs => rs.map(r => r.labels[0].textContent.trim())), ['System', 'Light', 'Dark']);
   await group.getByRole('radio', { name: 'Dark' }).check();
@@ -709,7 +710,7 @@ test('the appearance setting offers System, Light and Dark; Dark sticks across p
 });
 
 test('the page never says "we", nor the words the voice leaves out', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   const text = await page.evaluate(() => document.body.innerText);
   assert.doesNotMatch(text, /\bwe\b|\bwe'll\b|\bwe're\b|\bwe’ll\b|\bwe’re\b/i);
   assert.doesNotMatch(text, /no code|build your own AI|cheaper than|AI-powered|seamless|unlock|supercharge|!/i);
@@ -717,7 +718,7 @@ test('the page never says "we", nor the words the voice leaves out', async () =>
 });
 
 test('nothing but the recording moves, and nothing rises into place', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   await page.waitForTimeout(1200);
   assert.deepEqual(await page.evaluate(() => document.getAnimations().map(a => a.animationName || a.transitionProperty || 'x')), []);
   assert.equal(await page.locator('[data-reveal], [data-parallax]').count(), 0);

@@ -43,7 +43,7 @@ async function fill(page, email, company) {
 // Before: Request access (Oct 24, for teams under contract), Launch an agent (Oct 19) and Get started (Oct 14). The
 // waitlist page stays for anyone who follows an old link, with the same header.
 const APP = 'https://app.heurastudios.com';
-const DEMO = 'https://cal.com/ryan-tian-12q9bf/heura-studios-demo';
+const DEMO = '/#inquire';
 test('Book a demo in the header, Start training in the footer, Log in beside Book a demo, and nothing says Request access', async () => {
   for (const path of ['/', '/tools/', '/datasets/', '/openai-fine-tuning/', '/asteria/', '/privacy/', '/terms/', '/waitlist/', '/blog/', '/blog/what-teams-train/']) {
     const { page, errors, close } = await open(path);
@@ -63,7 +63,7 @@ test('Book a demo in the header, Start training in the footer, Log in beside Boo
     for (const old of ['Get started', 'Launch an agent', 'Sign in', 'Request access']) {
       assert.equal(await page.getByRole('link', { name: old }).count(), 0, `${path}: no ${old}`);
     }
-    if (path === '/') assert.doesNotMatch(text, /early access|store/i, path);   // the home page's copy; the legal text says both
+    if (path === '/') assert.doesNotMatch(text, /early access|\bstore\b/i, path);   // the home page's copy; the legal text says both
     assert.deepEqual(errors, [], path);
     await close();
   }
@@ -82,13 +82,13 @@ test('every page describes the share card it shows: the headline and a model’s
   }
 });
 
-test('"Email the founders" writes to Ryan, William, Tsun and Ethan at heurastudios.com, on both pages', async () => {
+test('"Email the founders" writes to Tsun and Ryan at heurastudios.com, on both pages', async () => {
   for (const path of ['/', '/waitlist/']) {
     const { page, errors, close } = await open(path);
     const link = page.getByRole('link', { name: 'Email the founders' });
     assert.equal(await link.count(), 1, path);
     assert.equal(await link.getAttribute('href'),
-      'mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com', path);
+      'mailto:tsun@heurastudios.com,ryan@heurastudios.com', path);
     assert.deepEqual(errors, []);
     await close();
   }

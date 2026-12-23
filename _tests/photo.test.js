@@ -57,7 +57,7 @@ function share(shot, x, color, y0 = 0, y1 = shot.height - 1) {
 test('every page has the photo look: its own header and footer, and the root marked for it (the home page’s hero here; the others’ band in band.test.js)', async () => {
   const { page, errors, close } = await open(1280);
   assert.deepEqual(errors, []);
-  for (const path of ['/', '/tools/', '/datasets/', '/blog/', '/blog/sleep-training/', '/privacy/', '/terms/', '/asteria/',
+  for (const path of ['/', '/training/', '/tools/', '/datasets/', '/blog/', '/blog/sleep-training/', '/privacy/', '/terms/', '/asteria/',
     '/waitlist/', '/openai-fine-tuning/']) {
     await page.goto(server.url + path);
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ov-photo')), true, path);
@@ -79,7 +79,7 @@ test('the photograph: the mountains behind the header and the hero, from the top
       const box = await page.evaluate(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
         const cs = getComputedStyle(document.querySelector('.ph-photo'));
-        return { photo: r('.ph-photo'), hero: r('.ph-hero'), header: r('.ph-top'), acts: r('.ph-acts'), frame: r('.hm-frame'),
+        return { photo: r('.ph-photo'), hero: r('.ph-hero'), header: r('.ph-top'), acts: r('.ph-acts'), frame: r('.lo-screen'),
           mask: cs.maskImage || cs.webkitMaskImage, fixed: getComputedStyle(document.body, '::before').content };
       });
       assert.ok(box.photo.top <= 0 && box.header.top >= box.photo.top && box.photo.left <= 0 && box.photo.right >= width, `${at}: behind the header, edge to edge`);
@@ -146,7 +146,7 @@ test('on a computer the sections are islands on the grey, not on a photograph: r
       const b = e.getBoundingClientRect(); return { x: b.x, y: b.y + scrollY, w: b.width, h: b.height, radius: getComputedStyle(e).borderTopLeftRadius };
     }));
     const at = scheme;
-    assert.equal(isles.length, 3, `${at}: Examples, Specifications and Inquiries`);
+    assert.equal(isles.length, 4, `${at}: what stays local, what to ask, the setup and the form`);
     for (const isle of isles) {
       assert.ok(Math.abs(isle.w - 1280) < 1 && Math.abs(isle.x - (width - 1280) / 2) < 1, `${at}: 1280px wide, in the middle (${isle.x}, ${isle.w})`);
       assert.equal(isle.radius, `${r}px`, `${at}: rounded`);
@@ -178,8 +178,8 @@ test('a phone or a tablet (under 1024px): no islands, the page’s color from ed
         .map(e => getComputedStyle(e).borderTopLeftRadius));
       assert.ok(corners.every(c => c === '0px'), `${width} ${scheme}: no islands (${corners})`);
       await page.addStyleTag({ content: 'main > section * { visibility: hidden !important; }' });
-      await page.locator('#specs').scrollIntoViewIfNeeded();
-      const b = await page.locator('#specs').boundingBox();
+      await page.locator('#local').scrollIntoViewIfNeeded();
+      const b = await page.locator('#local').boundingBox();
       const shot = readPng(await page.screenshot({ clip: { x: 0, y: Math.max(0, Math.round(b.y)), width, height: 200 } }));
       for (const x of [2, Math.round(width / 2), width - 3]) assert.equal(share(shot, x, PAGE[scheme]), 1, `${width} ${scheme}: the page's color at x ${x}`);
       await close();
@@ -220,10 +220,10 @@ test('the footer: full width, near black over the photograph, always dark; the l
   const { page, close } = await open(1280);
   const foot = page.locator('footer');
   assert.deepEqual(await foot.locator('.ov-logo').allTextContents(), ['Heura Studios']);
-  assert.equal(await foot.locator('.ph-foot-line').innerText(), 'Training agents without Machine Learning specialists.');
+  assert.equal(await foot.locator('.ph-foot-line').innerText(), 'Private AI that runs on your own computer.');
   assert.deepEqual(await foot.getByRole('navigation').evaluateAll(ns => ns.map(n => [n.getAttribute('aria-label'),
     [...n.querySelectorAll('a')].map(a => a.textContent.trim())])),
-  [['Product', ['Tools', 'Datasets', 'Start training', 'Blog']], ['Legal', ['Privacy Policy', 'Terms of Service']]]);
+  [['Product', ['Training', 'Tools', 'Datasets', 'Start training', 'Blog']], ['Legal', ['Privacy Policy', 'Terms of Service']]]);
   assert.equal(await foot.getByRole('link', { name: 'Email the founders' }).count(), 1);
   assert.equal(await foot.getByRole('form', { name: 'QOL suggestions' }).count(), 1);
   assert.deepEqual(await foot.locator('.ov-foot-bottom > p').allInnerTexts(), ['© 2026 Heura Studios']);
@@ -284,7 +284,7 @@ test('without JavaScript: the photograph, the hero and the footer show, and the 
   for (const scheme of ['light', 'dark']) {
     const { page, close } = await open(1280, 860, scheme, { javaScriptEnabled: false });
     assert.equal(await page.locator('.ph-photo').isVisible(), true);
-    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Training agents without Machine Learning specialists');
+    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Private AI that runs on your own computer');
     assert.equal(await page.locator('.ph-foot').isVisible(), true);
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
       scheme === 'dark' ? 'rgb(81, 81, 82)' : 'rgb(220, 221, 222)', scheme);

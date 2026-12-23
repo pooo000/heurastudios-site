@@ -166,7 +166,7 @@ test('the small-business post: its title, byline, sections, the jobs, the footno
   const post = page.locator('.bl-post');
   assert.equal(await post.getByRole('link', { name: 'Launch an agent' }).getAttribute('href'), 'https://app.heurastudios.com/signup');
   assert.equal(await post.getByRole('link', { name: 'email the founders' }).getAttribute('href'),
-    'mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com');
+    'mailto:tsun@heurastudios.com,ryan@heurastudios.com');
   assert.match(text, /Heura Studios is open\. Launch an agent with one job\. And tell us what you.d want your assistant to do: email the founders\. We read every email\./);
   assert.doesNotMatch(text, /not open yet|waitlist/i, 'no waitlist now that it’s open');
   assert.equal(await page.getByRole('link', { name: 'All posts' }).getAttribute('href'), '/blog/');
@@ -386,7 +386,7 @@ test('the blog has Log in, Book a demo and Start training, like every other page
   for (const p of ['/blog/', POST, SMB, SLEEP, TEAMS]) {
     const { page, errors, close } = await open(p);
     assert.equal(await page.locator('header').getByRole('link', { name: 'Book a demo', exact: true }).getAttribute('href'),
-      'https://cal.com/ryan-tian-12q9bf/heura-studios-demo', `${p}: Book a demo, in the header`);
+      '/#inquire', `${p}: Book a demo, in the header`);
     assert.equal(await page.locator('footer').getByRole('link', { name: 'Start training', exact: true }).getAttribute('href'),
       `${APP}/signup`, `${p}: Start training, in the footer`);
     assert.equal(await page.locator('header, footer').getByRole('link', { name: 'Sign up', exact: true }).count(), 0, `${p}: no Sign up`);
