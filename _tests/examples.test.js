@@ -1,3 +1,4 @@
+// (Since Dec 23, 2026 this is /training/, the home page until then. The home page now: local.test.js.)
 // The home page's Examples (Ryan, Dec 4, 2026: "go with examples and insert the fpv drone stuff and do another example
 // with a robotic arm that identifies like moving objects and sorts different colors of like a factory item just run it
 // on a sim"): between the hero and Specifications, two machines running models trained in Heura Studios, both in a
@@ -29,7 +30,7 @@ const paused = (page, id) => page.locator(`#${id} .hm-ex-video`).evaluate(v => v
 const playing = (page, id) => page.waitForFunction(i => !document.querySelector(`#${i} .hm-ex-video`).paused, id);
 
 test('Examples sit between the hero and Specifications: the drone and the arm, each with what it is and three numbers', async () => {
-  const { page, errors, close } = await open('/');
+  const { page, errors, close } = await open('/training/');
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main > section')].map(s => s.id)),
     ['examples', 'specs', 'inquire']);
   const section = page.locator('#examples');
@@ -69,7 +70,7 @@ test('Examples sit between the hero and Specifications: the drone and the arm, e
 });
 
 test('every loop and poster is there: an .mp4 first and a .webm, a phone one of each, and a .webp to show until it plays', async () => {
-  const { page, close } = await open('/', { javaScriptEnabled: false });
+  const { page, close } = await open('/training/', { javaScriptEnabled: false });
   for (const loop of LOOPS) {
     const sources = await page.locator(`#${loop.id} .hm-ex-video source`).evaluateAll(ss => ss.map(s => [s.getAttribute('media'), s.type, s.getAttribute('src')]));
     const base = `/img/examples/${loop.file}`;
@@ -100,7 +101,7 @@ test('every loop and poster is there: an .mp4 first and a .webm, a phone one of 
 });
 
 test('each loop plays muted and looping once it is on screen, without controls, and its own Pause stops it alone', async () => {
-  const { page, errors, close } = await open('/');
+  const { page, errors, close } = await open('/training/');
   for (const loop of LOOPS) {
     await page.locator(`#${loop.id} .hm-ex-video`).scrollIntoViewIfNeeded();
     await playing(page, loop.id);
@@ -126,7 +127,7 @@ test('each loop plays muted and looping once it is on screen, without controls, 
 });
 
 test('the loops rest off screen and play again when they come back; the recording keeps its own', async () => {
-  const { page, close } = await open('/');
+  const { page, close } = await open('/training/');
   await page.waitForFunction(() => !document.querySelector('.hm-video').paused);
   assert.equal(await paused(page, 'example-drone'), true, 'below the fold, still');
   assert.equal(await paused(page, 'example-arm'), true, 'below the fold, still');
@@ -140,7 +141,7 @@ test('the loops rest off screen and play again when they come back; the recordin
 });
 
 test('with Reduce Motion the loops wait on their first frame until Play', async () => {
-  const { page, close } = await open('/', { reducedMotion: 'reduce' });
+  const { page, close } = await open('/training/', { reducedMotion: 'reduce' });
   for (const loop of LOOPS) {
     await page.locator(`#${loop.id} .hm-ex-video`).scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
@@ -157,7 +158,7 @@ test('on a phone each loop is the camera half at 4:3, its own poster first, and 
   const page = await ctx.newPage();
   const fetched = [];
   page.on('request', r => { if (/\/img\/examples\//.test(r.url())) fetched.push(new URL(r.url()).pathname); });
-  await page.goto(server.url + '/');
+  await page.goto(server.url + '/training/');
   for (const loop of LOOPS) {
     await page.locator(`#${loop.id} .hm-ex-video`).scrollIntoViewIfNeeded();
     await playing(page, loop.id);
@@ -175,7 +176,7 @@ test('on a phone each loop is the camera half at 4:3, its own poster first, and 
 
 test('on a computer the words, the numbers and Pause share a row under each loop; on a phone they stack, Pause last', async () => {
   for (const [width, row] of [[1280, true], [1600, true], [900, false], [390, false]]) {
-    const { page, close } = await open('/', { viewport: { width, height: 900 } });
+    const { page, close } = await open('/training/', { viewport: { width, height: 900 } });
     for (const loop of LOOPS) {
       const [frame, words, stats, pause] = await page.evaluate(id => ['.hm-ex-frame', '.hm-ex-words', '.hm-ex-stats', '.hm-ex-toggle']
         .map(s => document.querySelector(`#${id} ${s}`).getBoundingClientRect().toJSON()), loop.id);

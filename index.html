@@ -1,153 +1,113 @@
 ---
 layout: default
 look: photo
-title: "Post-training for AI-native companies"
-description: "Post-training for AI-native companies. Fine-tune the base on your team’s examples. Test every version on your eval set. Ship only the ones that don’t get worse."
+title: "Private AI that runs on your own computer"
+description: "Heura finds, summarizes and answers questions from your company’s files, on a computer in your office. Your files and questions stay on it."
 og_title: "Heura Studios"
-og_description: "Specialize the base before you ship the agent."
-css: [/home.css]
-js: [/recording.js, /home.js]
+og_description: "Private AI that runs on your own computer."
+css: [/home.css, /local.css]
+js: [/home.js]
 ---
+{%- comment -%}
+  The home page is about private AI on the customer's own computer (Leo, Dec 23, 2026: "push LOCAL and privacy"). What it
+  was until then, the training pitch with the recording and the two machines, is at /training/.
+  Every claim here describes the on-site setup, not app.heurastudios.com, which is hosted by Heura: keep the "online app"
+  row, so nobody takes one for the other.
+{%- endcomment %}
 <main id="main">
-  {%- comment -%}
-    The hero (Ryan, Dec 2, 2026: "rebuild the new heurastudios landing site based on the new corantic site look", then
-    "change the header just to training agents without machine learning specialist"): the redesign canvas's, as Heura
-    Studios. Over the mountains photograph (photo.css; the header sits on it too): a New pill for the latest post, the
-    headline the hero has had since Nov 16 on its own, in two lines, Book a demo (the booking page) and Start training
-    (the app's sign-up), and the recording, floating over the lake. Every word in Roboto Mono Light.
-  {%- endcomment %}
   <div class="ph-hero">
     <div class="ph-photo" aria-hidden="true"></div>
     <div class="ov-wrap ph-hero-in">
-      <a class="ph-pill" href="/blog/arche-in-hardware-industrial-cobots/"><span class="ph-pill-tag">New</span>A cobot sorts 102 of 102 parts<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <h1 id="hm-title" class="ph-title">Training agents without<br> Machine Learning specialists</h1>
+      <h1 id="hm-title" class="ph-title">Private AI that runs<br> on your own computer</h1>
+      <p class="lo-lead">Heura finds, summarizes and answers questions from your company’s files. It works on a computer in your office, and your files stay there.</p>
       <div class="ph-acts">
         <a class="ov-btn ov-btn-primary ph-btn" href="{{ site.demo_url }}">Book a demo</a>
-        <a class="ov-btn ph-btn ph-btn-glass" href="{{ site.app_url }}/signup">Start training<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="ov-btn ph-btn ph-btn-glass" href="#local">What stays local</a>
       </div>
-      {%- comment -%}
-        The screen recording of a model written in script.md, then Train v1 (made with _tools/record-notebook.py), in
-        the Studio's dark appearance (GitHub Dark High Contrast) whatever the page's, as the redesign has it: it floats over the
-        photograph. home.js plays it (recording.js: on screen, Pause and Play, Reduce Motion). Without JS the browser's
-        own controls show. Phone-sized files first; .mp4 before .webm for iPhones.
-      {%- endcomment %}
-      <figure class="hm-film">
-        <div class="hm-frame">
-          <video class="hm-video" width="1440" height="900" muted loop playsinline controls preload="none"
-            data-light="/img/notebook-run-dark" data-dark="/img/notebook-run-dark"
-            data-phone-light="/img/notebook-run-phone-dark" data-phone-dark="/img/notebook-run-phone-dark"
-            aria-describedby="hm-run-caption">
-            <source src="/img/notebook-run-phone-dark.mp4" type="video/mp4" media="(max-width: 599px)">
-            <source src="/img/notebook-run-phone-dark.webm" type="video/webm" media="(max-width: 599px)">
-            <source src="/img/notebook-run-dark.mp4" type="video/mp4">
-            <source src="/img/notebook-run-dark.webm" type="video/webm">
-          </video>
+      <figure class="lo-fig">
+        <div class="lo-screen">
+          <div class="lo-files">
+            <p class="lo-label">Files on this computer</p>
+            <ul>
+              <li class="is-read">Lease, Unit 4.pdf</li>
+              <li>Supplier agreement.docx</li>
+              <li>Insurance 2026.pdf</li>
+              <li>Invoices, November.csv</li>
+            </ul>
+          </div>
+          <div class="lo-chat">
+            <p class="lo-ask">When does the Unit 4 lease end, and when do we have to give notice?</p>
+            <div class="lo-answer">
+              <p>It ends on March 31, 2028. Written notice is due at least six months before, by September 30, 2027.</p>
+              <p class="lo-source">Read from Lease, Unit 4.pdf</p>
+            </div>
+          </div>
+          <dl class="lo-status">
+            <div><dt>Running on</dt><dd>your computer</dd></div>
+            <div><dt>Sent to outside AI companies</dt><dd>nothing</dd></div>
+          </dl>
         </div>
-        <button class="hm-toggle" type="button" aria-label="Pause the recording" hidden>Pause</button>
-        <figcaption id="hm-run-caption" class="hm-caption">A sample model in Heura Studios: its script.md, then Train v1, checked on its six test questions before and after, and live on a tie. Heura Arche’s answers and its training are simulated here, so the run takes seconds.</figcaption>
+        <figcaption class="lo-caption">An illustration with made-up files, not a screenshot.</figcaption>
       </figure>
     </div>
   </div>
 
-  {%- comment -%}
-    Examples (Ryan, Dec 4, 2026: "go with examples and insert the fpv drone stuff and do another example with a
-    robotic arm that identifies like moving objects and sorts different colors of like a factory item just run it on
-    a sim"): machines running models trained in Heura Studios, both in a simulator. Each is a silent loop repainted
-    black (the drone post's look; the models saw the normal render), with what it is and three numbers under it. The
-    drone's loop is 16 s of exam circuit 13000 from the post's video; the arm's is 21 s of its own exam run 3001 (how
-    it was made, and every number: _tools/arm-example/README.md). home.js plays them as it plays the recording: on
-    screen, Pause and Play, Reduce Motion. On a phone, the left half of each (the camera and its boxes) at 4:3.
-  {%- endcomment %}
-  <section class="ov-section hm-examples" id="examples" aria-labelledby="hm-examples-title">
-    <div class="ov-wrap">
+  <section class="ov-section" id="local" aria-labelledby="lo-local-title">
+    <div class="ov-wrap ov-split">
       <div class="ov-head">
-        <h2 id="hm-examples-title" class="ov-h2">Examples</h2>
-        <p class="ov-section-lead">Two machines running models trained in Heura Studios, both in a simulator.</p>
+        <h2 id="lo-local-title" class="ov-h2">What stays in your office</h2>
+        <p class="ov-section-lead">Most AI tools send what you type to someone else’s servers. With an on-site setup, the model comes to your files instead.</p>
       </div>
-      <div class="hm-ex-list">
-        <article class="hm-ex" id="example-drone" aria-labelledby="hm-ex-drone">
-          <div class="hm-ex-frame">
-            <video class="hm-ex-video" width="1680" height="720" muted loop playsinline controls preload="none"
-              data-light="/img/examples/fpv-drone" data-dark="/img/examples/fpv-drone"
-              data-phone-light="/img/examples/fpv-drone-phone" data-phone-dark="/img/examples/fpv-drone-phone"
-              aria-label="A first-person stretch of a racing circuit at about 120 km/h, repainted black. Pillars, blocks and arches are lit up white, each in a coloured box with its label and score. A bar at the bottom shows the speed, the height and Arche’s latest call. On the right, the circuit from above and the path flown.">
-              <source src="/img/examples/fpv-drone-phone.mp4" type="video/mp4" media="(max-width: 599px)">
-              <source src="/img/examples/fpv-drone-phone.webm" type="video/webm" media="(max-width: 599px)">
-              <source src="/img/examples/fpv-drone.mp4" type="video/mp4">
-              <source src="/img/examples/fpv-drone.webm" type="video/webm">
-            </video>
-          </div>
-          <div class="hm-ex-body">
-            <div class="hm-ex-words">
-              <h3 id="hm-ex-drone" class="hm-ex-title">FPV drone</h3>
-              <p class="hm-ex-line">A Boxes model spots every pillar, block and arch. Arche, 2B, calls the line and the speed after one fine-tune, and a safety planner checks each call.</p>
-              <a class="hm-ex-link" href="/blog/arche-in-hardware-fpv-drones/">Read how it flies<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <dl class="hm-ex-stats">
-              <div><dt>set speed</dt><dd>120 km/h</dd></div>
-              <div><dt>laps finished on circuits it had never flown</dt><dd>6 of 10</dd></div>
-              <div><dt>to fine-tune Arche on one GPU</dt><dd>14.5 min</dd></div>
-            </dl>
-            <button class="hm-ex-toggle" type="button" data-play="Play the drone video" data-pause="Pause the drone video" hidden>Pause</button>
-          </div>
-        </article>
-        <article class="hm-ex" id="example-arm" aria-labelledby="hm-ex-arm">
-          <div class="hm-ex-frame">
-            <video class="hm-ex-video" width="1680" height="720" muted loop playsinline controls preload="none"
-              data-light="/img/examples/robot-arm" data-dark="/img/examples/robot-arm"
-              data-phone-light="/img/examples/robot-arm-phone" data-phone-dark="/img/examples/robot-arm-phone"
-              aria-label="A simulated sorting cell, repainted black. Left: the camera over a conveyor belt, each part in a box of its colour with its label and score, and a bar showing the belt’s speed, the parts sorted and what the arm is doing. Right: the whole cell, a robot arm lifting parts off the belt with a suction cup into a red, a green and a blue bin, each bin’s count above it.">
-              <source src="/img/examples/robot-arm-phone.mp4" type="video/mp4" media="(max-width: 599px)">
-              <source src="/img/examples/robot-arm-phone.webm" type="video/webm" media="(max-width: 599px)">
-              <source src="/img/examples/robot-arm.mp4" type="video/mp4">
-              <source src="/img/examples/robot-arm.webm" type="video/webm">
-            </video>
-          </div>
-          <div class="hm-ex-body">
-            <div class="hm-ex-words">
-              <h3 id="hm-ex-arm" class="hm-ex-title">Robot arm</h3>
-              <p class="hm-ex-line">Its eyes are a Boxes model trained on frames from the simulator. It finds each part riding the belt and calls it red, green or blue; plain code meets the part with a suction cup and drops it in its bin.</p>
-              <a class="hm-ex-link" href="/blog/arche-in-hardware-industrial-cobots/">Read how it sorts<svg class="ph-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <dl class="hm-ex-stats">
-              <div><dt>parts in the right bin over 6 runs it had never seen</dt><dd>102 of 102</dd></div>
-              <div><dt>for the eyes to look once, on 2 CPU cores</dt><dd>84 ms</dd></div>
-              <div><dt>to train the eyes on those 2 cores, no GPU</dt><dd>34 min</dd></div>
-            </dl>
-            <button class="hm-ex-toggle" type="button" data-play="Play the robot arm video" data-pause="Pause the robot arm video" hidden>Pause</button>
-          </div>
-        </article>
-      </div>
+      <dl class="hm-specs">
+        <div><dt>Your files</dt><dd>Read and searched on your computer. They aren’t uploaded to Heura Studios.</dd></div>
+        <div><dt>Your questions</dt><dd>Answered by Heura Arche, a model that runs on the same computer. No outside AI company sees them.</dd></div>
+        <div><dt>Training</dt><dd>When you correct an answer, Heura can train on the correction there too. We don’t use your files to train our own models.</dd></div>
+        <div><dt>Our access</dt><dd>None after setup, unless you ask for help and let us in.</dd></div>
+        <div><dt>Internet</dt><dd>Needed to install and update Heura. Not needed to answer questions from your files.</dd></div>
+        <div><dt>The online app</dt><dd>Works differently: anything you put in app.heurastudios.com is stored on our hardware in Canada. For private files, ask for the on-site setup.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="ov-section" id="specs" aria-labelledby="hm-specs-title">
+  <section class="ov-section" id="work" aria-labelledby="lo-work-title">
+    <div class="ov-wrap">
+      <div class="ov-head">
+        <h2 id="lo-work-title" class="ov-h2">Ask it the way you’d ask a coworker</h2>
+        <p class="ov-section-lead">It reads PDF, Word, CSV and text files.</p>
+      </div>
+      <dl class="lo-asks">
+        <div><dt>Find</dt><dd>“Which contracts renew before June?”</dd></div>
+        <div><dt>Summarize</dt><dd>“Give me the main points of this agreement.”</dd></div>
+        <div><dt>Pull out details</dt><dd>“What are the payment terms in the supplier agreement?”</dd></div>
+        <div><dt>Answer</dt><dd>“What’s our policy on refunds after 30 days?”</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ov-section" id="setup" aria-labelledby="lo-setup-title">
     <div class="ov-wrap ov-split">
       <div class="ov-head">
-        <h2 id="hm-specs-title" class="ov-h2">Specifications</h2>
+        <h2 id="lo-setup-title" class="ov-h2">We set it up with you</h2>
+        <p class="ov-section-lead">You don’t need an AI team or an IT department.</p>
       </div>
-      <dl class="hm-specs">
-        <div><dt>Base model</dt><dd>Heura Arche, 2B, built on Qwen3-VL-2B-Instruct. Or a model you bring: Claude, GPT, Gemini, or any model behind an OpenAI-compatible server.</dd></div>
-        <div><dt>Training</dt><dd>Supervised fine-tuning: LoRA adapters on Heura Arche, or OpenAI’s fine-tuning API for its fine-tunable models.</dd></div>
-        <div><dt>Training data</dt><dd>Your demonstrations and corrections, plus a replay mix of Heura’s own data so the base keeps its general skills. Answers written by Claude, GPT or Gemini never enter a training set.</dd></div>
-        <div><dt>Evaluation</dt><dd>Every run is scored on the eval set before and after it trains.</dd></div>
-        <div><dt>Promotion</dt><dd>A checkpoint that scores lower than the live one is held back. Only the owner can promote it by hand.</dd></div>
-        <div><dt>Serving</dt><dd>An OpenAI-compatible endpoint, <code>/v1/chat/completions</code> and <code>/v1/models</code>, and an embed for websites.</dd></div>
-        <div><dt>Export</dt><dd>The active adapter, with a runtime that has an OpenAI-compatible server, the Apache-2.0 licence and a NOTICE for Qwen.</dd></div>
-        <div><dt>Access</dt><dd>The owner keeps the base model, the eval set, promotion, keys and exports.</dd></div>
-      </dl>
+      <ol class="lo-steps">
+        <li><h3>Pick one job</h3><p>We start with one thing your team looks up all the time, and a small set of files.</p></li>
+        <li><h3>Install it on your computer</h3><p>You own the computer. A recent Apple silicon Mac or a PC with an NVIDIA graphics card works best, and we check yours first.</p></li>
+        <li><h3>Test it on real questions</h3><p>Your team asks, checks the answers and corrects them. Like any AI, it can be wrong, so check anything important against the file.</p></li>
+      </ol>
     </div>
   </section>
 
   {%- comment -%}
     Inquiries (Ryan, Nov 18, 2026: sign-up is open, so this form is for questions: "if you want to ask a question, you
     don't have to email the founder itself ... you just inquire"). Until then it was Request access; links to /#request
-    still land here (the column's id).
+    still land here (the column's id). Every Book a demo lands here too (site.demo_url, Dec 23, 2026).
   {%- endcomment %}
   <section class="ov-section hm-inquire" id="inquire" aria-labelledby="hm-inquire-title">
     <div class="ov-wrap ov-split" id="request">
       <div class="ov-head">
-        <h2 id="hm-inquire-title" class="ov-h2">Inquiries</h2>
+        <h2 id="hm-inquire-title" class="ov-h2">Book a demo or ask a question</h2>
+        <p class="ov-section-lead">Tell us what your team spends too long looking for. Please don’t send private files or client details here.</p>
       </div>
       <div class="hm-inquire-body">
         {%- comment -%} Posts to the Apps Script in _backend/ (form.js sends it with fetch; without JS it posts normally). {%- endcomment %}

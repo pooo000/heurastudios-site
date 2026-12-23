@@ -9,10 +9,11 @@
     <div class="ph-foot-row">
       <div class="ph-foot-brand">
         {% include logo.html %}
-        <p class="ph-foot-line">Training agents without Machine Learning specialists.</p>
+        <p class="ph-foot-line">Private AI that runs on your own computer.</p>
       </div>
       <div class="ph-foot-links">
         <nav class="ph-foot-col" aria-label="Product">
+          <a href="/training/"{% if page.current == 'training' %} aria-current="page"{% endif %}>Training</a>
           <a href="/tools/"{% if page.current == 'tools' %} aria-current="page"{% endif %}>Tools</a>
           <a href="/datasets/"{% if page.current == 'datasets' %} aria-current="page"{% endif %}>Datasets</a>
           <a href="{{ site.app_url }}/signup">Start training</a>
@@ -23,7 +24,7 @@
           <a href="/terms/"{% if page.current == 'terms' %} aria-current="page"{% endif %}>Terms of Service</a>
         </nav>
         <div class="ph-foot-col">
-          <a href="mailto:ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com">Email the founders</a>
+          <a href="mailto:tsun@heurastudios.com,ryan@heurastudios.com">Email the founders</a>
         </div>
       </div>
     </div>

@@ -19,7 +19,7 @@ const TOPICS = [['engineering', 'Engineering'], ['cad', 'CAD & 3D'], ['coding', 
   ['identify', 'Identify & classify'], ['business', 'Business & work'], ['science', 'Math & science'],
   ['knowledge', 'Knowledge & reading'], ['language', 'Languages & writing'], ['everyday', 'Everyday']];
 const BY_SLUG = Object.fromEntries(LIB.datasets.map(d => [d.slug, d]));
-const FOUNDERS = 'ryan@heurastudios.com,william@heurastudios.com,tsun@heurastudios.com,ethan@heurastudios.com';
+const FOUNDERS = 'tsun@heurastudios.com,ryan@heurastudios.com';
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const n = (x) => x.toLocaleString('en-US');
 
